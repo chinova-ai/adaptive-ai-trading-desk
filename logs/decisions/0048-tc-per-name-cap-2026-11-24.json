@@ -1,0 +1,47 @@
+{
+  "id": "0048",
+  "title": "Decision 0048 — Guard v17.11: encode the competition T&C per-name cap (40% of initial assets = $40,000); dip sizing $45k → $40k",
+  "date": "2026-11-24",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human approved immediate correction to the $40,000 T&C per-name cap on 2026-11-24 after review of the QQQ rejection root cause.",
+  "scope": [
+    "Guard system prompt only (v17.10 → v17.11), dip-sleeve sizing and one new §4 rail: the §4 'Per-trade notional' row goes ≤ $45,000 → ≤ $40,000; the 'Position cap' row goes ≤ $45,000 → ≤ $40,000 including reserved buys per symbol; the 'Tier notional cap' row goes $45,000 → $40,000 for every symbol in the universe; a NEW §4 row 'T&C per-name cap (0048)' states exposure to any one stock/ETF ≤ 40% of initial account assets = $40,000, per symbol min(40000, 0.40 × net_assets) counting working buys, no new buying in a symbol already above it; all ten universe-table rows go 45,000 → 40,000; the §4a buying-power line 'buys <=45000 (event <=10000)' goes to 'buys <=40000 (event <=10000)'; the §5 CAUTION cap scales with the new size, 60% of $40,000 = min(24000, tier_cap, 120000 - committed_exposure); the §5 '**Size.**' formula becomes notional = min(40000, 0.40 * net_assets, tier_cap, 120000 - committed_exposure) with net_assets the verified in-cycle total_asset, reporting SIZE_REDUCED_BY_TC_CAP when the T&C term binds; the §8 reason-code list gains SIZE_REDUCED_BY_TC_CAP.",
+    "KEEP unchanged: the capitulation sleeve row (≤ $30,000 notional, US.SPY only) and its §5c formula min(30000, 120000 - committed_exposure); the event sleeve ≤ $10,000 (buys-line parenthetical and §5b); the short-put sleeve reservation ≤ $45,000 (the T&C 40% cap does not count options).",
+    "No gate, order-path, tool, skill, schedule, entry-window, stop, target, hold-cap, risk-limit or halt changes. Tools/skills arrays, schedule cron, model and environment remain exactly as v17.10.",
+    "Local mirror edits only: agents/prompts/portfolio_guard.md draft sizing lines mirrored; tests/test_qca_p0_patch.py build() gains the 0048 patch chain plus the version-title and decision-reference updates; tests/test_qca_execution_policy.py asserts the 0048 values; tests/test_prompt_contracts.py skip message names v17.11. No runtime behavior of the local runner changes (retired plane; config/competition_v4.json keeps its own values)."
+  ],
+  "why": [
+    "The 2026-11-23 QQQ rejection evidence: the only order ever submitted above $40,000 — LIMIT buy 68 @ 652.75 = $44,387 notional — is the only order ever rejected (ret_code -5 'backend business error', no business reason). Every successful order stayed below it (GOOGL $17.9k, META $17.5k, SPY $29.4k, QQQ SELL $16.9k). Broker-side triage ruled out buying power (cash $63.7k vs the $44.4k order, 97 cash round lots), account/market mismatch (same account filled 11-19 and 11-20, all payloads carry market: 100), initialization, and late-session alone (the 11-20 fills were submitted later than the rejection).",
+    "The binding competition T&C rail, recorded 2026-11-20 in memory competition-tcs-limits.md from the handbook: 'Exposure to stock/ETF may not exceed 40% of total initial account assets' = a fixed $40,000 per name on the $100k initial stake, with 'no new buying while above 40%'; encode the stricter min(40000, 0.40 × net_assets) per symbol counting working buys (the T&C nuance bullet says 'total account value'). Decision 0044's $45k sizing never reconciled this cap — the deployed prompt contains zero mention of it.",
+    "This is a size rail correction, not a risk-limit change: $45k was itself human-approved (0044), and 0048 supersedes it for the dip sleeve because $45k sits above a binding T&C limit. 0.40 × net_assets only binds below NLV $100,000 (e.g. 0.40 × 97,500 = 39,000), which is exactly the stricter-of reading the memory prescribes; at current NLV ~$101,390 the term yields 40,556 and the fixed $40,000 binds.",
+    "Time-critical: tonight's 20:45Z (15:45 ET) cycle is the next entry window. At the old $45k a qualified dip entry would submit ~$45k against a broker that rejects >$40k — and decision 0046's single bounded retry would also be rejected, locking the day. The patch must be deployed byte-exact before 20:45Z.",
+    "Event sleeve ($10k), capitulation sleeve ($30k) and short-put sleeve (reservation ≤ $45k; options are not counted in the 40% cap) are separate measured sleeves with their own evidence; this decision does not touch them."
+  ],
+  "deployed_change": {
+    "version": "v17.11",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain (0048 appended after the 0047 chain), verified byte-exact by test_exact_source",
+    "snapshot": "agents/snapshots/2026-11-24-guard-after-0048.json",
+    "rules": [
+      "Dip entries: notional = min(40000, 0.40 * net_assets, tier_cap, 120000 - committed_exposure); per-trade, position and tier caps $40,000; buys <=40000; CAUTION cap min(24000, tier_cap, 120000 - committed_exposure); SIZE_REDUCED_BY_TC_CAP when the T&C term binds.",
+      "New §4 row: T&C per-name cap — exposure to any one stock/ETF ≤ 40% of initial account assets = $40,000; min(40000, 0.40 × net_assets) counting working buys; no new buying in a symbol already above it.",
+      "Cap sleeve: ≤ $30,000 notional, US.SPY only, min(30000, 120000 - committed_exposure) — byte-identical to v17.10. Event sleeve: ≤ $10,000 — unchanged. Short-put reservation ≤ $45,000 — unchanged (options outside the 40% cap).",
+      "Zero '| 45,000 |' universe rows, zero 'min(45000' and zero 'min(27000' remain; the only remaining $45,000 strings are the short-put reservation row and §5d put_reservation <= 45000.",
+      "Schedule, tools, skills, environment, model, multiagent, entry window, stops, targets and risk limits untouched."
+    ]
+  },
+  "deploy_ceremony": [
+    "Decision record written 2026-11-24 SGT (this file).",
+    "agents/prompts/portfolio_guard.md draft mirror edits: §4 rows, new T&C row, universe table ×10, §4a buys line, §5 CAUTION + Size formulas, §8 code list, title and intro reference.",
+    "p0 regen byte-exact vs artifact (test_exact_source) after adding the 0048 chain to build().",
+    "Snapshot + manifest.json sha256/system_sha256 updated (test_deployed_snapshot_and_configuration passes).",
+    "test_qca_p0_patch + test_qca_execution_policy: green. test_prompt_contracts: Guard tests green; skip-message version string updated to v17.11.",
+    "QCA update_forward_template on tmpl_e1df20be730c42d7e13af735: system + description only, idempotency key 0048-guard-v1711-2026-11-24, echo size check, GET readback byte-exact, bindings untouched, schedule ACTIVE never paused, readback artifact, manifest flip, ceremony DONE before 2026-11-24 20:45Z.",
+    "DONE 2026-11-24T11:30:25+08:00 — update_forward_template issued (idempotency key 0048-guard-v1711-2026-11-24); first echo 59,833 chars missing only the trailing newline at EOF (all 59,833 content chars byte-identical to local p0) — re-issued with idempotency key 0048-guard-v1711-2026-11-24b including the trailing newline.",
+    "DONE 2026-11-24T11:31:00+08:00 — second update echo byte-exact: system 59,834 chars, sha256 182dddb3ab21ab227a1050a268ff405574f75e019d9969641254cdd077516770, identical to agents/prompts/portfolio_guard_p0.txt; description v17.11.",
+    "DONE 2026-11-24T11:32:00+08:00 — GET get_forward_template readback VERIFIED_BYTE_EXACT (system sha256 182dddb3…, byte-identical to local p0); bindings untouched: 3 skills (skill_00vucfjypraps6t9mlnj v1794982954400691, skill_00vuckbwe5gcgruxlx22 v1794983043633293, skill_00vucn9n9wge8wgy47rc v1794983098512730, all enabled), moomoo MCP https://mcp.moomoo.com/mcp, multiagent coordinator Scout tmpl_25048a58aeace9a26930daf1 + self, model auto, env env_00vs363zfco3lcejxpaz; template status active, created_at 2026-11-24T11:30:25+08:00.",
+    "DONE 2026-11-24T11:33:00+08:00 — schedule sched_b8d047ac0fed5e3288bc45bf ACTIVE (paused_reason null, archived_at null), cron '0,15,30,45,50 9-15 * * 1-5' America/New_York unchanged, stop_at 2026-11-28T02:00:00Z, never paused; readback artifact written to agents/snapshots/2026-11-24-guard-v1711-deployed-readback.json; manifest.json deployment block flipped to 0048/v17.11 VERIFIED_BYTE_EXACT. CEREMONY COMPLETE — v17.11 live before the 2026-11-24 20:45Z entry cycle."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-24 SGT.",
+  "lesson_learned": "User post-deploy feedback 2026-11-24: competition rules must be one of the tests checked BEFORE deploying changes — 0044's $45k exceeded the T&C $40,000 rail for a full session because no test compared the shipped prompt against the competition T&C. Durable fix landed: tests/test_tc_compliance.py (frozen T&C constants vs the exact p0 artifact and local v4 policy: per-name 40% cap with options exclusion, $1 price floor, $500M mcap via universe restriction, 200 orders/100 positions ceilings, gross margin ceiling) + an AGENTS.md Required-behavior line making T&C compliance a pre-deploy gate. Suite now 483 tests / 6 skips. This test would have failed 0044's patch chain before regen."
+}

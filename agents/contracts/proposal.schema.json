@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposal_id", "strategy", "symbol", "generated_at_utc", "bar_ts", "entry", "stop", "target", "opening_high", "evidence", "invalidation", "exit_rules"],
+  "properties": {
+    "proposal_id": {"type": "string", "minLength": 24, "maxLength": 24},
+    "strategy": {"enum": ["orb", "dip_hold"]}, "symbol": {"enum": ["SPY", "QQQ", "IWM", "NVDA"]},
+    "generated_at_utc": {"type": "string"}, "bar_ts": {"type": "string"},
+    "entry": {"type": "number", "exclusiveMinimum": 0},
+    "stop": {"type": "number", "exclusiveMinimum": 0},
+    "target": {"type": "number", "exclusiveMinimum": 0},
+    "opening_high": {"type": "number", "minimum": 0},
+    "evidence": {"type": "object"}, "invalidation": {"type": "string", "minLength": 1},
+    "exit_rules": {"type": "array", "minItems": 4, "items": {"type": "string"}}
+  }
+}

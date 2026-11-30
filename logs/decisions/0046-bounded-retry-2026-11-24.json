@@ -1,0 +1,45 @@
+{
+  "id": "0046",
+  "title": "Decision 0046 — Guard v17.9: one bounded same-cycle retry for a §5 dip entry rejected with a broker-side backend error",
+  "date": "2026-11-24",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human approved the bounded-retry specification and patch chain on 2026-11-24 after reviewing the QQQ rejection evidence.",
+  "scope": [
+    "AGENTS.md hard constraint amended: the 'Never loop or retry a rejected order' bullet now names the single decision-0046 exception; every other rejection class keeps log-stop-escalate.",
+    "Guard system prompt only (v17.8 → v17.9): new 'Bounded retry (decision 0046)' paragraph in §5 post-submit; the §5 walk-the-list sentence acknowledges the single retry; the §8 reason-code list gains ORDER_REJECTED_RETRIED; the §8 REPORT contract sentence about retries is amended; §9 escalation wording names the exception; intro decision-reference sentence and v17.9 title.",
+    "Bounded retry spec (user-approved, verbatim intent): eligible ONLY when a §5 dip entry LIMIT buy is rejected with a broker-side generic backend error (ret_code -5 class, e.g. backend_biz_error, returning no business reason such as funds, symbol, price, session or market state) AND a pagination-complete sim_trade_history_order_list re-read confirms no order with that exact token ever reached the book. Then: ONE resubmission, same cycle, SAME token, same symbol/side/qty/limit intent, price revalidated at a fresh ask no older than 15 seconds, every §5 gate + freshness + duplicate guard re-checked and still passing, completed before the 15:48:30 ET submit-or-abandon deadline; counts toward the 20-execution cap and the per-symbol entry count; reported with ORDER_REJECTED_RETRIED.",
+    "NEVER retried: any business rejection (funds/symbol/price/market state), an unknown outcome (timeout, incomplete or unresolvable history), an event (§5b), capitulation (§5c) or short-put (§5d) sleeve order — those keep their existing never-resubmit lines — or a second rejection. A second rejection ends all mutations this cycle and entries for the day and escalates.",
+    "KEEP unchanged: dip $45k (0044), cap $30k (0042), event $10k (0024), short-put (0045) sleeves; all gates, order path, tools, skills, schedule cron, model, environment, stops, targets, hold caps, risk limits and halt thresholds exactly as v17.8."
+  ],
+  "why": [
+    "2026-11-23 incident (logs/runs/2026-11-23/2045Z-sess_00webn99a27eoqwmcbbc-guard-report.json): the qualified QQQ dip entry — LIMIT buy 68 @ 652.75, token qca-v6-20261123-QQQ-20261120-1 — was answered in 270 ms with ret_code -5 'backend business error', no business reason. The pagination-complete re-read showed no order with that token on the book, so the submission never reached the market. ~$44.4k of planned utilization died at the broker, not at any rail; the day's entries were then locked by the blanket no-retry rule.",
+    "The paper broker's -5 class has proven transient in this environment (no root cause returned, order absent from history); a single gated resubmission recovers utilization without weakening any risk rail. The retry keeps the same token, intent and limit, revalidates the price and every gate, and must land inside the same 15:48:30 ET deadline.",
+    "Boundedness: eligibility is narrow (backend-error class only, clean history required, dip sleeve only), the retry is exactly one, a second rejection locks the day, and every other rejection class keeps log-stop-escalate. This is a recovery path for a specific observed failure mode, not a general permission to retry."
+  ],
+  "deployed_change": {
+    "version": "v17.9",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain (0046 appended after the 0045 chain), verified byte-exact by test_exact_source",
+    "snapshot": "agents/snapshots/2026-11-24-guard-after-0046.json",
+    "rules": [
+      "Eligible: §5 dip entry LIMIT buy rejected with ret_code -5 class backend error (no business reason) AND pagination-complete history re-read shows no order with that token on the book.",
+      "Retry: exactly one, same cycle, same token/symbol/side/qty/limit intent, price revalidated at fresh ask ≤ 15 s old, all §5 gates + freshness + duplicate guard re-checked, before 15:48:30 ET; counts toward 20/day and per-symbol caps; report ORDER_REJECTED_RETRIED.",
+      "Never: business rejections, unknown outcomes, incomplete history, event/cap/put sleeve orders, or a second rejection (second rejection = day locked + escalation).",
+      "Dip/cap/event/put sleeves, schedule, tools, skills, environment, model, multiagent and risk limits byte-unchanged except the scoped items above."
+    ]
+  },
+  "deploy_ceremony": [
+    "Decision record written 2026-11-24 SGT (this file).",
+    "AGENTS.md hard-constraint bullet amended to name the decision-0046 exception.",
+    "agents/prompts/portfolio_guard.md draft mirror edits: §5 post-submit bounded-retry paragraph, §8 ORDER_REJECTED_RETRIED code, §9 escalation wording.",
+    "build() gains the 0046 patch chain + v17.9 title; p0 regen byte-exact (test_exact_source).",
+    "Tests updated: test_qca_p0_patch.test_bounded_retry_0046; REPORT constant retry sentence amended.",
+    "Snapshot agents/snapshots/2026-11-24-guard-after-0046.json + manifest.json sha256/system_sha256 updated (test_deployed_snapshot_and_configuration passes).",
+    "Full suite green: 474 passed, 1 pre-existing skip (test_prompt_contracts.py::session-research spec-ahead-of-deployment, task #62).",
+    "DONE 2026-11-24T02:00:48Z (Monday 21:00 ET, pre-Tuesday-open window): update_forward_template with the complete 58,321-char system + description; idempotency key 0046-guard-v179-2026-11-24; cloud updated_at 2026-11-24T10:00:48+08:00.",
+    "DONE: write echo 61.1 KB, echo system = 58,321 chars, sha256 42fe1cce0b910a0196a53679180a39d2d3574caad049c844ea6ee1e53454886a == local p0 byte-identical (no truncation); preserved fields diff NONE; GET readback byte-exact, all fields identical echo vs readback; artifact agents/snapshots/2026-11-24-guard-v179-deployed-readback.json (raw GET item, status active).",
+    "DONE: bindings verified untouched (tools: 14 moomoo quote/news/sim-trade tools + Read-only built-in, Bash/Edit/Write etc. disallowed, byte-identical to the pre-deploy snapshot; 3 skills; moomoo MCP; multiagent coordinator+Scout; model auto; environment env_00vs363zfco3lcejxpaz). Schedule sched_b8d047ac0fed5e3288bc45bf verified ACTIVE, never paused, cron unchanged, next run 2026-11-24T14:00:00Z (09:00 ET Tue); kill switch unchanged. Kill switch = pausing the Forward schedule.",
+    "NOTED: the schedule's injected initial message (standing dispatch 0020) still contains the pre-0046 sentence 'Never retry a rejected order.' The Guard prompt's §5 post-submit (decision 0046, human-approved, post-dates the dispatch) is the operative authority, but the schedule message was deliberately left untouched (kill-switch-adjacent surface) pending user decision."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-24 SGT."
+}

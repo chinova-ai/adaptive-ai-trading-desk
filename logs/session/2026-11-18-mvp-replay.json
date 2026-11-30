@@ -1,0 +1,366 @@
+{
+  "generated_at_utc": "2026-11-18T03:03:04.353391+00:00",
+  "record_type": "OFFLINE_RESEARCH_NOT_COMPETITION_PERFORMANCE",
+  "broker_writes": 0,
+  "policy_sha256": "a9e5f3fa7ba573e582b77ecd845de4b311b92675bfb925227e331511da2af36d",
+  "strategy_budget_usd": 100000,
+  "slippage_bps": 2.0,
+  "half_spread_bps": 0.1,
+  "activation_gates_evaluated": false,
+  "limitations": [
+    "Hypothetical OHLC fills; not broker-executed trades or a guarantee of LIMIT exits",
+    "No real order book, partial fill, approval, fee statement or cloud-runtime verification",
+    "Intraday and daily volume totals differ; legacy historical feeds not cross-validated at every interval",
+    "One November session is not a new out-of-sample performance validation"
+  ],
+  "scenarios": [
+    {
+      "window": "IS",
+      "first_day": "2026-09-21",
+      "last_day": "2026-10-15",
+      "sessions": 19,
+      "bars": 1482,
+      "source": "data/raw_ext/US_SPY_5m.jsonl",
+      "source_sha256": "942351293c2ac61f4349ab54e9eba284f02b99316b6a0dd0b1e9bf5bc4931385",
+      "input_timestamp_label": "end",
+      "commission_per_order_usd": 0.0,
+      "result": {
+        "strategy": "orb_mvp",
+        "symbol": "SPY",
+        "trades": 1,
+        "total_return_pct": 0.006,
+        "max_drawdown_pct": 0.002,
+        "win_rate_pct": 100.0,
+        "profit_factor": "inf",
+        "avg_r": 1.18,
+        "fees_usd": 0.0,
+        "end_equity": 100005.51
+      },
+      "trades": [
+        {
+          "symbol": "SPY",
+          "entry_ts": "2026-09-21T10:30:00-04:00",
+          "entry": 769.19,
+          "qty": 6,
+          "stop": 768.4145,
+          "target": 770.2708,
+          "exit_ts": "2026-09-21T11:40:00-04:00",
+          "exit": 770.109043132,
+          "reason": "TARGET",
+          "pnl": 5.51,
+          "r_multiple": 1.184,
+          "fees": 0.0
+        }
+      ]
+    },
+    {
+      "window": "IS",
+      "first_day": "2026-09-21",
+      "last_day": "2026-10-15",
+      "sessions": 19,
+      "bars": 1482,
+      "source": "data/raw_ext/US_SPY_5m.jsonl",
+      "source_sha256": "942351293c2ac61f4349ab54e9eba284f02b99316b6a0dd0b1e9bf5bc4931385",
+      "input_timestamp_label": "end",
+      "commission_per_order_usd": 1.0,
+      "result": {
+        "strategy": "orb_mvp",
+        "symbol": "SPY",
+        "trades": 1,
+        "total_return_pct": 0.004,
+        "max_drawdown_pct": 0.002,
+        "win_rate_pct": 100.0,
+        "profit_factor": "inf",
+        "avg_r": 0.75,
+        "fees_usd": 2.0,
+        "end_equity": 100003.51
+      },
+      "trades": [
+        {
+          "symbol": "SPY",
+          "entry_ts": "2026-09-21T10:30:00-04:00",
+          "entry": 769.19,
+          "qty": 6,
+          "stop": 768.4145,
+          "target": 770.2708,
+          "exit_ts": "2026-09-21T11:40:00-04:00",
+          "exit": 770.109043132,
+          "reason": "TARGET",
+          "pnl": 3.51,
+          "r_multiple": 0.754,
+          "fees": 2.0
+        }
+      ]
+    },
+    {
+      "window": "IS",
+      "first_day": "2026-09-21",
+      "last_day": "2026-10-15",
+      "sessions": 19,
+      "bars": 1482,
+      "source": "data/raw_ext/US_SPY_5m.jsonl",
+      "source_sha256": "942351293c2ac61f4349ab54e9eba284f02b99316b6a0dd0b1e9bf5bc4931385",
+      "input_timestamp_label": "end",
+      "commission_per_order_usd": 2.0,
+      "result": {
+        "strategy": "orb_mvp",
+        "symbol": "SPY",
+        "trades": 1,
+        "total_return_pct": 0.002,
+        "max_drawdown_pct": 0.003,
+        "win_rate_pct": 100.0,
+        "profit_factor": "inf",
+        "avg_r": 0.33,
+        "fees_usd": 4.0,
+        "end_equity": 100001.51
+      },
+      "trades": [
+        {
+          "symbol": "SPY",
+          "entry_ts": "2026-09-21T10:30:00-04:00",
+          "entry": 769.19,
+          "qty": 6,
+          "stop": 768.4145,
+          "target": 770.2708,
+          "exit_ts": "2026-09-21T11:40:00-04:00",
+          "exit": 770.109043132,
+          "reason": "TARGET",
+          "pnl": 1.51,
+          "r_multiple": 0.325,
+          "fees": 4.0
+        }
+      ]
+    },
+    {
+      "window": "OOS",
+      "first_day": "2026-10-19",
+      "last_day": "2026-11-13",
+      "sessions": 20,
+      "bars": 1560,
+      "source": "data/raw/US_SPY_5m.jsonl",
+      "source_sha256": "e0136cd3edb14d24051cdb62cf22de4b79563ac700786020c1ca9a707528779f",
+      "input_timestamp_label": "end",
+      "commission_per_order_usd": 0.0,
+      "result": {
+        "strategy": "orb_mvp",
+        "symbol": "SPY",
+        "trades": 2,
+        "total_return_pct": -0.018,
+        "max_drawdown_pct": 0.018,
+        "win_rate_pct": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.12,
+        "fees_usd": 0.0,
+        "end_equity": 99981.96
+      },
+      "trades": [
+        {
+          "symbol": "SPY",
+          "entry_ts": "2026-10-20T10:30:00-04:00",
+          "entry": 771.84,
+          "qty": 6,
+          "stop": 770.2844,
+          "target": 774.4694,
+          "exit_ts": "2026-10-20T11:15:00-04:00",
+          "exit": 770.122640276,
+          "reason": "STOP",
+          "pnl": -10.3,
+          "r_multiple": -1.104,
+          "fees": 0.0
+        },
+        {
+          "symbol": "SPY",
+          "entry_ts": "2026-11-02T10:25:00-05:00",
+          "entry": 763.61,
+          "qty": 6,
+          "stop": 762.48,
+          "target": 765.3899,
+          "exit_ts": "2026-11-02T10:40:00-05:00",
+          "exit": 762.3198792,
+          "reason": "STOP",
+          "pnl": -7.74,
+          "r_multiple": -1.142,
+          "fees": 0.0
+        }
+      ]
+    },
+    {
+      "window": "OOS",
+      "first_day": "2026-10-19",
+      "last_day": "2026-11-13",
+      "sessions": 20,
+      "bars": 1560,
+      "source": "data/raw/US_SPY_5m.jsonl",
+      "source_sha256": "e0136cd3edb14d24051cdb62cf22de4b79563ac700786020c1ca9a707528779f",
+      "input_timestamp_label": "end",
+      "commission_per_order_usd": 1.0,
+      "result": {
+        "strategy": "orb_mvp",
+        "symbol": "SPY",
+        "trades": 2,
+        "total_return_pct": -0.022,
+        "max_drawdown_pct": 0.022,
+        "win_rate_pct": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.38,
+        "fees_usd": 4.0,
+        "end_equity": 99977.96
+      },
+      "trades": [
+        {
+          "symbol": "SPY",
+          "entry_ts": "2026-10-20T10:30:00-04:00",
+          "entry": 771.84,
+          "qty": 6,
+          "stop": 770.2844,
+          "target": 774.4694,
+          "exit_ts": "2026-10-20T11:15:00-04:00",
+          "exit": 770.122640276,
+          "reason": "STOP",
+          "pnl": -12.3,
+          "r_multiple": -1.318,
+          "fees": 2.0
+        },
+        {
+          "symbol": "SPY",
+          "entry_ts": "2026-11-02T10:25:00-05:00",
+          "entry": 763.61,
+          "qty": 6,
+          "stop": 762.48,
+          "target": 765.3899,
+          "exit_ts": "2026-11-02T10:40:00-05:00",
+          "exit": 762.3198792,
+          "reason": "STOP",
+          "pnl": -9.74,
+          "r_multiple": -1.437,
+          "fees": 2.0
+        }
+      ]
+    },
+    {
+      "window": "OOS",
+      "first_day": "2026-10-19",
+      "last_day": "2026-11-13",
+      "sessions": 20,
+      "bars": 1560,
+      "source": "data/raw/US_SPY_5m.jsonl",
+      "source_sha256": "e0136cd3edb14d24051cdb62cf22de4b79563ac700786020c1ca9a707528779f",
+      "input_timestamp_label": "end",
+      "commission_per_order_usd": 2.0,
+      "result": {
+        "strategy": "orb_mvp",
+        "symbol": "SPY",
+        "trades": 2,
+        "total_return_pct": -0.026,
+        "max_drawdown_pct": 0.026,
+        "win_rate_pct": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.63,
+        "fees_usd": 8.0,
+        "end_equity": 99973.96
+      },
+      "trades": [
+        {
+          "symbol": "SPY",
+          "entry_ts": "2026-10-20T10:30:00-04:00",
+          "entry": 771.84,
+          "qty": 6,
+          "stop": 770.2844,
+          "target": 774.4694,
+          "exit_ts": "2026-10-20T11:15:00-04:00",
+          "exit": 770.122640276,
+          "reason": "STOP",
+          "pnl": -14.3,
+          "r_multiple": -1.532,
+          "fees": 4.0
+        },
+        {
+          "symbol": "SPY",
+          "entry_ts": "2026-11-02T10:25:00-05:00",
+          "entry": 763.61,
+          "qty": 6,
+          "stop": 762.48,
+          "target": 765.3899,
+          "exit_ts": "2026-11-02T10:40:00-05:00",
+          "exit": 762.3198792,
+          "reason": "STOP",
+          "pnl": -11.74,
+          "r_multiple": -1.732,
+          "fees": 4.0
+        }
+      ]
+    },
+    {
+      "window": "DAY_ONE",
+      "first_day": "2026-11-17",
+      "last_day": "2026-11-17",
+      "sessions": 1,
+      "bars": 78,
+      "source": "data/raw/US_SPY_5m_2026-11-17.jsonl",
+      "source_sha256": "817f05bd8868261e080bdb8d0d5c64134eefdc7659f3d3423d8f859b7b09081e",
+      "input_timestamp_label": "start",
+      "commission_per_order_usd": 0.0,
+      "result": {
+        "strategy": "orb_mvp",
+        "symbol": "SPY",
+        "trades": 0,
+        "total_return_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "win_rate_pct": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": 0.0,
+        "fees_usd": 0,
+        "end_equity": 100000.0
+      },
+      "trades": []
+    },
+    {
+      "window": "DAY_ONE",
+      "first_day": "2026-11-17",
+      "last_day": "2026-11-17",
+      "sessions": 1,
+      "bars": 78,
+      "source": "data/raw/US_SPY_5m_2026-11-17.jsonl",
+      "source_sha256": "817f05bd8868261e080bdb8d0d5c64134eefdc7659f3d3423d8f859b7b09081e",
+      "input_timestamp_label": "start",
+      "commission_per_order_usd": 1.0,
+      "result": {
+        "strategy": "orb_mvp",
+        "symbol": "SPY",
+        "trades": 0,
+        "total_return_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "win_rate_pct": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": 0.0,
+        "fees_usd": 0,
+        "end_equity": 100000.0
+      },
+      "trades": []
+    },
+    {
+      "window": "DAY_ONE",
+      "first_day": "2026-11-17",
+      "last_day": "2026-11-17",
+      "sessions": 1,
+      "bars": 78,
+      "source": "data/raw/US_SPY_5m_2026-11-17.jsonl",
+      "source_sha256": "817f05bd8868261e080bdb8d0d5c64134eefdc7659f3d3423d8f859b7b09081e",
+      "input_timestamp_label": "start",
+      "commission_per_order_usd": 2.0,
+      "result": {
+        "strategy": "orb_mvp",
+        "symbol": "SPY",
+        "trades": 0,
+        "total_return_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "win_rate_pct": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": 0.0,
+        "fees_usd": 0,
+        "end_equity": 100000.0
+      },
+      "trades": []
+    }
+  ]
+}

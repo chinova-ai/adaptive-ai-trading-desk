@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "notes": "Research cost assumptions, not broker accounting. Zero commission is an optimistic scenario, not verified competition pricing: no competition fills were observed, while the ordinary-paper drill implied $1.99 total charges. Use explicit nonzero commission stress tests. half_spread_bps models crossing the bid-ask on each side.",
+  "default": {"commission_per_order_usd": 0.0, "half_spread_bps": 0.5},
+  "symbols": {
+    "SPY": {"half_spread_bps": 0.1},
+    "QQQ": {"half_spread_bps": 0.1},
+    "IWM": {"half_spread_bps": 0.15},
+    "AAPL": {"half_spread_bps": 0.2},
+    "MSFT": {"half_spread_bps": 0.2},
+    "AMZN": {"half_spread_bps": 0.2},
+    "META": {"half_spread_bps": 0.2},
+    "GOOGL": {"half_spread_bps": 0.2},
+    "NVDA": {"half_spread_bps": 0.3},
+    "TSLA": {"half_spread_bps": 0.3}
+  },
+  "live_reference": {
+    "notes": "Not applied in paper. Listed only so a future live run has a starting point.",
+    "commission_per_order_usd": 0.99
+  }
+}

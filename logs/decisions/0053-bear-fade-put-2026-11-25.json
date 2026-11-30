@@ -1,0 +1,39 @@
+{
+  "id": "0053",
+  "title": "Decision 0053 — Guard v17.14: bounded bear-fade put-BUY sleeve (§5e) on the 2026-11-25 falling-day bounce, funded by early exits of GOOGL and META (hotfix lane, deploy first / docs after)",
+  "date": "2026-11-25",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human approved the pre-PCE hotfix on 2026-11-25 SGT: fund the put by selling GOOGL and META at the trigger, retain automated T&C compliance testing, require byte-exact cloud readback and a decision record, and defer full documentation until afterward.",
+  "scope": [
+    "Guard system prompt only (v17.13 → v17.14). ADDS: §5e Bear-fade put sleeve (one bounded exposure) — buy-to-open exactly ONE US.QQQ listed 0DTE put expiring 2026-11-25, evaluated on every regular cycle 10:00–11:30 ET on 2026-11-25 ONLY (this sleeve alone overrides the 15:45-ET-only entry window); gates: BEAR_ALREADY_ENTERED (token prefix qca-v6b-<date>-QQQ-), BEAR_NOT_FALLING (spot <= 0.995 × prior_close), BEAR_NO_BOUNCE (spot >= 1.005 × session_low from ktype=1 num=130 1-min bars), BEAR_NEWS_UNSAFE, SCOUT_DE_RISK (non-blocking if brief missing), BEAR_CODE_INVALID (300 <= strike <= 1000, code US.QQQ261125P<strike×1000> verified via quote_stock_quote), BEAR_PREM_BELOW_FLOOR (>= 1.00), BEAR_PREM_ABOVE_CAP (premium <= min(2000, 0.95 × verified cash)), BEAR_CAPACITY_UNAVAILABLE, MARKET_CLOSED; funding sells FIRST at the same trigger: full reconciled GOOGL and META positions LIMIT at fresh bid, once per symbol, notes qca-v6x-... reason BEARFADE, sells stand alone if the put leg fails a gate; qty = 1, order_side 1, order_type 1, order_trade_time_type 1; token qca-v6b-<date>-QQQ-<n>; NO decision-0046 retry ever for this sleeve; exits: stop 0.5 × entry premium (BEAR_STOP), target 2 × entry premium (BEAR_TAKE_PROFIT), hard close 15:45 ET 2026-11-25 (BEAR_FLATTEN), never hold 0DTE into expiry, single entry ever, no re-entry.",
+    "Also adds: §4 instrument-classes row (US.QQQ listed 0DTE index puts for the bounded 0053 sleeve only), §4 Bear-fade risk row, §6 bear-fade close bullet, §8 report contract bear_sleeve object + BEAR* reason codes, §3 cycle-order sentence, intro decision sentence.",
+    "KEEP unchanged: every v17.13 rail — $40k per-name cap (0048), $40k put reservation (0049), $96k retained floor / $2,500 daily halt / $94k hard halt (0051), $120k gross cap, 4-position slot cap, 20 executions/day, 170-share cap, stops, targets, entry window for all other sleeves, universe, tools, skills, schedule, model, environment, and the single 0046 bounded retry restricted to §5 dip entries."
+  ],
+  "why": [
+    "Measured edge, not an improvised reaction: the 2026-11-25 falling-day split backtest (15-min bars, 3 weeks, real-time prior-regime trigger) shows short-the-first-bounce is the only positive intraday family on falling days — US.SPY +64.6 bps / US.QQQ +271.6 bps versus the -153/-392 bps long-only baseline. The user's put-at-open variant was measured WORST (open is the worst entry on falling days); the bounce is the entry.",
+    "Timing: PCE prints 08:30 ET 2026-11-25; a hot print extends the falling tape into the 10:00–11:30 ET window where the fade has measured edge. A long 0DTE put bounds the loss at the premium paid, unlike the ETF-short proxy used in backtest.",
+    "Cash constraint: ~$712 cash cannot fund an ATM 0DTE QQQ put (~$1,000–2,000 premium). Selling the GOOGL (~$18k) and META (~$18k) holdings at the same trigger both funds the put and de-risks ~$36k into the final two sessions on a falling tape. User instructed this structure explicitly.",
+    "Design context: the user's standing critique that the pipeline cannot adapt intraday (1–3h deploy loop, frozen-text rules) is answered for this window by the hotfix lane — unskippable-but-fast gates (T&C test = seconds, chat approval = one message, byte-exact readback = minutes, this decision record) and deferrable documentation. A parameterized sleeve family on the custom platform is the durable fix (post-competition).",
+    "Counterweight recorded: one crash-tape regime, small n, ETF-short proxy overstates put P&L, and the 0DTE premium decays against a bounce that keeps going. All disclosed in the deployed §5e text; the 0.5×/2× premium exits and the 15:45 ET hard close bound the loss at ~$1,000–2,000 worst case."
+  ],
+  "deployed_change": {
+    "version": "v17.14",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain (0053 block appended after the 0051 chain; put_5d slice end marker moved to the §5e header), verified byte-exact by test_exact_source and test_bear_fade_sleeve_0053",
+    "rules": [
+      "§5e evaluates 10:00–11:30 ET 2026-11-25 only; falling-day gate spot <= 0.995 × prior_close; bounce gate spot >= 1.005 × session_low; one contract, premium <= min($2,000, 95% verified cash); GOOGL/META funding sells at the same trigger, once per symbol; no 0046 retry; stop 0.5× / target 2×; 15:45 ET hard close.",
+      "The only options authorizations are decisions 0045 and 0053 (stated in §5d); everything else remains equities/ETFs-only under 0023.",
+      "All v17.13/v17.12/v17.11 rails, tools, skills, schedule, model and environment untouched."
+    ]
+  },
+  "deploy_ceremony": [
+    "DONE 2026-11-25T21:2x+08:00 — patch chain 0053 landed in tests/test_qca_p0_patch.py::build() (CYCLE item 4 amended, instrument-classes row extended, bear §4 row, §5e slice, §6 bullet, report contract + reason codes, intro sentence); draft mirror agents/prompts/portfolio_guard.md updated (§5e section + §6 bear block + §5d options-authorization sentence).",
+    "DONE 2026-11-25T21:2x+08:00 — p0 regenerated: 67,936 chars / 68,184 bytes, trailing newline; title v17.14; sha256 bce0ebc10db3d632e1577d81c5c10cba3ae5c2fd70986e3f4e8fead1dc663e2f.",
+    "DONE 2026-11-25T21:2x+08:00 — full local suite green: 48 tests OK, 1 pre-existing skip, 0 failures, including tests/test_tc_compliance.py against the exact artifact text (the user-mandated automated 45K-lesson rail) and tests/test_qca_p0_patch.py::test_bear_fade_sleeve_0053.",
+    "DONE 2026-11-25T21:29+08:00 — snapshot agents/snapshots/2026-11-25-guard-after-0053.json (system 68,184 bytes, sha256 bce0ebc1…; file sha256 5a5ee935306bb70a0dc4876eeae15cd533843a949f74dd88d12d4369225c1bbe) + manifest.json portfolio_guard row updated with PENDING_DEPLOY placeholders.",
+    "DONE 2026-11-25T21:35:15+08:00 — cloud deploy via update_forward_template (tmpl_e1df20be730c42d7e13af735, idempotency key 0053-guard-v1714-2026-11-25, system+description only). Description 'Portfolio Guard v17.14 — bear-fade put sleeve (0053)'; skills/Scout binding/moomoo MCP/model/env untouched.",
+    "DONE 2026-11-25T21:36+08:00 — GET readback VERIFIED_BYTE_EXACT: stored system 68,184 bytes, sha256 bce0ebc10db3d632e1577d81c5c10cba3ae5c2fd70986e3f4e8fead1dc663e2f identical to local p0 (byte-for-byte, trailing newline included). Schedule sched_b8d047ac0fed5e3288bc45bf never paused: ACTIVE, paused_reason null, cron 0,15,30,45,50 9-15 * * 1-5 America/New_York unchanged, next run 2026-11-25T14:00:00Z (09:00 ET), stop_at 2026-11-28T02:00:00Z; dispatch carries the 0050 retry sentence.",
+    "DONE 2026-11-25T21:36+08:00 — readback artifact agents/snapshots/2026-11-25-guard-v1714-deployed-readback.json saved; manifest deployment block flipped (deployed_at, readback VERIFIED_BYTE_EXACT, readback_artifact, readback_checks)."
+  ],
+  "approval": "Human approved 2026-11-25 SGT pre-PCE via chat (hotfix lane: deploy first, documentation after), with the confirmed minimal gate set: automated T&C compliance test + byte-exact readback + this decision record. Record written 2026-11-25 SGT."
+}

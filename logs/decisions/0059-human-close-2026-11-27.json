@@ -1,0 +1,63 @@
+{
+  "decision_id": "0059",
+  "title": "Human-authorized early close of the §5g final-session call lot (HUMAN_CLOSE)",
+  "date": "2026-11-27",
+  "decided_at_sgt": "2026-11-27T23:47:00+08:00",
+  "decided_at_et": "2026-11-27T10:47:00-05:00",
+  "status": "EXECUTED_VERIFIED",
+  "approval_source": "Human conditionally authorized a manual close on 2026-11-27, subject to verification of all checklist conditions. The supporting app screenshot reported net assets of 110,293.50 and daily P/L of +12,120.00.",
+  "override_of": "§5g exit ladder (12:30/12:45/12:50 ET). §5g deliberately has no take-profit; this is a human override of that timing, not a change to any risk limit, floor or allowlist.",
+  "account": "competition account ••9977 (simulated=true)",
+  "position": {
+    "symbol": "US.QQQ261127C638000",
+    "qty": 40,
+    "entry_order": "3082500",
+    "avg_fill_price": 4.88,
+    "cost_basis_usd": 19520.0,
+    "token": "qca-v7a-20261127-QQQ-1"
+  },
+  "checklist_all_passed": {
+    "fill_verified": "order 3082500 status filled, cum_qty 40, avg_fill_price 4.88; position qty 40 (10:45:47 ET cycle)",
+    "no_working_orders": true,
+    "market_open": "regular session, half day closes 13:00 ET",
+    "fresh_book": "bid 7.95 / ask 8.10, last 7.87, exchange data_time 2026-11-27T15:45:26Z",
+    "goal_reached": "NLV ~110.4k >= 103,122.65 (+5% target); unrealized +$12,280 (+63% on premium)",
+    "limit_only": true,
+    "post_check_defined": "position qty must reconcile to 0; order id and avg fill recorded; FINAL_FLAT_CONFIRMED"
+  },
+  "action": {
+    "type": "SELL to close, single submission",
+    "qty": 40,
+    "order_type": "LIMIT at the fresh bid",
+    "order_side": 2,
+    "reason_code": "HUMAN_CLOSE",
+    "text_token": "qca-v5t-20261127-QQQ-X1",
+    "execution_path": "one-off QCA Forward session directing Portfolio Guard (the only plane with broker tools in this session)",
+    "no_resubmission": true
+  },
+  "rationale": "The stated objective was a MINIMUM +5% total return in the final half session. The lot reached +63% on premium (+12.4% NLV) at 10:47 ET. §5g has no take-profit, so the rule would hold this entire unrealized gain until 12:30 ET, exposing it to theta and a QQQ reversal for ~105 minutes. Banking it now satisfies and exceeds the objective.",
+  "known_tradeoff": "The 17-session analogue set showed holding to 12:30 pays slightly more often (45% vs 40% of sessions) for a stock holding open+0.43%; that result was measured for a ~+0.4% outcome, not for a +63% premium position, so it does not argue for risking this gain.",
+  "risk_rails_unchanged": ["floors 58,000 / 56,000", "trading_enabled flag", "instrument allowlist", "single-leg options only", "LIMIT only"],
+  "deploy": {
+    "verification": "COMPLETED",
+    "exit_order": {
+      "order_id": "3082563",
+      "side": "SELL 40 LIMIT 6.95",
+      "avg_fill_price": 7.15,
+      "filled_at_et": "2026-11-27T11:01:36-05:00",
+      "fill_better_than_limit_usd": 800.0,
+      "realized_gross_usd": 9080.0,
+      "premium_return_pct": 46.5
+    },
+    "post_conditions": "MET — broker-reconciled at the 11:15 ET cycle (srun_7b6c1b2dc6a674db9a934241): 0 positions, 0 working orders, cash = net assets 107,214.784; §5g ladder and §6 11:30 ET flatten both FLAT_CONFIRMED",
+    "realized_and_fees": {
+      "gross_pnl_usd": 9080.0,
+      "fees_usd": 77.424,
+      "net_pnl_usd": 9002.58,
+      "day_return_pct": 9.1665,
+      "nlv_usd": 107214.784,
+      "since_start_return_pct": 7.2148
+    },
+    "known_finding": "Guard cycle flagged ORDER_NOTE_UNVERIFIED: the exit note qca-v5t-20261127-QQQ-X1 is not part of the documented §5g ladder/stop note scheme. Provenance is this decision record (HUMAN_CLOSE), which the Guard cannot read from broker state. Fix for future human closes: use a documented note prefix (HUMAN_CLOSE) so the cloud plane can map the authority."
+  }
+}

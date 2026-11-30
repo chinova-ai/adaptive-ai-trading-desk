@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run_record.schema.json",
+  "title": "Agent Run Record (every run writes one)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "agent", "runtime", "started_utc",
+               "ended_utc", "status", "reason_codes", "counts"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 8},
+    "agent": {"enum": ["scout", "portfolio_guard"]},
+    "runtime": {"enum": ["qca-forward", "desktop-local"]},
+    "started_utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "ended_utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "status": {"enum": ["OK", "DEGRADED", "SKIPPED", "FAILED"]},
+    "reason_codes": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z0-9_]+$"}},
+    "counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "summary": {"type": "string", "maxLength": 1000}
+  }
+}

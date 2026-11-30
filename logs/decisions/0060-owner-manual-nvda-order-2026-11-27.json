@@ -1,0 +1,61 @@
+{
+  "decision_id": "0060",
+  "title": "Owner-confirmed manual NVDA test order on the competition account; Guard flagged, blocked, then flattened it",
+  "date": "2026-11-27",
+  "status": "FLAT_CONFIRMED",
+  "category": "FINDING — owner-initiated manual test order, not an authorized sleeve trade",
+  "account": "competition account ••9977 (simulated=true)",
+  "facts": {
+    "order": {
+      "order_id": "3082627",
+      "side": "BUY 10 US.NVDA",
+      "avg_fill_price": 148.76,
+      "notional_usd": 1487.6,
+      "created_at_et": "2026-11-27T11:42:16-05:00",
+      "text_token": "",
+      "order_trade_time_type": 2,
+      "authorizing_sleeve_or_decision": "none at execution — owner-initiated manual tap in the Moomoo app, confirmed 2026-11-28"
+    },
+    "owner_confirmation": {
+      "confirmed_at_sgt": "2026-11-28",
+      "source": "owner chat message",
+      "summary": "The owner confirmed a manual Moomoo app test order after the agent orders had completed.",
+      "classification": "HUMAN_MANUAL_PRACTICE",
+      "intent": "verify the human order path after every agent order for the session had completed",
+      "session_context": "placed 41 minutes after the §5g lot was sold (11:01:36 ET) and 12 minutes after the 11:30 ET scheduled flatten; account was flat and in cash when the order was placed"
+    },
+    "detection": "Guard cycle at 11:45:47 ET (srun_ee5cccfbad649c6eec2e79e1) reported action HALT, risk_state EXECUTION_BLOCKED, reason_code ORDER_UNKNOWN_ESCALATED, and refused to sell an unverified position.",
+    "resolution": {
+      "order_id": "3082639",
+      "side": "SELL 10 US.NVDA LIMIT 148.98",
+      "avg_fill_price": 149.18,
+      "filled_at_et": "2026-11-27T11:50:54-05:00",
+      "text_token": "qca-v6x-20261127-NVDA-FLATTEN-3082627",
+      "authority": "scheduled 11:30 ET final flatten (FLATTEN_SCHEDULED) applied to a position it did not create",
+      "gross_pnl_usd": 4.2,
+      "fees_usd": 1.98,
+      "net_pnl_usd": 2.22,
+      "held_seconds": 518
+    },
+    "post_state": "At the 12:00:31 ET cycle (srun_f997a6fe5e4cc0e79870e841): 0 positions, 0 working orders, 19 orders total, net assets = cash = 107,216.994."
+  },
+  "rule_violations": [
+    "No deterministic text token on the buy leg — the paper API's only order identifier, so the order was indistinguishable from a rogue agent order.",
+    "order_trade_time_type 2 (extended-hours eligible) on a session where only intraday discipline had been verified — the app's default, not a deliberate choice.",
+    "Submitted at 11:42:16 ET, 12 minutes after the 11:30 ET scheduled final flatten for 2026-11-27.",
+    "No decision record preceded execution — nothing in logs/decisions told the Guard this order was expected, so it had to assume the worst.",
+    "Not reconciled by any agent before the next Guard cycle: 518 seconds of unverified exposure on an account believed to be 100% cash."
+  ],
+  "known_findings": [
+    "CONSECUTIVE-CYCLE INCONSISTENCY: at 11:45 the Guard declared EXIT_BLOCKED ('selling an unverified position is prohibited'); at 11:50 it sold the same position under FLATTEN_SCHEDULED. Two defensible rules produced opposite answers 5 minutes apart. Fix: define precedence — a scheduled final flatten outranks provenance verification when the alternative is carrying unverified exposure through a close.",
+    "The Guard could not identify the writer, and cannot: from broker state alone a human tap and an agent order are identical; only the empty token distinguished it. The owner's confirmation closes the origin question, not the observability gap. This is the same gap as ORDER_NOTE_UNVERIFIED in 0059.",
+    "Risk impact was negligible (+$2.22), but the exposure existed during a period we believed the account was 100% cash — and the same path, with a larger order or a short leg, would have carried real risk until the next cycle."
+  ],
+  "origin": "OWNER_CONFIRMED — HUMAN_MANUAL_PRACTICE. The account owner confirms (2026-11-28) the 11:42:16 ET BUY 10 US.NVDA was a manual order placed in the Moomoo app to test the human order path after all agent orders for the session had completed. No agent session or sleeve authorized it; the empty text token and the app's extended-hours default are consistent with a manual tap.",
+  "prevention": [
+    "When the owner intends to trade manually, pause the v4 schedule first (documented in the manual-takeover protocol) — otherwise the Guard will flatten the position as an unexplained order. This test demonstrated exactly that behaviour: placed 11:42, detected 11:45, flattened 11:50.",
+    "Any owner-initiated manual order should carry a token or be reported to the agent immediately so a decision record can precede the next cycle.",
+    "Give the Guard a precedence rule before the next session: a scheduled flatten outranks provenance checks when the alternative is carrying unverified exposure, logged as FLATTEN_SCHEDULED_UNVERIFIED."
+  ],
+  "resolves": "The origin question in 0060 v1 ('unexplained — awaiting owner confirmation') is closed. The precedence defect and the provenance-observability gap remain open findings."
+}

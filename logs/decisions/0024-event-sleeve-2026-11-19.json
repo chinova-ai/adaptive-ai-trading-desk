@@ -1,0 +1,67 @@
+{
+  "id": "0024",
+  "kind": "bounded_event_sleeve_authorization",
+  "status": "APPROVED",
+  "approved_by": "human",
+  "approved_at_utc": "2026-11-18T18:30:00Z",
+  "human_source": "Human approved one event exposure in a separate slot and separate name on 2026-11-18.",
+  "request": "Take one bounded, event-driven exposure inside the competition window, on a specific stock rather than options.",
+  "decision": "Authorize one event sleeve alongside the dip sleeve: at most one open event position, $10,000 notional, only an instrument from the existing 10-symbol allowlist, only the same-name-excluded slot (never the same symbol as a dip entry or an existing position), entries only in the 15:45 ET cycle from 2026-11-19 through 2026-11-24, stop 5% below entry, target +3%, hold cap 2 sessions, hard flatten 2026-11-25 15:50 ET. No options and no off-universe symbols are authorized by this decision.",
+  "why_not_options": [
+    "The Guard's cloud tool binding has no option quote, chain, screen or expiry tool, so an option entry could not be priced or verified inside the cycle.",
+    "The 5% stop and SMA(20) target have no meaning on option premium; option exits need their own semantics and their own measured evidence.",
+    "Options would be off-universe under config/instruments.json, which is a hard HALT condition under AGENTS.md.",
+    "The dip sleeve's measured edge (+0.35% mean per 6-session window, sd 1.78, worst -3.80%, 206 overlapping windows) does not extend to option payoff distributions."
+  ],
+  "scope": {
+    "activation": "2026-11-19 New York session through 2026-11-24 entries; hard flatten 2026-11-25T15:50:00-05:00",
+    "max_open_event_positions": 1,
+    "max_event_notional_usd": 10000,
+    "max_event_entries_per_day": 1,
+    "max_event_entries_in_window": 2,
+    "per_name_attempts": 1,
+    "target_multiple_of_entry": 1.03,
+    "stop_pct": 0.05,
+    "max_hold_sessions": 2,
+    "trigger_types": {
+      "E1": "EARNINGS_SHOCK_REVERSAL - earnings released within the last 5 New York sessions, beat consensus on both EPS and revenue per the cited source, and the reaction-session close was <= -3% versus the prior close",
+      "E2": "EXECUTIVE_DEPARTURE - CEO or CFO departure, resignation or removal announced within the last 10 calendar days",
+      "E3": "SECTOR_CAPITAL_EVENT - a cited sector-level capital event (large IPO pricing/listing or major funding announcement) within the last 2 sessions, linked by the source to a >= 3% one-session decline in that symbol"
+    },
+    "etf_triggers": ["E3"],
+    "verdict_requirement": "Scout verdict NORMAL for that symbol; CAUTION or DE_RISK excludes it",
+    "priority": "the dip sleeve is evaluated first in the same cycle; the event sleeve may enter only a different symbol",
+    "interaction": "counts inside the $120,000 gross cap, the 4-position cap and the $30,000 per-position cap"
+  },
+  "unchanged": [
+    "competition account last-4 9977, market_id 100, simulated only",
+    "dip sleeve: 4 positions, $30,000 per trade and per position, $120,000 gross, dip thresholds, SMA(20) target, 5-session cap",
+    "5% stop floored to the cent on both sleeves; LIMIT orders only",
+    "daily-loss halt $2,500 (net assets <= 97,500) and drawdown halt $6,000 (net assets <= 94,000)",
+    "10-symbol allowlist, no options, no off-universe symbols, no market orders",
+    "entry window 15:45 ET, order cancel 15:50 ET, final flatten 2026-11-27 12:50 ET",
+    "duplicate guard, reconcile-before-next-order, no retry of a rejected or uncertain order",
+    "decisions 0019, 0020, 0021, 0022, 0023"
+  ],
+  "method": {
+    "evidence": "no separate backtest of the event sleeve is claimed; this is an explicitly bounded discretionary sleeve, not a measured edge",
+    "bounding_logic": "worst case per event trade is the 5% stop plus gap risk on $10,000, about $500-$600; two attempts cap the planned loss near $1,200 against a $2,500 daily-loss and $6,000 drawdown halt",
+    "expected_effect": "adds at most 2 trades and $20,000 of turnover to the window; it cannot raise gross above $120,000 or positions above 4",
+    "attribution": "every event order carries a qca-v6e- token and EVENT_* reason codes, so event P&L stays separable from dip P&L in the audit"
+  },
+  "risk_notes": [
+    "An event sleeve has no measured expectancy in this repo. It is authorized as a bounded experiment, not as an edge, and must be reported as such.",
+    "A negative-reaction earnings beat can keep falling; the +3% target and 2-session cap deliberately cut the trade short rather than hold for a full recovery.",
+    "A CEO or CFO departure is usually unresolved news; the NORMAL verdict requirement is the only thing that keeps such a name out, and Scout can be wrong.",
+    "Thanksgiving week liquidity is thin; the hard 2026-11-25 flatten exists to avoid carrying an event position into the holiday."
+  ],
+  "not_authorized": [
+    "options, crypto, futures, or any symbol outside the 10-name allowlist",
+    "raising the event notional above $10,000, the event position count above 1, or the entries above 2",
+    "using an event trade to re-enter a name that stopped out, or to average down",
+    "placing event orders outside the 15:45 ET cycle",
+    "local fallback runner event execution"
+  ],
+  "deployment_gate": "local prompt and schema rewrite -> unit tests green -> snapshots with hashes -> deploy Guard and Scout -> acceptance evidence from the first event-screen cycle; the armed schedule sched_b8d047ac0fed5e3288bc45bf picks up the deployed templates",
+  "kill_switch": "pause or archive sched_b8d047ac0fed5e3288bc45bf; or remove the event sleeve block from the Guard prompt and redeploy"
+}

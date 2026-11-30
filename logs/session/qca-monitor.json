@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-18T07:12:48Z",
+  "capture_note": "Conservative retrieval-window start. Desktop read-only MCP retrieval completed around07:20UTC. Selected event metadata only; not a live feed or complete account usage ledger.",
+  "identity_id": "idn_168074f151f272d1de6f7d57",
+  "sessions": [
+    {
+      "role": "scout",
+      "session": {"id":"sess_00vudjcp2mpdskwx5n2s","identity_id":"idn_168074f151f272d1de6f7d57","created_at":"2026-11-18T06:34:58Z","status":"idle","template":{"id":"tmpl_25048a58aeace9a26930daf1","version":9},"usage":{"total_credits":0.66,"model_credits":0.62,"sandbox_runtime_credits":0.04}},
+      "events": {"has_more":true,"data":[
+        {"id":"evt_00vudl9a3a4g05it1txa","session_id":"sess_00vudjcp2mpdskwx5n2s","type":"agent.message","processed_at":"2026-11-18T06:35:38.982831Z"},
+        {"id":"evt_00vudl5kp6j9co6ik10w","session_id":"sess_00vudjcp2mpdskwx5n2s","type":"agent.mcp_tool_result","processed_at":"2026-11-18T06:35:31.637128Z","mcp_tool_use_id":"evt_00vudl2prd69siuz3o21","is_error":false},
+        {"id":"evt_00vudl52bffnk7226idk","session_id":"sess_00vudjcp2mpdskwx5n2s","type":"agent.mcp_tool_result","processed_at":"2026-11-18T06:35:31.372164Z","mcp_tool_use_id":"evt_00vudl2iyoyrkh3lawl9","is_error":false},
+        {"id":"evt_00vudl44jas5dooiwygj","session_id":"sess_00vudjcp2mpdskwx5n2s","type":"agent.mcp_tool_result","processed_at":"2026-11-18T06:35:30.886435Z","mcp_tool_use_id":"evt_00vudl2caws1sghjzrl6","is_error":false},
+        {"id":"evt_00vudl2prd69siuz3o21","session_id":"sess_00vudjcp2mpdskwx5n2s","type":"agent.mcp_tool_use","processed_at":"2026-11-18T06:35:30.279892Z","name":"news_search","evaluated_permission":"allow"},
+        {"id":"evt_00vudl2iyoyrkh3lawl9","session_id":"sess_00vudjcp2mpdskwx5n2s","type":"agent.mcp_tool_use","processed_at":"2026-11-18T06:35:30.279892Z","name":"quote_market_state","evaluated_permission":"allow"},
+        {"id":"evt_00vudl2caws1sghjzrl6","session_id":"sess_00vudjcp2mpdskwx5n2s","type":"agent.mcp_tool_use","processed_at":"2026-11-18T06:35:30.279892Z","name":"quote_stock_quote","evaluated_permission":"allow"}
+      ]}
+    },
+    {
+      "role": "portfolio_guard",
+      "session": {"id":"sess_00vudjkimoohsmig3g8f","identity_id":"idn_168074f151f272d1de6f7d57","created_at":"2026-11-18T06:35:02Z","status":"idle","template":{"id":"tmpl_e1df20be730c42d7e13af735","version":8},"usage":{"total_credits":0.67,"model_credits":0.63,"sandbox_runtime_credits":0.03}},
+      "events": {"has_more":true,"data":[
+        {"id":"evt_00vudla2qm77l6jysmqy","session_id":"sess_00vudjkimoohsmig3g8f","type":"agent.message","processed_at":"2026-11-18T06:35:37.858709Z"},
+        {"id":"evt_00vudl4utr6rk15jpwj2","session_id":"sess_00vudjkimoohsmig3g8f","type":"agent.mcp_tool_result","processed_at":"2026-11-18T06:35:31.265999Z","mcp_tool_use_id":"evt_00vudl39bkq2oetc31o4","is_error":false},
+        {"id":"evt_00vudl4fudn286koavd1","session_id":"sess_00vudjkimoohsmig3g8f","type":"agent.mcp_tool_result","processed_at":"2026-11-18T06:35:31.047336Z","mcp_tool_use_id":"evt_00vudl33pb18gzu76lj9","is_error":false},
+        {"id":"evt_00vudl39bkq2oetc31o4","session_id":"sess_00vudjkimoohsmig3g8f","type":"agent.mcp_tool_use","processed_at":"2026-11-18T06:35:30.52801Z","name":"quote_market_state","evaluated_permission":"allow"},
+        {"id":"evt_00vudl33pb18gzu76lj9","session_id":"sess_00vudjkimoohsmig3g8f","type":"agent.mcp_tool_use","processed_at":"2026-11-18T06:35:30.52801Z","name":"quote_stock_quote","evaluated_permission":"allow"}
+      ]}
+    },
+    {
+      "role": "coordination",
+      "session": {"id":"sess_00vubeu2aox6obbsst3h","identity_id":"idn_168074f151f272d1de6f7d57","created_at":"2026-11-18T06:11:08Z","status":"idle","template":{"id":"tmpl_e1df20be730c42d7e13af735","version":7},"usage":{"total_credits":0.76,"model_credits":0.72,"sandbox_runtime_credits":0.03}},
+      "events": {"has_more":true,"data":[
+        {"id":"evt_00vuc1s3exx4wq9w1lsf","session_id":"sess_00vubeu2aox6obbsst3h","type":"agent.message","processed_at":"2026-11-18T06:18:20.093713Z"},
+        {"id":"evt_00vuc1qfjvfnkt9tpnii","session_id":"sess_00vubeu2aox6obbsst3h","type":"agent.thread_message_received","processed_at":"2026-11-18T06:18:16.151592Z","from_session_thread_id":"sthr_00vuc1h7ubz0gx8sy8at"},
+        {"id":"evt_00vuc1coty60wp0wspr1","session_id":"sess_00vubeu2aox6obbsst3h","type":"agent.tool_use","processed_at":"2026-11-18T06:18:11.378823Z","name":"create_agent","evaluated_permission":"allow"}
+      ]}
+    }
+  ],
+  "schedules": {"has_more":false,"data":[
+    {"id":"sched_336609082f62c788e56c8aa3","identity_id":"idn_168074f151f272d1de6f7d57","template_id":"tmpl_e1df20be730c42d7e13af735","status":"paused","trigger_policy":{"type":"manual","last_run_at":null,"upcoming_runs_at":[]}}
+  ]}
+}

@@ -1,0 +1,4224 @@
+{
+ "source": "QCA_FORWARD_SCHEDULE_RUNS",
+ "schedule_id": "sched_b8d047ac0fed5e3288bc45bf",
+ "pulled_at": "2026-11-30",
+ "identity_id": "idn_168074f151f272d1de6f7d57",
+ "runs": [
+  {
+   "id": "srun_374362b4db0190d6c1e2103e",
+   "created_at": "2026-11-18T17:15:00Z",
+   "status": "completed",
+   "duration_ms": 38303,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T17:15:13Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "DIP_RETURN_LEG_NOT_MET",
+    "POSITION_FLAT_NO_EXIT"
+   ]
+  },
+  {
+   "id": "srun_b27ae86e96b5258e8dec6ade",
+   "created_at": "2026-11-18T17:30:00Z",
+   "status": "completed",
+   "duration_ms": 37336,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T17:30:13Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "DIP_RETURN_LEG_NOT_MET"
+   ]
+  },
+  {
+   "id": "srun_0ba453107df2c7479ec13ba7",
+   "created_at": "2026-11-18T17:45:00Z",
+   "status": "completed",
+   "duration_ms": 40367,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T17:45:16Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "DIP_RETURN_LEG_NOT_MET"
+   ]
+  },
+  {
+   "id": "srun_cb22efe7c53b80fd9a8608bd",
+   "created_at": "2026-11-18T18:00:00Z",
+   "status": "completed",
+   "duration_ms": 33386,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T18:00:11Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "DIP_RETURN_LEG_NOT_MET"
+   ]
+  },
+  {
+   "id": "srun_fc1cc8ee4252a1d385e36dd4",
+   "created_at": "2026-11-18T18:15:00Z",
+   "status": "completed",
+   "duration_ms": 90547,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T18:15:03Z",
+   "net_assets": 100000.0,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_d361b45accb6a9e71f903125",
+   "created_at": "2026-11-18T18:30:00Z",
+   "status": "completed",
+   "duration_ms": 73637,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T18:30:16Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "FIELD_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_3d65dd05f6cc2b0ea3c5c4f5",
+   "created_at": "2026-11-18T18:45:00Z",
+   "status": "completed",
+   "duration_ms": 78249,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T18:45:24Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_ec5876a29c252341c139474e",
+   "created_at": "2026-11-18T19:00:00Z",
+   "status": "completed",
+   "duration_ms": 77204,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T19:00:10Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_242e4616fae65e8618e437ee",
+   "created_at": "2026-11-18T19:15:00Z",
+   "status": "completed",
+   "duration_ms": 40880,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T19:15:14Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_9575663cd76b68f51efb7cbd",
+   "created_at": "2026-11-18T19:30:00Z",
+   "status": "completed",
+   "duration_ms": 94858,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T19:26:58Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "DIP_RETURN_LEG_NOT_MET"
+   ]
+  },
+  {
+   "id": "srun_3f372a8d75270f1dc619c0b6",
+   "created_at": "2026-11-18T19:45:00Z",
+   "status": "completed",
+   "duration_ms": 87853,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T19:45:15Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_54ffc1b5e383be0c1c2fa3cd",
+   "created_at": "2026-11-18T20:00:00Z",
+   "status": "completed",
+   "duration_ms": 51664,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T20:00:14Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_a7f4a96d63205a4eb7110be6",
+   "created_at": "2026-11-18T20:15:00Z",
+   "status": "completed",
+   "duration_ms": 94716,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T20:15:07Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_e25ed62ecfbf684c735a937b",
+   "created_at": "2026-11-18T20:30:00Z",
+   "status": "completed",
+   "duration_ms": 185751,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-18T20:33:32Z",
+   "net_assets": 100000,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_3fbb110cbcde8b178f114fe8",
+   "created_at": "2026-11-18T20:45:00Z",
+   "status": "failed",
+   "duration_ms": 240000,
+   "error_message": "consume schedule session stream failed: context deadline exceeded",
+   "action": null,
+   "decided_at_utc": null,
+   "net_assets": null,
+   "reason_codes": []
+  },
+  {
+   "id": "srun_378d4c4d7df2268bbc1a6ec4",
+   "created_at": "2026-11-19T14:00:00Z",
+   "status": "completed",
+   "duration_ms": 50800,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-19T14:00:34Z",
+   "net_assets": 100341.91,
+   "reason_codes": [
+    "MARKET_NOT_REGULAR",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_TRIGGER_NONE"
+   ]
+  },
+  {
+   "id": "srun_b0d0b01a41fb5ebc0ec91af3",
+   "created_at": "2026-11-19T14:15:00Z",
+   "status": "completed",
+   "duration_ms": 90700,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T14:15:10Z",
+   "net_assets": 100358.65,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "DIP_RETURN_LEG_NOT_MET",
+    "EVENT_TRIGGER_NONE"
+   ]
+  },
+  {
+   "id": "srun_a892ec62776d95aceb1588f8",
+   "created_at": "2026-11-19T14:30:00Z",
+   "status": "completed",
+   "duration_ms": 110826,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T14:30:10Z",
+   "net_assets": 100322.74,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "HOLD_SESSION_CAP_NOT_REACHED",
+    "NO_STOP_OR_TARGET_TOUCH"
+   ]
+  },
+  {
+   "id": "srun_02a0094b0e241c78a78ac51b",
+   "created_at": "2026-11-19T14:45:00Z",
+   "status": "completed",
+   "duration_ms": 36792,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T14:45:25Z",
+   "net_assets": 100415.89,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_5ec0ba060103181fe894441d",
+   "created_at": "2026-11-19T14:50:00Z",
+   "status": "completed",
+   "duration_ms": 94811,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T14:50:24Z",
+   "net_assets": 100408.87,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "MARKET_OPEN_REGULAR"
+   ]
+  },
+  {
+   "id": "srun_244ad89fce5fbea27e258d39",
+   "created_at": "2026-11-19T15:00:00Z",
+   "status": "completed",
+   "duration_ms": 92001,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T15:00:18Z",
+   "net_assets": 100322.47,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN"
+   ]
+  },
+  {
+   "id": "srun_4dea3bb7e8f048011a94f0df",
+   "created_at": "2026-11-19T15:15:00Z",
+   "status": "completed",
+   "duration_ms": 92225,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T15:15:22Z",
+   "net_assets": 100242.69,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_5230813db4191686f3c66521",
+   "created_at": "2026-11-19T15:30:00Z",
+   "status": "completed",
+   "duration_ms": 94981,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T15:31:22Z",
+   "net_assets": 100116.73,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_098df04eccfd05e76f11a9db",
+   "created_at": "2026-11-19T15:45:00Z",
+   "status": "completed",
+   "duration_ms": 103284,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T15:45:24Z",
+   "net_assets": 100010.89,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN"
+   ]
+  },
+  {
+   "id": "srun_d1559d8d399a9aef6b8c3584",
+   "created_at": "2026-11-19T15:50:00Z",
+   "status": "completed",
+   "duration_ms": 93098,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T15:50:21Z",
+   "net_assets": 99962.56,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_93c443fa5543950f76859bdd",
+   "created_at": "2026-11-19T16:00:00Z",
+   "status": "completed",
+   "duration_ms": 97950,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T16:00:19Z",
+   "net_assets": 100063.27,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "DIP_RETURN_LEG_NOT_MET"
+   ]
+  },
+  {
+   "id": "srun_2263bbe3fcf628c52819a17c",
+   "created_at": "2026-11-19T16:15:00Z",
+   "status": "completed",
+   "duration_ms": 100363,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T16:15:10Z",
+   "net_assets": 100055.98,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN"
+   ]
+  },
+  {
+   "id": "srun_e264a805fe917805e4ce4f61",
+   "created_at": "2026-11-19T16:30:00Z",
+   "status": "completed",
+   "duration_ms": 46986,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T16:30:19Z",
+   "net_assets": 100106.47,
+   "reason_codes": [
+    "NEW_ENTRIES_BLOCKED_CALCULATION",
+    "OUTSIDE_ENTRY_WINDOW",
+    "DAILY_BASELINE_UNVERIFIED",
+    "RISK_STATE_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_cb744a23b42fec268e43ad78",
+   "created_at": "2026-11-19T16:45:00Z",
+   "status": "completed",
+   "duration_ms": 44695,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T16:45:10Z",
+   "net_assets": 100093.24,
+   "reason_codes": [
+    "NEW_ENTRIES_BLOCKED_CALCULATION",
+    "OUTSIDE_ENTRY_WINDOW",
+    "DAILY_BASELINE_UNVERIFIED",
+    "RISK_STATE_UNVERIFIED",
+    "POSITION_OPEN",
+    "NO_EXIT_TRIGGER",
+    "OPENING_ORDER_TOKEN_NOHASH",
+    "LEGACY_DAY_ORDERS_TERMINAL_ZERO_FILL"
+   ]
+  },
+  {
+   "id": "srun_6a2f59ab22451c2d910ff198",
+   "created_at": "2026-11-19T16:50:00Z",
+   "status": "completed",
+   "duration_ms": 61673,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T16:50:16Z",
+   "net_assets": 100086.49,
+   "reason_codes": [
+    "NEW_ENTRIES_BLOCKED_CALCULATION",
+    "DAILY_BASELINE_UNVERIFIED",
+    "RISK_STATE_UNVERIFIED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_TRIGGER_NONE"
+   ]
+  },
+  {
+   "id": "srun_71ad622f347c4d93a871bb63",
+   "created_at": "2026-11-19T17:00:00Z",
+   "status": "completed",
+   "duration_ms": 83363,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T17:00:27Z",
+   "net_assets": 99869.41,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_UNVERIFIED",
+    "QUOTE_FRESHNESS_UNVERIFIED",
+    "EVENT_TRIGGER_NONE"
+   ]
+  },
+  {
+   "id": "srun_cba58097a2d99b8a6f0747c7",
+   "created_at": "2026-11-19T17:15:00Z",
+   "status": "completed",
+   "duration_ms": 67024,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T17:15:19Z",
+   "net_assets": 99753.04,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "DAILY_BASELINE_UNVERIFIED",
+    "RISK_STATE_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_20a5e45cd2a4f473fd9d2120",
+   "created_at": "2026-11-19T17:30:00Z",
+   "status": "completed",
+   "duration_ms": 50118,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T17:30:29Z",
+   "net_assets": 99913.1,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "DAILY_BASELINE_UNVERIFIED",
+    "RISK_STATE_UNVERIFIED",
+    "MARKET_REGULAR",
+    "EXIT_NOT_DUE"
+   ]
+  },
+  {
+   "id": "srun_c1c05ac121ca6fa2147d5a17",
+   "created_at": "2026-11-19T17:45:00Z",
+   "status": "completed",
+   "duration_ms": 46327,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T17:45:12Z",
+   "net_assets": 99818.87,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "DAILY_BASELINE_UNVERIFIED",
+    "RISK_STATE_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_6dcf89dd21027a14a4072724",
+   "created_at": "2026-11-19T17:50:00Z",
+   "status": "completed",
+   "duration_ms": 64672,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T17:50:21Z",
+   "net_assets": 99840.52,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "DAILY_BASELINE_UNVERIFIED",
+    "RISK_STATE_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_2c864e9504d642b83ad305d6",
+   "created_at": "2026-11-19T18:00:00Z",
+   "status": "completed",
+   "duration_ms": 54399,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T18:00:15Z",
+   "net_assets": 99785.44,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "DAILY_BASELINE_UNVERIFIED",
+    "RISK_STATE_UNVERIFIED",
+    "EVENT_TRIGGER_NONE"
+   ]
+  },
+  {
+   "id": "srun_bb7973cce4f49feec8cf00b5",
+   "created_at": "2026-11-19T18:15:00Z",
+   "status": "completed",
+   "duration_ms": 51587,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T18:15:15Z",
+   "net_assets": 99716.59,
+   "reason_codes": [
+    "DAILY_BASELINE_UNVERIFIED",
+    "RISK_STATE_UNVERIFIED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FIELD_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_f102f6a422da0f2ce7c8d783",
+   "created_at": "2026-11-19T18:30:00Z",
+   "status": "completed",
+   "duration_ms": 50857,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T18:30:19Z",
+   "net_assets": 99803.8,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_45dbeda81832bb387d6afef4",
+   "created_at": "2026-11-19T18:45:00Z",
+   "status": "completed",
+   "duration_ms": 46757,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T18:45:17Z",
+   "net_assets": 99778.69,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_e6d6d5d3e1c7b92d8075beef",
+   "created_at": "2026-11-19T18:50:00Z",
+   "status": "completed",
+   "duration_ms": 64289,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T18:50:25Z",
+   "net_assets": 99724.15,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_daa818a201fc9d100603d60e",
+   "created_at": "2026-11-19T19:00:00Z",
+   "status": "completed",
+   "duration_ms": 67435,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T19:00:20Z",
+   "net_assets": 99744.4,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_065422085d9d0933fd09f22b",
+   "created_at": "2026-11-19T19:15:00Z",
+   "status": "completed",
+   "duration_ms": 45902,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T19:15:22Z",
+   "net_assets": 99730.36,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_24dc3393f64f3ca62f24cb6a",
+   "created_at": "2026-11-19T19:30:00Z",
+   "status": "completed",
+   "duration_ms": 47889,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T19:30:22Z",
+   "net_assets": 99777.61,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "RISK_STATE_MEMORY_NOTE",
+    "EVENT_TRIGGER_NONE"
+   ]
+  },
+  {
+   "id": "srun_ec5a622a94852720f51018ea",
+   "created_at": "2026-11-19T19:45:00Z",
+   "status": "completed",
+   "duration_ms": 41962,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T19:45:12Z",
+   "net_assets": 99768.16,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_1865d9442aa84bfd34c310ba",
+   "created_at": "2026-11-19T19:50:00Z",
+   "status": "completed",
+   "duration_ms": 47233,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T19:50:21Z",
+   "net_assets": 99731.71,
+   "reason_codes": [
+    "ENTRY_CYCLE_NOT_DUE",
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "RISK_STATE_MEMORY_NOTE",
+    "EVENT_TRIGGER_NONE"
+   ]
+  },
+  {
+   "id": "srun_b4199b5b89d40e0d8f8d50c9",
+   "created_at": "2026-11-19T20:00:00Z",
+   "status": "completed",
+   "duration_ms": 38084,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T20:00:16Z",
+   "net_assets": 99663.4,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "MARKET_CLOSED_NOT_APPLICABLE"
+   ]
+  },
+  {
+   "id": "srun_6b3d3ec587f4ef0e2110dcb9",
+   "created_at": "2026-11-19T20:15:00Z",
+   "status": "completed",
+   "duration_ms": 47151,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T20:15:14Z",
+   "net_assets": 99636.67,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_d8d31a53c39799798e3ea2ed",
+   "created_at": "2026-11-19T20:30:00Z",
+   "status": "completed",
+   "duration_ms": 65259,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": null,
+   "net_assets": 99632.674,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "ENTRY_CYCLE_NOT_15_45_ET",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_a46d9e4408737689e6b14d0b",
+   "created_at": "2026-11-19T20:45:00Z",
+   "status": "failed",
+   "duration_ms": 240000,
+   "error_message": "consume schedule session stream failed: context deadline exceeded",
+   "action": null,
+   "decided_at_utc": null,
+   "net_assets": null,
+   "reason_codes": []
+  },
+  {
+   "id": "srun_3adef7a308d9411f377379e7",
+   "created_at": "2026-11-19T20:50:00Z",
+   "status": "completed",
+   "duration_ms": 93026,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-19T20:50:36Z",
+   "net_assets": 99686.35,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "UNFILLED_ENTRY_CANCELLED_1550",
+    "EVENT_NOT_EVALUATED_OUTSIDE_1545_CYCLE",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_5799bff8c8b494fde113634f",
+   "created_at": "2026-11-20T14:00:00Z",
+   "status": "completed",
+   "duration_ms": 73863,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-19T21:00:00Z",
+   "net_assets": 99370.99,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_f1b5b9f7c7194c46fab07b13",
+   "created_at": "2026-11-20T14:15:00Z",
+   "status": "completed",
+   "duration_ms": 89751,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 99414.298,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "TIME_UNVERIFIED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_1ac6dec40df404d6ebf5e1f6",
+   "created_at": "2026-11-20T14:30:00Z",
+   "status": "completed",
+   "duration_ms": 98617,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T14:30:10Z",
+   "net_assets": 99416.62,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_ee94428c191b89e1b2fa527b",
+   "created_at": "2026-11-20T14:45:00Z",
+   "status": "completed",
+   "duration_ms": 67887,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T14:45:20Z",
+   "net_assets": 99360.19,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_ad6ff906bcbc2f0c7a1daeab",
+   "created_at": "2026-11-20T14:50:00Z",
+   "status": "completed",
+   "duration_ms": 68135,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T14:50:29Z",
+   "net_assets": 99388.999,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_2eeae641e7f2bf7f02e54369",
+   "created_at": "2026-11-20T15:00:00Z",
+   "status": "completed",
+   "duration_ms": 72585,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T15:00:53Z",
+   "net_assets": 99555.94,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "NO_EXIT_TRIGGER",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_93ea4fca028ee964638f1fa2",
+   "created_at": "2026-11-20T15:15:00Z",
+   "status": "completed",
+   "duration_ms": 53372,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T15:15:16Z",
+   "net_assets": 99386.52,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_bd9d4d6e63918332cafb3173",
+   "created_at": "2026-11-20T15:30:00Z",
+   "status": "completed",
+   "duration_ms": 102394,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T15:30:56Z",
+   "net_assets": 99249.49,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "EVENT_NOT_EVALUATED_OUTSIDE_ENTRY_CYCLE",
+    "NO_TRIGGER"
+   ]
+  },
+  {
+   "id": "srun_e876e489353fec68794cf606",
+   "created_at": "2026-11-20T15:45:00Z",
+   "status": "completed",
+   "duration_ms": 73050,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T15:45:24Z",
+   "net_assets": 99169.03,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "QUOTE_FRESHNESS_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_c602314d7b880ce96ae819cc",
+   "created_at": "2026-11-20T15:50:00Z",
+   "status": "completed",
+   "duration_ms": 51445,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T15:50:16Z",
+   "net_assets": 99229.24,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_591af1b3a843531113791aac",
+   "created_at": "2026-11-20T16:00:00Z",
+   "status": "completed",
+   "duration_ms": 64468,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T16:00:25Z",
+   "net_assets": 99177.67,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_TRIGGER_NONE",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_bb12998a5db162bbe0e8fe22",
+   "created_at": "2026-11-20T16:15:00Z",
+   "status": "completed",
+   "duration_ms": 72590,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": null,
+   "net_assets": 99207.91,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "MARKET_REGULAR_SESSION",
+    "RISK_STATE_MEMORY_NOTE",
+    "INTRADAY_STOP_BREACH_UNPOLLED",
+    "HOLD_DUE_NO_TRIGGER"
+   ]
+  },
+  {
+   "id": "srun_e97c829d5ffc05f9e9c8c3c4",
+   "created_at": "2026-11-20T16:30:00Z",
+   "status": "completed",
+   "duration_ms": 81232,
+   "error_message": null,
+   "action": "EXIT",
+   "decided_at_utc": "2026-11-20T16:30:42Z",
+   "net_assets": 99095.64,
+   "reason_codes": [
+    "STOP_TOUCHED",
+    "QUOTE_STALE",
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "SNAPSHOT_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_05cf39e1d1afed3ca94bb3d7",
+   "created_at": "2026-11-20T16:45:00Z",
+   "status": "completed",
+   "duration_ms": 48980,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T16:45:25Z",
+   "net_assets": 99095.64,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "FLAT"
+   ]
+  },
+  {
+   "id": "srun_df23beb34b4b517189910115",
+   "created_at": "2026-11-20T16:50:00Z",
+   "status": "completed",
+   "duration_ms": 53230,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T16:50:24Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_84f3dcb22e43bdd4c5119575",
+   "created_at": "2026-11-20T17:00:00Z",
+   "status": "completed",
+   "duration_ms": 66536,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T17:00:03Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_fc1c8f484856791e2bee41ca",
+   "created_at": "2026-11-20T17:15:00Z",
+   "status": "completed",
+   "duration_ms": 58861,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T17:15:22Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "ACCOUNT_SNAPSHOT_UNDATED"
+   ]
+  },
+  {
+   "id": "srun_c1436a0ed9768827bad353a1",
+   "created_at": "2026-11-20T17:30:00Z",
+   "status": "completed",
+   "duration_ms": 61363,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T17:30:25Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_dd19fe1c3a1781648589a810",
+   "created_at": "2026-11-20T17:45:00Z",
+   "status": "completed",
+   "duration_ms": 79407,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T17:45:37Z",
+   "net_assets": 99095.64,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_c72bfa1fdbd65b5d2c16a068",
+   "created_at": "2026-11-20T17:50:00Z",
+   "status": "completed",
+   "duration_ms": 63451,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T17:50:20Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "NO_OPEN_POSITIONS",
+    "NO_WORKING_ORDERS"
+   ]
+  },
+  {
+   "id": "srun_838ded0d142f54ba0446586c",
+   "created_at": "2026-11-20T18:00:00Z",
+   "status": "completed",
+   "duration_ms": 58791,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T18:00:30Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "FLAT_RECONCILED"
+   ]
+  },
+  {
+   "id": "srun_23ea708b126159b7e825f3f8",
+   "created_at": "2026-11-20T18:15:00Z",
+   "status": "completed",
+   "duration_ms": 54201,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T18:15:27Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_9581feed47f3674233791429",
+   "created_at": "2026-11-20T18:30:00Z",
+   "status": "completed",
+   "duration_ms": 72635,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T18:30:26Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_f6c6fe73ed7c040f53c61f25",
+   "created_at": "2026-11-20T18:45:00Z",
+   "status": "completed",
+   "duration_ms": 48156,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T18:45:21Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "NO_POSITION",
+    "NO_WORKING_ORDERS",
+    "MARKET_REGULAR"
+   ]
+  },
+  {
+   "id": "srun_815c6d1601a70745ccd67ca3",
+   "created_at": "2026-11-20T18:50:00Z",
+   "status": "completed",
+   "duration_ms": 66937,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "EVENT_TRIGGER_NONE"
+   ]
+  },
+  {
+   "id": "srun_3b335641189caad66f14d123",
+   "created_at": "2026-11-20T19:00:00Z",
+   "status": "completed",
+   "duration_ms": 53010,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T19:00:23Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "FLAT_CONFIRMED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_f9bcb51f6797e65f90da0088",
+   "created_at": "2026-11-20T19:15:00Z",
+   "status": "completed",
+   "duration_ms": 57755,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T19:15:03Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_NOT_EVALUATED_OUTSIDE_ENTRY_CYCLE",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_e4f5c1fd71f4cb5ea46fb113",
+   "created_at": "2026-11-20T19:30:00Z",
+   "status": "completed",
+   "duration_ms": 64555,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T19:30:02Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_12cce2fa2ae06b80fac48a56",
+   "created_at": "2026-11-20T19:45:00Z",
+   "status": "completed",
+   "duration_ms": 72623,
+   "error_message": null,
+   "action": null,
+   "decided_at_utc": null,
+   "net_assets": null,
+   "reason_codes": []
+  },
+  {
+   "id": "srun_d9a511a95877ad862d2f8423",
+   "created_at": "2026-11-20T19:50:00Z",
+   "status": "completed",
+   "duration_ms": 85227,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T19:50:39Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_9c8931ac8f2d8cf7de5136a1",
+   "created_at": "2026-11-20T20:00:00Z",
+   "status": "completed",
+   "duration_ms": 72053,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T20:00:35Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "MARKET_REGULAR_SESSION"
+   ]
+  },
+  {
+   "id": "srun_30684e68c866469aef02f7ee",
+   "created_at": "2026-11-20T20:15:00Z",
+   "status": "completed",
+   "duration_ms": 67703,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T20:15:29Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_b1ed2e00204cb63d36dc3216",
+   "created_at": "2026-11-20T20:30:00Z",
+   "status": "completed",
+   "duration_ms": 81868,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-20T20:30:37Z",
+   "net_assets": 99095.643,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_9f49ed05d978c6100283000d",
+   "created_at": "2026-11-20T20:45:00Z",
+   "status": "completed",
+   "duration_ms": 188385,
+   "error_message": null,
+   "action": null,
+   "decided_at_utc": null,
+   "net_assets": null,
+   "reason_codes": []
+  },
+  {
+   "id": "srun_0f4f7e648946b94e481ce7c0",
+   "created_at": "2026-11-20T20:50:00Z",
+   "status": "completed",
+   "duration_ms": 69356,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-20T20:50:10Z",
+   "net_assets": 99129.486,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_8e39031b90573308741537bc",
+   "created_at": "2026-11-23T14:00:00Z",
+   "status": "completed",
+   "duration_ms": 83074,
+   "error_message": null,
+   "action": null,
+   "decided_at_utc": null,
+   "net_assets": null,
+   "reason_codes": []
+  },
+  {
+   "id": "srun_6b0d84da24debc52596a3788",
+   "created_at": "2026-11-23T14:15:00Z",
+   "status": "completed",
+   "duration_ms": 102513,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 101048.621,
+   "reason_codes": [
+    "MARKET_NOT_REGULAR",
+    "OUTSIDE_ENTRY_WINDOW",
+    "TIME_UNVERIFIED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_ab74c71c5bb75eeb7b00ac5e",
+   "created_at": "2026-11-23T14:30:00Z",
+   "status": "completed",
+   "duration_ms": 92588,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": null,
+   "net_assets": 101111.011,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "POSITION_OPEN"
+   ]
+  },
+  {
+   "id": "srun_4af46499fafa1ad76c0e0095",
+   "created_at": "2026-11-23T14:45:00Z",
+   "status": "completed",
+   "duration_ms": 80969,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T14:45:45Z",
+   "net_assets": 100324.296,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "SNAPSHOT_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_e75b7e7ff32e3ccb79226ce9",
+   "created_at": "2026-11-23T14:50:00Z",
+   "status": "completed",
+   "duration_ms": 84919,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T14:50:52Z",
+   "net_assets": 100381.911,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_baa1a69e25082f78309a14e0",
+   "created_at": "2026-11-23T15:00:00Z",
+   "status": "completed",
+   "duration_ms": 82123,
+   "error_message": null,
+   "action": null,
+   "decided_at_utc": null,
+   "net_assets": null,
+   "reason_codes": []
+  },
+  {
+   "id": "srun_526d86554063577ec85db4b9",
+   "created_at": "2026-11-23T15:15:00Z",
+   "status": "completed",
+   "duration_ms": 53652,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T15:15:23Z",
+   "net_assets": 100761.841,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_cbd74633d9e1ccf5ae37e15a",
+   "created_at": "2026-11-23T15:30:00Z",
+   "status": "completed",
+   "duration_ms": 83089,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T15:30:21Z",
+   "net_assets": 101083.681,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_4f176359dcd1aa2ddbc2c401",
+   "created_at": "2026-11-23T15:45:00Z",
+   "status": "completed",
+   "duration_ms": 65796,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T15:44:44Z",
+   "net_assets": 100931.101,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "HOLD_SESSION_CAP_NOT_DUE"
+   ]
+  },
+  {
+   "id": "srun_468e009365afe274fa1c3d7d",
+   "created_at": "2026-11-23T15:50:00Z",
+   "status": "completed",
+   "duration_ms": 74103,
+   "error_message": null,
+   "action": null,
+   "decided_at_utc": null,
+   "net_assets": null,
+   "reason_codes": []
+  },
+  {
+   "id": "srun_a3793b55ec75eb1fd70241cb",
+   "created_at": "2026-11-23T16:15:00Z",
+   "status": "completed",
+   "duration_ms": 48479,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T16:15:19Z",
+   "net_assets": 101003.025,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_fa26132504f60a7e70e512f4",
+   "created_at": "2026-11-23T16:30:00Z",
+   "status": "completed",
+   "duration_ms": 108319,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T16:31:12Z",
+   "net_assets": 101018.446,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "KLINE_PAYLOAD_TRUNCATED",
+    "ENTRY_SCREENING_SKIPPED_CLOCK_SLOT"
+   ]
+  },
+  {
+   "id": "srun_a937658a5ab142f5f27e09e7",
+   "created_at": "2026-11-23T16:45:00Z",
+   "status": "completed",
+   "duration_ms": 63534,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T16:45:45Z",
+   "net_assets": 100873.696,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_84af5d217cb3be8fdee94ecd",
+   "created_at": "2026-11-23T16:50:00Z",
+   "status": "completed",
+   "duration_ms": 64524,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T16:50:32Z",
+   "net_assets": 101016.521,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_efd1caecaa185c5d920fd7be",
+   "created_at": "2026-11-23T17:00:00Z",
+   "status": "completed",
+   "duration_ms": 59967,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T16:59:40Z",
+   "net_assets": 101166.676,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_407f13cad0d94d75ca1ec14e",
+   "created_at": "2026-11-23T17:15:00Z",
+   "status": "completed",
+   "duration_ms": 68866,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T17:15:47Z",
+   "net_assets": 101275.231,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_18927d299e9b18fa8c089e78",
+   "created_at": "2026-11-23T17:30:00Z",
+   "status": "completed",
+   "duration_ms": 50816,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T17:30:20Z",
+   "net_assets": 101166.206,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_1d8af45ea859ecc69d7d392f",
+   "created_at": "2026-11-23T17:45:00Z",
+   "status": "completed",
+   "duration_ms": 78227,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T17:45:49Z",
+   "net_assets": 101087.731,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_1f7c9426be5513f99364c1a0",
+   "created_at": "2026-11-23T17:50:00Z",
+   "status": "completed",
+   "duration_ms": 87529,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T17:50:32Z",
+   "net_assets": 101024.111,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_078b72edd0515068e53c1fcf",
+   "created_at": "2026-11-23T18:00:00Z",
+   "status": "completed",
+   "duration_ms": 50540,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T18:00:17Z",
+   "net_assets": 101211.226,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "NO_ENTRY_CYCLE",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_b2330a9944a1489e409c9192",
+   "created_at": "2026-11-23T18:15:00Z",
+   "status": "completed",
+   "duration_ms": 64308,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T18:15:24Z",
+   "net_assets": 101305.341,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "NO_EXIT_TRIGGER"
+   ]
+  },
+  {
+   "id": "srun_1bd76ca3a10991eb9af41cbe",
+   "created_at": "2026-11-23T18:30:00Z",
+   "status": "completed",
+   "duration_ms": 67564,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T18:30:24Z",
+   "net_assets": 101300.931,
+   "reason_codes": [
+    "RISK_STATE_MEMORY_NOTE",
+    "OUTSIDE_ENTRY_WINDOW",
+    "SNAPSHOT_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_ef66a5da26af874122bf158b",
+   "created_at": "2026-11-23T18:45:00Z",
+   "status": "completed",
+   "duration_ms": 66485,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": null,
+   "net_assets": 101214.861,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_0af6aee7669c66c6e1c8510a",
+   "created_at": "2026-11-23T18:50:00Z",
+   "status": "completed",
+   "duration_ms": 56205,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T18:50:39Z",
+   "net_assets": 101251.681,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "NO_EXIT_TRIGGER",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_02d44f784c6f52e500ce90a4",
+   "created_at": "2026-11-23T19:00:00Z",
+   "status": "completed",
+   "duration_ms": 80580,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T19:00:28Z",
+   "net_assets": 101197.841,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_ccf27d6dd3c2f59466a9ab4f",
+   "created_at": "2026-11-23T19:15:00Z",
+   "status": "completed",
+   "duration_ms": 61047,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T19:15:17Z",
+   "net_assets": 101299.036,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "POSITION_OPEN"
+   ]
+  },
+  {
+   "id": "srun_f07ac085bca73ba815a5483a",
+   "created_at": "2026-11-23T19:30:00Z",
+   "status": "completed",
+   "duration_ms": 59624,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T19:30:26Z",
+   "net_assets": 101298.301,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "HOLD_SESSION_CAP"
+   ]
+  },
+  {
+   "id": "srun_07b70adc51e31ef88ae9d485",
+   "created_at": "2026-11-23T19:45:00Z",
+   "status": "completed",
+   "duration_ms": 52170,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-23T19:45:29Z",
+   "net_assets": 101157.756,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_7d050be24e694d8ed36efed8",
+   "created_at": "2026-11-23T19:50:00Z",
+   "status": "completed",
+   "duration_ms": 47389,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T19:50:15Z",
+   "net_assets": 101171.371,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_fc1ccfd7b218276f3a57c625",
+   "created_at": "2026-11-23T20:00:00Z",
+   "status": "completed",
+   "duration_ms": 64338,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T20:00:28Z",
+   "net_assets": 101256.666,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_0ffc17c424dcd86de8a0d985",
+   "created_at": "2026-11-23T20:15:00Z",
+   "status": "completed",
+   "duration_ms": 63147,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T20:15:19Z",
+   "net_assets": 101290.121,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_55f3deeb384aa2c1825cda8e",
+   "created_at": "2026-11-23T20:30:00Z",
+   "status": "completed",
+   "duration_ms": 77855,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T20:30:34Z",
+   "net_assets": 101342.216,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_f54ba617505f635767d19e8e",
+   "created_at": "2026-11-23T20:45:00Z",
+   "status": "completed",
+   "duration_ms": 128592,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-23T20:46:25Z",
+   "net_assets": 101390.311,
+   "reason_codes": [
+    "ORDER_REJECTED",
+    "ORDER_UNKNOWN_ESCALATED",
+    "SCOUT_UNAVAILABLE",
+    "TARGET_TOO_CLOSE",
+    "DIP_RETURN_LEG_NOT_MET",
+    "CAP_NOT_IN_CRASH",
+    "EVENT_TRIGGER_NONE",
+    "NO_BROKER_NATIVE_STOP"
+   ]
+  },
+  {
+   "id": "srun_31078659c085e82c55da5772",
+   "created_at": "2026-11-23T20:50:00Z",
+   "status": "completed",
+   "duration_ms": 63910,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-23T20:50:20Z",
+   "net_assets": 101303.921,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_48e737996281271eab46cd3f",
+   "created_at": "2026-11-24T14:00:00Z",
+   "status": "completed",
+   "duration_ms": 75485,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-23T21:00:00Z",
+   "net_assets": 100648.091,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_30c5940cb633004701278e21",
+   "created_at": "2026-11-24T14:15:00Z",
+   "status": "completed",
+   "duration_ms": 69199,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-24T14:15:21Z",
+   "net_assets": 100728.441,
+   "reason_codes": [
+    "MARKET_NOT_REGULAR",
+    "PRE_MARKET_BEGIN",
+    "OUTSIDE_ENTRY_WINDOW",
+    "OUTSIDE_1545_ENTRY_CYCLE",
+    "EVENT_SLEEVE_NOT_EVALUATED",
+    "CAP_SLEEVE_NOT_EVALUATED",
+    "PUT_SLEEVE_NOT_EVALUATED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_d24d13fdb322fa9197f5f66a",
+   "created_at": "2026-11-24T14:30:00Z",
+   "status": "completed",
+   "duration_ms": 77367,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T14:30:09Z",
+   "net_assets": 100862.011,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_5998d43c78e2a330ba650c7d",
+   "created_at": "2026-11-24T14:45:00Z",
+   "status": "completed",
+   "duration_ms": 67602,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T14:45:35Z",
+   "net_assets": 100845.371,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "BROKER_VALUATION_STALENESS_NOTE"
+   ]
+  },
+  {
+   "id": "srun_3e176aa9f0c7a71bda6a05cf",
+   "created_at": "2026-11-24T14:50:00Z",
+   "status": "completed",
+   "duration_ms": 54315,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T14:50:31Z",
+   "net_assets": 100890.051,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_3a411d5e1522e3e858203877",
+   "created_at": "2026-11-24T15:00:00Z",
+   "status": "completed",
+   "duration_ms": 66926,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T15:00:16Z",
+   "net_assets": 101103.637,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_db45305f2395dbef3144df40",
+   "created_at": "2026-11-24T15:15:00Z",
+   "status": "completed",
+   "duration_ms": 64251,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T15:15:28Z",
+   "net_assets": 101107.441,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_7b23d37b92ee84e00f8ece62",
+   "created_at": "2026-11-24T15:30:00Z",
+   "status": "completed",
+   "duration_ms": 58267,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T15:30:31Z",
+   "net_assets": 100743.662,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "NO_WORKING_ORDERS"
+   ]
+  },
+  {
+   "id": "srun_6dcae6e5f8bf396d0e031a9b",
+   "created_at": "2026-11-24T15:45:00Z",
+   "status": "completed",
+   "duration_ms": 52594,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T15:45:24Z",
+   "net_assets": 100574.034,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "SLEEVES_NOT_15_45_CYCLE"
+   ]
+  },
+  {
+   "id": "srun_e8daef976ffa8a6eb71a2681",
+   "created_at": "2026-11-24T15:50:00Z",
+   "status": "completed",
+   "duration_ms": 59143,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T15:50:12Z",
+   "net_assets": 100698.911,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "NO_WORKING_ORDERS"
+   ]
+  },
+  {
+   "id": "srun_ac09b0260ec24d3245796988",
+   "created_at": "2026-11-24T16:00:00Z",
+   "status": "completed",
+   "duration_ms": 60811,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T16:00:23Z",
+   "net_assets": 100642.586,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_e46c525a1c03eeff475fa73b",
+   "created_at": "2026-11-24T16:15:00Z",
+   "status": "completed",
+   "duration_ms": 60718,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T16:15:23Z",
+   "net_assets": 100446.768,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "POSITION_OPEN"
+   ]
+  },
+  {
+   "id": "srun_b61745a18cff699ba337b924",
+   "created_at": "2026-11-24T16:30:00Z",
+   "status": "completed",
+   "duration_ms": 48922,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T16:30:16Z",
+   "net_assets": 100534.961,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_f74ff13dc80c68d4a4e5592c",
+   "created_at": "2026-11-24T16:45:00Z",
+   "status": "completed",
+   "duration_ms": 64845,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T16:45:37Z",
+   "net_assets": 100588.091,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_d0b0754f15e555ed4f3595a3",
+   "created_at": "2026-11-24T16:50:00Z",
+   "status": "completed",
+   "duration_ms": 55039,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T16:50:36Z",
+   "net_assets": 100600.656,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_d8ef3bda8642197c2f42ea6c",
+   "created_at": "2026-11-24T17:00:00Z",
+   "status": "completed",
+   "duration_ms": 56754,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T17:00:37Z",
+   "net_assets": 100458.911,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "STOP_POLLED_NOT_CONTINUOUS"
+   ]
+  },
+  {
+   "id": "srun_0160825d44a33203c43889ad",
+   "created_at": "2026-11-24T17:15:00Z",
+   "status": "completed",
+   "duration_ms": 60701,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T17:15:22Z",
+   "net_assets": 100725.451,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_10242dba5c40d43c807e03f7",
+   "created_at": "2026-11-24T17:30:00Z",
+   "status": "completed",
+   "duration_ms": 72857,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T17:30:32Z",
+   "net_assets": 100769.641,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "RISK_STATE_MEMORY_NOTE",
+    "EVENT_WINDOW_CYCLE_NOT_1545",
+    "CAP_CYCLE_NOT_1545",
+    "PUT_CYCLE_NOT_1545"
+   ]
+  },
+  {
+   "id": "srun_5c355dbe4482ae9c44ff34e3",
+   "created_at": "2026-11-24T17:45:00Z",
+   "status": "completed",
+   "duration_ms": 64878,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T17:45:25Z",
+   "net_assets": 100893.691,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_61061f10323927c44eae7292",
+   "created_at": "2026-11-24T17:50:00Z",
+   "status": "completed",
+   "duration_ms": 62440,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T17:50:16Z",
+   "net_assets": 100814.006,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_ee6ea111409723c9176082d0",
+   "created_at": "2026-11-24T18:00:00Z",
+   "status": "completed",
+   "duration_ms": 58488,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T18:00:21Z",
+   "net_assets": 100916.736,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_6b6a65e69988c0f85a95d740",
+   "created_at": "2026-11-24T18:15:00Z",
+   "status": "completed",
+   "duration_ms": 76824,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T18:15:45Z",
+   "net_assets": 100818.611,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_59a7cea27cc80792bb647609",
+   "created_at": "2026-11-24T18:30:00Z",
+   "status": "completed",
+   "duration_ms": 50127,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T18:30:13Z",
+   "net_assets": 100781.876,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_OPEN",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_a27fb90f5290ef6b51093b8e",
+   "created_at": "2026-11-24T18:45:00Z",
+   "status": "completed",
+   "duration_ms": 68249,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T18:45:20Z",
+   "net_assets": 100730.401,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_b124896ea7552a321141f84d",
+   "created_at": "2026-11-24T18:50:00Z",
+   "status": "completed",
+   "duration_ms": 69548,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T18:50:26Z",
+   "net_assets": 100737.141,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_162a54f384032f6e5f8ee1d5",
+   "created_at": "2026-11-24T19:00:00Z",
+   "status": "completed",
+   "duration_ms": 65172,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T19:00:38Z",
+   "net_assets": 100674.591,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "POSITION_OPEN",
+    "MARKET_OPEN_NO_ENTRY_CYCLE"
+   ]
+  },
+  {
+   "id": "srun_61d9fc777f5d1fbb1102a832",
+   "created_at": "2026-11-24T19:15:00Z",
+   "status": "completed",
+   "duration_ms": 69865,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T19:15:35Z",
+   "net_assets": 100739.076,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_28923f26751388823fb2c155",
+   "created_at": "2026-11-24T19:30:00Z",
+   "status": "completed",
+   "duration_ms": 90403,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T19:30:50Z",
+   "net_assets": 100797.52,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_021a18beb086c596d22d6305",
+   "created_at": "2026-11-24T19:45:00Z",
+   "status": "completed",
+   "duration_ms": 61676,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T19:45:18Z",
+   "net_assets": 100687.131,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_800e9dfb49520676c13b52a0",
+   "created_at": "2026-11-24T19:50:00Z",
+   "status": "completed",
+   "duration_ms": 80724,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T19:50:36Z",
+   "net_assets": 100639.159,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "NO_EXIT_TRIGGER",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_9d112728489916c62f138fe3",
+   "created_at": "2026-11-24T20:00:00Z",
+   "status": "completed",
+   "duration_ms": 103984,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T20:00:28Z",
+   "net_assets": 100550.025,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "SCOUT_NOT_DELEGATED_OUTSIDE_ENTRY_CYCLE",
+    "KLINE_PAYLOAD_TRUNCATED_PARTIAL"
+   ]
+  },
+  {
+   "id": "srun_59d543f5cc8113ad19417ccb",
+   "created_at": "2026-11-24T20:15:00Z",
+   "status": "completed",
+   "duration_ms": 71139,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T20:15:18Z",
+   "net_assets": 100605.771,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_914c7c90697992e5de5f87b9",
+   "created_at": "2026-11-24T20:30:00Z",
+   "status": "completed",
+   "duration_ms": 65406,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T20:30:31Z",
+   "net_assets": 100532.671,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_6dd8702e0421e5e7c47c86fa",
+   "created_at": "2026-11-24T20:45:00Z",
+   "status": "completed",
+   "duration_ms": 180619,
+   "error_message": null,
+   "action": "ENTER",
+   "decided_at_utc": "2026-11-24T20:47:15Z",
+   "net_assets": 100651.974,
+   "reason_codes": [
+    "SCOUT_CAUTION_REDUCED",
+    "SCOUT_DE_RISK",
+    "POSITION_OPEN",
+    "DIP_RETURN_LEG_NOT_MET",
+    "EVENT_TRIGGER_NONE",
+    "CAP_SPY_HELD",
+    "PUT_PREM_BELOW_FLOOR",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_19a815c16da6948ce094e6f5",
+   "created_at": "2026-11-24T20:50:00Z",
+   "status": "completed",
+   "duration_ms": 74676,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-24T20:50:45Z",
+   "net_assets": 100794.661,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_CAP_REACHED",
+    "CAP_SPY_HELD",
+    "EVENT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_80cf90353a81441e559db878",
+   "created_at": "2026-11-25T14:00:00Z",
+   "status": "completed",
+   "duration_ms": 110259,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 97886.711,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "MARKET_NOT_REGULAR",
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "POSITION_CAP_REACHED",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_e6676e9696c06060c5933373",
+   "created_at": "2026-11-25T14:15:00Z",
+   "status": "completed",
+   "duration_ms": 89940,
+   "error_message": null,
+   "action": "FLATTEN",
+   "decided_at_utc": null,
+   "net_assets": 97882.061,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_4f667694513b5348255f684f",
+   "created_at": "2026-11-25T14:30:00Z",
+   "status": "completed",
+   "duration_ms": 178860,
+   "error_message": null,
+   "action": "FLATTEN",
+   "decided_at_utc": "2026-11-25T14:32:12Z",
+   "net_assets": 97478.098,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "MARKET_REGULAR_OPEN"
+   ]
+  },
+  {
+   "id": "srun_dc9eee7ada195549ebded92a",
+   "created_at": "2026-11-25T14:45:00Z",
+   "status": "completed",
+   "duration_ms": 58852,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T14:45:06Z",
+   "net_assets": 97478.098,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_NOT_IN_CRASH",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_d75b53209be74487e5189278",
+   "created_at": "2026-11-25T14:50:00Z",
+   "status": "completed",
+   "duration_ms": 74122,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T14:50:25Z",
+   "net_assets": 97478.098,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_22d3bc8a583a9c6f5d237307",
+   "created_at": "2026-11-25T15:00:00Z",
+   "status": "completed",
+   "duration_ms": 181769,
+   "error_message": null,
+   "action": "ENTER",
+   "decided_at_utc": "2026-11-25T15:02:18Z",
+   "net_assets": 97478.098,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "MARKET_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_1b706a38d0740110d367c9d1",
+   "created_at": "2026-11-25T15:15:00Z",
+   "status": "completed",
+   "duration_ms": 66071,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-25T15:15:32Z",
+   "net_assets": 97747.468,
+   "reason_codes": [
+    "LOSS_EXIT",
+    "DAILY_LOSS_HALT",
+    "BEAR_ALREADY_ENTERED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_9681e2ae16886d5d45a3a8a1",
+   "created_at": "2026-11-25T15:30:00Z",
+   "status": "completed",
+   "duration_ms": 65411,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-25T15:30:14Z",
+   "net_assets": 98273.468,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "BEAR_ALREADY_ENTERED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "FLATTEN_SCHEDULED"
+   ]
+  },
+  {
+   "id": "srun_fae5ec876cbb239b70413571",
+   "created_at": "2026-11-25T15:45:00Z",
+   "status": "completed",
+   "duration_ms": 71913,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-25T15:45:27Z",
+   "net_assets": 98121.47,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_ALREADY_ENTERED",
+    "FLATTEN_SCHEDULED"
+   ]
+  },
+  {
+   "id": "srun_9b25fb878dcd238f6defa6bc",
+   "created_at": "2026-11-25T15:50:00Z",
+   "status": "completed",
+   "duration_ms": 78584,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-25T15:50:30Z",
+   "net_assets": 98097.47,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "BEAR_ALREADY_ENTERED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "BEAR_POSITION_HELD_UNDER_0054_EXCEPTION"
+   ]
+  },
+  {
+   "id": "srun_067575e6734fb5ce6be3f539",
+   "created_at": "2026-11-25T16:00:00Z",
+   "status": "completed",
+   "duration_ms": 88828,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-25T16:00:40Z",
+   "net_assets": 98193.468,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_NO_BOUNCE",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_727842a9f78ccaf595f970d2",
+   "created_at": "2026-11-25T16:15:00Z",
+   "status": "completed",
+   "duration_ms": 128423,
+   "error_message": null,
+   "action": "EXIT",
+   "decided_at_utc": "2026-11-25T16:17:00Z",
+   "net_assets": 98343.468,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "BEAR_NO_BOUNCE",
+    "BEAR_TAKE_PROFIT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EXIT_PENDING"
+   ]
+  },
+  {
+   "id": "srun_5a2d8e3b9330285c37671fb8",
+   "created_at": "2026-11-25T16:30:00Z",
+   "status": "completed",
+   "duration_ms": 92888,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-25T16:30:31Z",
+   "net_assets": 98352.84,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "BEAR_WINDOW_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_600dea7fcf40a700aecd9c9c",
+   "created_at": "2026-11-25T16:45:00Z",
+   "status": "completed",
+   "duration_ms": 80878,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T16:45:07Z",
+   "net_assets": 98352.838,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "BEAR_TAKE_PROFIT",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_52228ce22d43f2cc858cdd5e",
+   "created_at": "2026-11-25T16:50:00Z",
+   "status": "completed",
+   "duration_ms": 81546,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-25T16:50:04Z",
+   "net_assets": 98352.84,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "BEAR_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_TAKE_PROFIT",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_874d6914905f79041ea32a39",
+   "created_at": "2026-11-25T17:00:00Z",
+   "status": "completed",
+   "duration_ms": 67977,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T17:00:33Z",
+   "net_assets": 98352.838,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "LOSS_EXIT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "BEAR_TAKE_PROFIT"
+   ]
+  },
+  {
+   "id": "srun_4c6dbcdc0a3d8b489c1b3bc4",
+   "created_at": "2026-11-25T17:15:00Z",
+   "status": "completed",
+   "duration_ms": 83053,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-25T17:15:50Z",
+   "net_assets": 98352.84,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "BEAR_TARGET_REACHED_NOT_MET"
+   ]
+  },
+  {
+   "id": "srun_21d5ab1380ef7a26280f5630",
+   "created_at": "2026-11-25T17:30:00Z",
+   "status": "completed",
+   "duration_ms": 61439,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T17:30:06Z",
+   "net_assets": 98352.838,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "BEAR_TAKE_PROFIT"
+   ]
+  },
+  {
+   "id": "srun_ac801c216b4863dca60208ec",
+   "created_at": "2026-11-25T17:45:00Z",
+   "status": "completed",
+   "duration_ms": 68409,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T17:45:27Z",
+   "net_assets": 98352.838,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "BEAR_TARGET_IN_REACH"
+   ]
+  },
+  {
+   "id": "srun_87ab271d816bfef990b68f8a",
+   "created_at": "2026-11-25T17:50:00Z",
+   "status": "completed",
+   "duration_ms": 84564,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98352.84,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "BEAR_TAKE_PROFIT",
+    "FLAT_CONFIRMED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_a15dad0a20614e0104241184",
+   "created_at": "2026-11-25T18:00:00Z",
+   "status": "completed",
+   "duration_ms": 119391,
+   "error_message": null,
+   "action": "ENTER",
+   "decided_at_utc": null,
+   "net_assets": 98352.523,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_NOT_EVALUATED_OUTSIDE_1545_CYCLE",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "BEAR_TARGET_IN_REACH_NOT_APPLICABLE"
+   ]
+  },
+  {
+   "id": "srun_643bf57ff9238465b54c2c70",
+   "created_at": "2026-11-25T18:15:00Z",
+   "status": "completed",
+   "duration_ms": 93184,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-25T18:15:56Z",
+   "net_assets": 98321.52,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "GOAL_ALREADY_ENTERED",
+    "BEAR_WINDOW_CLOSED",
+    "BEAR_TAKE_PROFIT",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "FLATTEN_SCHEDULED",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_136dcc7103cbe543b2effd53",
+   "created_at": "2026-11-25T18:30:00Z",
+   "status": "completed",
+   "duration_ms": 107770,
+   "error_message": null,
+   "action": "EXIT",
+   "decided_at_utc": "2026-11-25T18:31:15Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "GOAL_STOP",
+    "GOAL_ALREADY_ENTERED",
+    "BEAR_TAKE_PROFIT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_4900f144ed717d569a2b2cf0",
+   "created_at": "2026-11-25T18:45:00Z",
+   "status": "completed",
+   "duration_ms": 107634,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T18:45:24Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "LOSS_EXIT",
+    "FLATTEN_CONFIRMED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_ALREADY_ENTERED",
+    "GOAL_STOP",
+    "BEAR_TAKE_PROFIT"
+   ]
+  },
+  {
+   "id": "srun_146f8ad0e54e9528a839a140",
+   "created_at": "2026-11-25T18:50:00Z",
+   "status": "completed",
+   "duration_ms": 83636,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T18:50:49Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_ALREADY_ENTERED",
+    "EVENT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_64a17e585f277369a72b00e3",
+   "created_at": "2026-11-25T19:00:00Z",
+   "status": "completed",
+   "duration_ms": 61785,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T19:00:32Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "LOSS_EXIT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "GOAL_ALREADY_ENTERED",
+    "BEAR_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_865d46ad8f86dd72b2a835c8",
+   "created_at": "2026-11-25T19:15:00Z",
+   "status": "completed",
+   "duration_ms": 75036,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T19:15:39Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FLAT_CONFIRMED",
+    "GOAL_ALREADY_ENTERED",
+    "BEAR_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "CAP_OUTSIDE_ENTRY_CYCLE"
+   ]
+  },
+  {
+   "id": "srun_38b7b759f513ee1fdb0a892d",
+   "created_at": "2026-11-25T19:30:00Z",
+   "status": "completed",
+   "duration_ms": 73431,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T19:30:08Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "LOSS_EXIT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "GOAL_ALREADY_ENTERED",
+    "BEAR_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_1d2ae308a65fd7fcfd73139c",
+   "created_at": "2026-11-25T19:45:00Z",
+   "status": "completed",
+   "duration_ms": 65974,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T19:45:42Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_WINDOW_PASSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_ALREADY_ENTERED",
+    "BEAR_TAKE_PROFIT",
+    "GOAL_STOP",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_fcb3a7d01b21c93d542b69ac",
+   "created_at": "2026-11-25T19:50:00Z",
+   "status": "completed",
+   "duration_ms": 82453,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T19:50:03Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "GOAL_ALREADY_ENTERED",
+    "BEAR_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_7e10298d314358a436114a93",
+   "created_at": "2026-11-25T20:00:00Z",
+   "status": "completed",
+   "duration_ms": 92519,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T20:00:30Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "GOAL_ALREADY_ENTERED"
+   ]
+  },
+  {
+   "id": "srun_27098d2ab6c8bee923332f3f",
+   "created_at": "2026-11-25T20:15:00Z",
+   "status": "completed",
+   "duration_ms": 67203,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T20:15:38Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "GOAL_ALREADY_ENTERED"
+   ]
+  },
+  {
+   "id": "srun_8d5f242e864e665379b8e5e6",
+   "created_at": "2026-11-25T20:30:00Z",
+   "status": "completed",
+   "duration_ms": 60541,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T20:30:04Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "GOAL_ALREADY_ENTERED",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "BEAR_TAKE_PROFIT",
+    "GOAL_STOP"
+   ]
+  },
+  {
+   "id": "srun_4d53e265c6bbc861561bf494",
+   "created_at": "2026-11-25T20:45:00Z",
+   "status": "completed",
+   "duration_ms": 72309,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T20:45:36Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "BEAR_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "GOAL_ALREADY_ENTERED"
+   ]
+  },
+  {
+   "id": "srun_9a7e4aa3494c3f940b537b72",
+   "created_at": "2026-11-25T20:50:00Z",
+   "status": "completed",
+   "duration_ms": 77525,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T20:50:31Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_SLEEVE_BLOCKED_BY_LOSS_EXIT",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_d7ebe26b5782987e1cf6c471",
+   "created_at": "2026-11-26T14:00:00Z",
+   "status": "completed",
+   "duration_ms": 52574,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_c0c674e007dbf4264d309ef7",
+   "created_at": "2026-11-26T14:15:00Z",
+   "status": "completed",
+   "duration_ms": 46257,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T21:00:00Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "DAILY_LOSS_HALT_PRIOR_SESSION_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_dc26a777e168705826dddbfd",
+   "created_at": "2026-11-26T14:30:00Z",
+   "status": "completed",
+   "duration_ms": 65172,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T21:00:00Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "DAILY_LOSS_HALT",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_45bae81c2235f186ad779010",
+   "created_at": "2026-11-26T14:45:00Z",
+   "status": "completed",
+   "duration_ms": 30212,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_b21c0d7e8d0eac5e2e31efd5",
+   "created_at": "2026-11-26T14:50:00Z",
+   "status": "completed",
+   "duration_ms": 39432,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "DAILY_LOSS_HALT_PRIOR_SESSION_EXPIRED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_174a16f0dcdc51b58b5246af",
+   "created_at": "2026-11-26T15:00:00Z",
+   "status": "completed",
+   "duration_ms": 44706,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "TIME_UNVERIFIED",
+    "RISK_STATE_MEMORY_NOTE",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "BEAR_TARGET_REACHED",
+    "GOAL_STOP"
+   ]
+  },
+  {
+   "id": "srun_56ae531335cdbb1c7956ce36",
+   "created_at": "2026-11-26T15:15:00Z",
+   "status": "completed",
+   "duration_ms": 80292,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "FLAT_CONFIRMED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_31d8c2a7996691e1b7a60a47",
+   "created_at": "2026-11-26T15:30:00Z",
+   "status": "completed",
+   "duration_ms": 34545,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_92ac9b069a7766b654ad517f",
+   "created_at": "2026-11-26T15:45:00Z",
+   "status": "completed",
+   "duration_ms": 28235,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_14cbe87a6dcbb9b67f0c58e6",
+   "created_at": "2026-11-26T15:50:00Z",
+   "status": "completed",
+   "duration_ms": 62916,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "DAILY_LOSS_HALT",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_447964ef9f957e6f45dc5fa0",
+   "created_at": "2026-11-26T16:00:00Z",
+   "status": "completed",
+   "duration_ms": 57619,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-26T01:54:59Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_f93b07a953d216af028cb060",
+   "created_at": "2026-11-26T16:15:00Z",
+   "status": "completed",
+   "duration_ms": 47439,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_5f5844d6d577e29e38a52a3a",
+   "created_at": "2026-11-26T16:30:00Z",
+   "status": "completed",
+   "duration_ms": 36424,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "FLAT_CONFIRMED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_3526b22b9212069dff5da92b",
+   "created_at": "2026-11-26T16:45:00Z",
+   "status": "completed",
+   "duration_ms": 49101,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "MARKET_STATE_AFTER_HOURS_END",
+    "SESSION_HOLIDAY_20261126",
+    "FLAT_CONFIRMED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_83f249037a70fb4b875a20e2",
+   "created_at": "2026-11-26T16:50:00Z",
+   "status": "completed",
+   "duration_ms": 48768,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "TIME_UNVERIFIED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_bfe2ddd52e395a2baf677847",
+   "created_at": "2026-11-26T17:00:00Z",
+   "status": "completed",
+   "duration_ms": 57977,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "TIME_UNVERIFIED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_7c19451c7dc0fb6d3c35b65b",
+   "created_at": "2026-11-26T17:15:00Z",
+   "status": "completed",
+   "duration_ms": 53097,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "MARKET_HOLIDAY_NON_TRADING_DAY",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "QUOTE_STALE",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_beab62c83c8b1df6e1ee4ec4",
+   "created_at": "2026-11-26T17:30:00Z",
+   "status": "completed",
+   "duration_ms": 41010,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "TIME_UNVERIFIED",
+    "RISK_STATE_MEMORY_NOTE",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_5bcbf994f48c25b985eb0be5",
+   "created_at": "2026-11-26T17:45:00Z",
+   "status": "completed",
+   "duration_ms": 43306,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "TIME_UNVERIFIED",
+    "DAILY_LOSS_HALT",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_NOT_IN_CRASH",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW"
+   ]
+  },
+  {
+   "id": "srun_a18cfebb808e3bbc87400018",
+   "created_at": "2026-11-26T17:50:00Z",
+   "status": "completed",
+   "duration_ms": 84537,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "TIME_UNVERIFIED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_f2bb73e2a33961bbbcddc875",
+   "created_at": "2026-11-26T18:00:00Z",
+   "status": "completed",
+   "duration_ms": 39482,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_ae2d230078e66199f6e09ad7",
+   "created_at": "2026-11-26T18:15:00Z",
+   "status": "completed",
+   "duration_ms": 49174,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_a4870c799524493bc6e9b566",
+   "created_at": "2026-11-26T18:30:00Z",
+   "status": "completed",
+   "duration_ms": 52700,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_NO_REGULAR_SESSION",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_861bdf77afab6e04dff20e14",
+   "created_at": "2026-11-26T18:45:00Z",
+   "status": "completed",
+   "duration_ms": 23419,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "NOT_A_TRADING_SESSION_US_HOLIDAY_20261126",
+    "GOAL_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_9caaa3eb2c10750222abb977",
+   "created_at": "2026-11-26T18:50:00Z",
+   "status": "completed",
+   "duration_ms": 31000,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_2f132049000db4d56f117118",
+   "created_at": "2026-11-26T19:00:00Z",
+   "status": "completed",
+   "duration_ms": 53958,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "DAILY_LOSS_HALT_EVIDENCE_CARRIED",
+    "FLATTEN_SCHEDULED",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_5a1301e3fb4a3cc74eb3b8e6",
+   "created_at": "2026-11-26T19:15:00Z",
+   "status": "completed",
+   "duration_ms": 70231,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-26T01:54:59Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "NO_REGULAR_SESSION",
+    "RISK_STATE_MEMORY_NOTE",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_72afa7143c4dd775f5345924",
+   "created_at": "2026-11-26T19:30:00Z",
+   "status": "completed",
+   "duration_ms": 29623,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "TIME_UNVERIFIED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_af26b150919daa3bf1419d0c",
+   "created_at": "2026-11-26T19:45:00Z",
+   "status": "completed",
+   "duration_ms": 34500,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "TIME_UNVERIFIED",
+    "RISK_STATE_MEMORY_NOTE",
+    "GOAL_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_6570acbf51eb2f6b98d76fec",
+   "created_at": "2026-11-26T19:50:00Z",
+   "status": "completed",
+   "duration_ms": 35509,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "NOT_REGULAR_SESSION",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_3fe50a78baf8362577936b06",
+   "created_at": "2026-11-26T20:00:00Z",
+   "status": "completed",
+   "duration_ms": 104962,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T21:00:00Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "DAILY_LOSS_HALT",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_54fb1e26db82306fca6261c3",
+   "created_at": "2026-11-26T20:15:00Z",
+   "status": "completed",
+   "duration_ms": 38103,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_33d6f056f1ca1b739b314516",
+   "created_at": "2026-11-26T20:30:00Z",
+   "status": "completed",
+   "duration_ms": 81661,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-26T01:54:59Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "DAILY_LOSS_HALT",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_f8d20af1330336542ca2b972",
+   "created_at": "2026-11-26T20:45:00Z",
+   "status": "completed",
+   "duration_ms": 64693,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-25T21:00:00Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "DAILY_LOSS_HALT",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_NOT_IN_CRASH",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "BEAR_TAKE_PROFIT",
+    "GOAL_WINDOW_CLOSED",
+    "GOAL_STOP",
+    "BEAR_TARGET_IN_REACH",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_0b78dc7ffb98268d69dbbf4f",
+   "created_at": "2026-11-26T20:50:00Z",
+   "status": "completed",
+   "duration_ms": 39727,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "NO_REGULAR_SESSION_US_HOLIDAY",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_54aa9be3c5a803808446953b",
+   "created_at": "2026-11-27T14:00:00Z",
+   "status": "completed",
+   "duration_ms": 85879,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TIME_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_99971efecef1d4f7f53cd345",
+   "created_at": "2026-11-27T14:15:00Z",
+   "status": "completed",
+   "duration_ms": 61695,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T14:15:27Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "FINAL_WINDOW_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "MARKET_STATE_PRE_MARKET_BEGIN"
+   ]
+  },
+  {
+   "id": "srun_ab0d65db97fabf8d93bc3a31",
+   "created_at": "2026-11-27T14:30:00Z",
+   "status": "completed",
+   "duration_ms": 175373,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T14:30:15Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "FINAL_WINDOW_CLOSED",
+    "FINAL_CALC_UNVERIFIED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_2b0783eeedbd9708e4db7466",
+   "created_at": "2026-11-27T14:45:00Z",
+   "status": "completed",
+   "duration_ms": 45312,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T14:45:12Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "FINAL_GAP_FADED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_f19837626dd7a7861cb48647",
+   "created_at": "2026-11-27T14:50:00Z",
+   "status": "completed",
+   "duration_ms": 68757,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T14:50:48Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "FINAL_GAP_FADED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_f7e81e821c266054c44adfcd",
+   "created_at": "2026-11-27T15:00:00Z",
+   "status": "completed",
+   "duration_ms": 50066,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T15:00:30Z",
+   "net_assets": 98212.21,
+   "reason_codes": [
+    "FINAL_GAP_FADED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_1c2e12fa800d96353cfad5a1",
+   "created_at": "2026-11-27T15:15:00Z",
+   "status": "completed",
+   "duration_ms": 52893,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T15:15:29Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "FINAL_GAP_FADED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_ca537d60aee3e51bf90a8f76",
+   "created_at": "2026-11-27T15:30:00Z",
+   "status": "completed",
+   "duration_ms": 77961,
+   "error_message": null,
+   "action": "ENTER",
+   "decided_at_utc": "2026-11-27T15:30:44Z",
+   "net_assets": 98212.208,
+   "reason_codes": [
+    "ORDER_WORKING"
+   ]
+  },
+  {
+   "id": "srun_35c378892f4288ed08279e47",
+   "created_at": "2026-11-27T15:45:00Z",
+   "status": "completed",
+   "duration_ms": 61082,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-27T15:45:47Z",
+   "net_assets": 108893.496,
+   "reason_codes": [
+    "FINAL_WINDOW_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_388961f27c7d40845edbc87a",
+   "created_at": "2026-11-27T15:50:00Z",
+   "status": "completed",
+   "duration_ms": 55429,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-27T15:50:15Z",
+   "net_assets": 106653.5,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_ALREADY_ENTERED",
+    "FINAL_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "FLATTEN_SCHEDULED"
+   ]
+  },
+  {
+   "id": "srun_c2c20bfdf91fdfa01b201514",
+   "created_at": "2026-11-27T16:00:00Z",
+   "status": "completed",
+   "duration_ms": 47629,
+   "error_message": null,
+   "action": "HOLD",
+   "decided_at_utc": "2026-11-27T16:00:19Z",
+   "net_assets": 106373.496,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_NOT_IN_CRASH",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "FINAL_ALREADY_ENTERED",
+    "FINAL_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_7b6c1b2dc6a674db9a934241",
+   "created_at": "2026-11-27T16:15:00Z",
+   "status": "completed",
+   "duration_ms": 50683,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T16:15:23Z",
+   "net_assets": 107214.784,
+   "reason_codes": [
+    "FINAL_WINDOW_CLOSED",
+    "FINAL_ALREADY_ENTERED",
+    "FINAL_FLAT_CONFIRMED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "RISK_STATE_MEMORY_NOTE",
+    "ORDER_NOTE_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_54d942c698e562b4917c9621",
+   "created_at": "2026-11-27T16:30:00Z",
+   "status": "completed",
+   "duration_ms": 52379,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T16:30:30Z",
+   "net_assets": 107214.78,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_WINDOW_CLOSED",
+    "FINAL_FLAT_CONFIRMED",
+    "RISK_STATE_MEMORY_NOTE",
+    "SELL_NOTE_NONCONFORMING"
+   ]
+  },
+  {
+   "id": "srun_ee5cccfbad649c6eec2e79e1",
+   "created_at": "2026-11-27T16:45:00Z",
+   "status": "completed",
+   "duration_ms": 140957,
+   "error_message": null,
+   "action": null,
+   "decided_at_utc": null,
+   "net_assets": null,
+   "reason_codes": []
+  },
+  {
+   "id": "srun_566ac035b7eddecee3b6cc56",
+   "created_at": "2026-11-27T16:50:00Z",
+   "status": "completed",
+   "duration_ms": 100471,
+   "error_message": null,
+   "action": "FLATTEN",
+   "decided_at_utc": "2026-11-27T16:50:59Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "FLATTEN_SCHEDULED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_ALREADY_ENTERED",
+    "RISK_STATE_MEMORY_NOTE",
+    "UNEXPLAINED_ORDER_ORIGIN"
+   ]
+  },
+  {
+   "id": "srun_f997a6fe5e4cc0e79870e841",
+   "created_at": "2026-11-27T17:00:00Z",
+   "status": "completed",
+   "duration_ms": 57663,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T17:00:31Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "FINAL_ALREADY_ENTERED",
+    "FINAL_WINDOW_CLOSED",
+    "FINAL_FLAT_CONFIRMED",
+    "FLATTEN_SCHEDULED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_f797ba7e9d74abcac1ec7bdc",
+   "created_at": "2026-11-27T17:15:00Z",
+   "status": "completed",
+   "duration_ms": 68099,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": null,
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_ALREADY_ENTERED",
+    "FINAL_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "FINAL_FLAT_CONFIRMED",
+    "ORDER_NOTE_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_bf9207ce7a897447d095c6ae",
+   "created_at": "2026-11-27T17:30:00Z",
+   "status": "completed",
+   "duration_ms": 54072,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T17:30:29Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "FINAL_ALREADY_ENTERED",
+    "FINAL_FLAT_CONFIRMED",
+    "RISK_STATE_MEMORY_NOTE",
+    "UNAUTHORIZED_ENTRY_EVIDENCE",
+    "EXIT_OUTSIDE_RULE_SET"
+   ]
+  },
+  {
+   "id": "srun_894dd7820487e3f4e3489a80",
+   "created_at": "2026-11-27T17:45:00Z",
+   "status": "completed",
+   "duration_ms": 79311,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T17:45:03Z",
+   "net_assets": 107216.99,
+   "reason_codes": [
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_ALREADY_ENTERED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "UNAUTHORIZED_ORDER_OBSERVED",
+    "ORDER_TOKEN_UNVERIFIED",
+    "CONCURRENT_ACTIVITY_SUSPECTED",
+    "ESCALATION_REQUIRED"
+   ]
+  },
+  {
+   "id": "srun_07826a7a95ddd35e6558bd99",
+   "created_at": "2026-11-27T17:50:00Z",
+   "status": "completed",
+   "duration_ms": 84992,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T17:50:40Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "FINAL_FLAT_CONFIRMED",
+    "FINAL_WINDOW_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "ORDER_NOTE_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_1ffaaced5278047d1371926c",
+   "created_at": "2026-11-27T18:00:00Z",
+   "status": "completed",
+   "duration_ms": 46569,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T16:50:57Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_WINDOW_CLOSED",
+    "FINAL_FLAT_CONFIRMED",
+    "ORDER_NOTE_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_72a2f22629cf8cf9472cbcd1",
+   "created_at": "2026-11-27T18:15:00Z",
+   "status": "completed",
+   "duration_ms": 74882,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:13:11Z",
+   "net_assets": 107216.99,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_WINDOW_CLOSED",
+    "FINAL_FLAT_CONFIRMED",
+    "GOAL_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_NOT_IN_CRASH",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_90de4178b96b1f79ebe76c99",
+   "created_at": "2026-11-27T18:30:00Z",
+   "status": "completed",
+   "duration_ms": 71490,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:13:11Z",
+   "net_assets": 107216.99,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "FINAL_FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_7ade40e34ae16fdd33bb2624",
+   "created_at": "2026-11-27T18:45:00Z",
+   "status": "completed",
+   "duration_ms": 58683,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:00:00Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_WINDOW_CLOSED",
+    "FINAL_FLAT_CONFIRMED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "TOKEN_UNVERIFIED",
+    "OFF_WINDOW_ENTRY_OBSERVED",
+    "EXIT_LADDER_DEVIATION_OBSERVED"
+   ]
+  },
+  {
+   "id": "srun_09b94c7b8c5106cc97831862",
+   "created_at": "2026-11-27T18:50:00Z",
+   "status": "completed",
+   "duration_ms": 51261,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:00:00Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_WINDOW_CLOSED",
+    "FLAT_CONFIRMED",
+    "UNAUTHORIZED_ENTRY_OBSERVED"
+   ]
+  },
+  {
+   "id": "srun_fe1b029eccfdda59ee6d9c8e",
+   "created_at": "2026-11-27T19:00:00Z",
+   "status": "completed",
+   "duration_ms": 78722,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:00:00Z",
+   "net_assets": 107216.99,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_ALREADY_ENTERED",
+    "FINAL_WINDOW_CLOSED",
+    "FLAT_CONFIRMED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_dd5cdea3f6dfbdac285e98b5",
+   "created_at": "2026-11-27T19:15:00Z",
+   "status": "completed",
+   "duration_ms": 45178,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:00:00Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_ALREADY_ENTERED",
+    "FINAL_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_d32da308cdefaed97ccf5631",
+   "created_at": "2026-11-27T19:30:00Z",
+   "status": "completed",
+   "duration_ms": 50824,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:13:11Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "AFTER_HOURS_BEGIN",
+    "FINAL_FLAT_CONFIRMED",
+    "FLAT_CONFIRMED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "ORDER_TOKEN_MISSING",
+    "ORDER_NOTE_UNVERIFIED",
+    "FIELD_UNVERIFIED"
+   ]
+  },
+  {
+   "id": "srun_0039e8cbc133a4fb3cc9a037",
+   "created_at": "2026-11-27T19:45:00Z",
+   "status": "completed",
+   "duration_ms": 66334,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:00:00Z",
+   "net_assets": 107216.99,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "FINAL_WINDOW_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FLAT_CONFIRMED"
+   ]
+  },
+  {
+   "id": "srun_0d487ea6c13a08a9bd35855d",
+   "created_at": "2026-11-27T19:50:00Z",
+   "status": "completed",
+   "duration_ms": 74825,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T20:07:03Z",
+   "net_assets": 107216.99,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "ORDER_UNKNOWN_ESCALATED",
+    "FINAL_WINDOW_CLOSED",
+    "FINAL_FLAT_CONFIRMED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED"
+   ]
+  },
+  {
+   "id": "srun_f33168a219c2f245666422e6",
+   "created_at": "2026-11-27T20:00:00Z",
+   "status": "completed",
+   "duration_ms": 71577,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:13:11Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_WINDOW_CLOSED",
+    "FINAL_ALREADY_ENTERED",
+    "FINAL_FLAT_CONFIRMED",
+    "ORDER_OUTSIDE_PLAN_REVIEW",
+    "NONSTANDARD_CLOSE_NOTE",
+    "DAILY_BASELINE_FEE_ESTIMATE"
+   ]
+  },
+  {
+   "id": "srun_74c853886f39f9d6bb59b8e8",
+   "created_at": "2026-11-27T20:15:00Z",
+   "status": "completed",
+   "duration_ms": 53539,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:00:00Z",
+   "net_assets": 107216.99,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_FLAT_CONFIRMED",
+    "FINAL_ALREADY_ENTERED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "EVENT_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE",
+    "PRIOR_CYCLE_ENTRY_ANOMALY"
+   ]
+  },
+  {
+   "id": "srun_c84b3de25f34239bfb6c079c",
+   "created_at": "2026-11-27T20:30:00Z",
+   "status": "completed",
+   "duration_ms": 44206,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:13:11Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "OUTSIDE_ENTRY_WINDOW",
+    "FINAL_FLAT_CONFIRMED",
+    "ORDER_NOTE_UNVERIFIED",
+    "UNAUTHORIZED_ORDER_ESCALATED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_41e178c6c843aa8268c01b4f",
+   "created_at": "2026-11-27T20:45:00Z",
+   "status": "completed",
+   "duration_ms": 54766,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T18:00:00Z",
+   "net_assets": 107216.99,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "FINAL_FLAT_CONFIRMED",
+    "EVENT_WINDOW_CLOSED",
+    "CAP_WINDOW_CLOSED",
+    "PUT_WINDOW_CLOSED",
+    "BEAR_WINDOW_CLOSED",
+    "GOAL_WINDOW_CLOSED",
+    "RISK_STATE_MEMORY_NOTE"
+   ]
+  },
+  {
+   "id": "srun_73168d8159c3e3248ddb0b3f",
+   "created_at": "2026-11-27T20:50:00Z",
+   "status": "completed",
+   "duration_ms": 63259,
+   "error_message": null,
+   "action": "NO_TRADE",
+   "decided_at_utc": "2026-11-27T20:50:36Z",
+   "net_assets": 107216.994,
+   "reason_codes": [
+    "MARKET_CLOSED",
+    "FINAL_FLAT_CONFIRMED",
+    "DAILY_BASELINE_UNVERIFIED",
+    "UNAUTHORIZED_ORDER_REVIEW",
+    "ORDER_NOTE_UNVERIFIED"
+   ]
+  }
+ ]
+}

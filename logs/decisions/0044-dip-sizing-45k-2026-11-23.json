@@ -1,0 +1,47 @@
+{
+  "id": "0044",
+  "title": "Decision 0044 — Guard v17.7.2: dip-sleeve sizing $30k → $45k per entry (cap and event sleeves unchanged)",
+  "date": "2026-11-23",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human approved increasing the single-entry size to $45,000 on 2026-11-23. The later T&C cap finding and correction are recorded in 0048.",
+  "scope": [
+    "Guard system prompt only (v17.7.1 → v17.7.2), dip-sleeve sizing only: the §4 'Per-trade notional' row, 'Position cap' row and 'Tier notional cap' row go $30,000 → $45,000; all ten rows of the §4 tier table go 30,000 → 45,000; the buying-power check 'buys <=30000 (event <=10000)' goes to 'buys <=45000 (event <=10000)'; the §5 dip '**Size.**' formula becomes notional = min(45000, tier_cap, 120000 - committed_exposure); the verdict-gate CAUTION cap scales with the new size, 60% of $45,000 = min(27000, tier_cap, 120000 - committed_exposure).",
+    "KEEP unchanged: the capitulation sleeve row (≤ $30,000 notional, US.SPY only) and its §5c formula min(30000, 120000 - committed_exposure); the event sleeve ≤ $10,000 (buys-line parenthetical and §5b).",
+    "No gate, order-path, tool, skill, schedule, entry-window, stop, target, hold-cap, risk-limit or halt changes. Tools/skills arrays, schedule cron, model and environment remain exactly as v17.7.1.",
+    "Local mirror edits only: agents/prompts/portfolio_guard.md draft sizing lines mirrored; tests/test_qca_p0_patch.py build() gains the 0044 patch chain plus the version-title and decision-reference updates; tests/test_qca_execution_policy.py asserts the 0044 values; tests/test_prompt_contracts.py skip message names v17.7.2. No runtime behavior of the local runner changes (retired plane; config/competition_v4.json keeps 30,000)."
+  ],
+  "why": [
+    "Human-approved size-up: one $45k entry at the 5% stop risks $2,250, 76% of the $2,977 floor budget (NLV $100,477.26 − $97,500 floor); $30k risked $1,500. The floor, not buying power (~$164k), caps aggression, and $45k stays inside it.",
+    "The judges' scoring feedback (2026-11-23) pairs Sharpe with Maximum Drawdown and Capital Utilization: average % of the $100k deployed matters, and our event-driven dip sleeve is structurally low-utilization. The measured response is bigger stakes on the same edge — 120k→200k gross adds variance only (sd 1.78→2.77, worst window −3.80%→−4.69%), while per-trade sizing raises utilization without changing the signal.",
+    "Time-critical: NVDA screens as the first post-bounce dip qualifier (2026-11-23 ~10:30 ET, ret20 ≈ −21%, close < sma50) with the Jensen reinstatement resolving the DE_RISK driver; if the Guard's 15:45 ET cycle enters at the old $30k because this deploy slipped, the approved sizing is lost for that entry.",
+    "CAUTION 60% cap must scale with the new size (60% × $45,000 = $27,000) or the verdict gate would silently shrink every cautious entry to the old scale.",
+    "Cap sleeve ($30k SPY) and event sleeve ($10k) are separate measured sleeves with their own evidence; this decision does not touch them."
+  ],
+  "deployed_change": {
+    "version": "v17.7.2",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain (0044 replaces appended after the 0043 chain), verified byte-exact by test_exact_source",
+    "snapshot": "agents/snapshots/2026-11-23-guard-after-0044.json",
+    "rules": [
+      "Dip entries: notional = min(45000, tier_cap, 120000 - committed_exposure); per-trade, position and tier caps $45,000; buys <=45000; CAUTION cap min(27000, tier_cap, 120000 - committed_exposure).",
+      "Cap sleeve: ≤ $30,000 notional, US.SPY only, min(30000, 120000 - committed_exposure) — byte-identical to v17.7.1. Event sleeve: ≤ $10,000 — unchanged.",
+      "Zero 'min(18000' and zero '| 30,000 |' tier rows remain; the only remaining '$30,000' strings are the capitulation-sleeve row and 'event <=10000' stays on the buys line.",
+      "Schedule, tools, skills, environment, model, multiagent, entry window, stops, targets and risk limits untouched."
+    ]
+  },
+  "deploy_ceremony": [
+    "Decision record written 2026-11-23 SGT (this file).",
+    "agents/prompts/portfolio_guard.md draft mirror edits: sizing lines 121-124, 146-155, 249, 293, 308 -> 45k scale; line 520 (§5c cap formula) untouched.",
+    "p0 regen byte-exact vs artifact (test_exact_source) after adding the 0044 chain to build().",
+    "Snapshot + manifest.json sha256/system_sha256 updated (test_deployed_snapshot_and_configuration passes).",
+    "test_qca_p0_patch + test_qca_execution_policy: green. test_prompt_contracts: Guard tests green; skip-message version string updated to v17.7.2.",
+    "QCA update_forward_template: FIRST WRITE STORED A TRUNCATED ~903-char system (incident). User authorized pause+repair 2026-11-23 via AskUserQuestion.",
+    "CONTAINMENT: schedule sched_b8d047ac0fed5e3288bc45bf paused 2026-11-23T15:58:56Z before the 11:00 ET cron minute; no cycle ran on the truncated prompt.",
+    "REPAIR: update_forward_template re-issued with the complete 50,639-char system (new idempotency key 0044-guard-v1772-repair-2026-11-23), echo 200.",
+    "READBACK: GET get_forward_template byte-exact vs local p0 — system sha256 2250b5301e4d1a1356e07fd4ceb76119e02103659eff06a944238b0977d295dd, 50,639 chars, VERIFIED_BYTE_EXACT; artifact agents/snapshots/2026-11-23-guard-v1772-deployed-readback.json.",
+    "Bindings verified untouched: 3 skills, moomoo MCP, multiagent coordinator+Scout, model auto, environment env_00vs363zfco3lcejxpaz.",
+    "RESUME: schedule unpaused 2026-11-23T16:02:40Z (active, next run 16:15Z) after the byte-exact readback; tools/skills arrays and schedule preserved per ceremony.",
+    "Kill switch unchanged: stopping the Forward schedule. Manual fallbacks unchanged from 0043."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-23 SGT."
+}

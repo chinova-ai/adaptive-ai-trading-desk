@@ -1,0 +1,161 @@
+{
+  "spec_version": 2,
+  "run_id": "paper-practice-2026-11-18",
+  "title": "Paper practice profile — render-only portability proof on the simulated practice account",
+  "account": {
+    "market_id": 100,
+    "last4": "6810",
+    "title_marker": "Practice",
+    "simulated_required": true
+  },
+  "capital_usd": 25000,
+  "valid_from": "2026-11-17T16:31:00Z",
+  "valid_to": "2026-11-22T02:00:00Z",
+  "tools": {
+    "broker": [
+      "quote_stock_quote",
+      "quote_market_snapshot",
+      "quote_cur_kline",
+      "quote_market_state",
+      "quote_trading_days",
+      "quote_order_book",
+      "news_search",
+      "sim_trade_account_list",
+      "sim_trade_cash_info",
+      "sim_trade_position_list",
+      "sim_trade_max_buy_sell",
+      "sim_trade_history_order_list",
+      "sim_trade_input_order",
+      "sim_trade_cancel_order"
+    ],
+    "read_only_builtin": [
+      "Read (attached Skill documentation only)"
+    ],
+    "denied": [
+      "Bash and any shell execution",
+      "file writes",
+      "web fetch",
+      "every other built-in"
+    ]
+  },
+  "tokens": {
+    "prefix": "paper"
+  },
+  "universe": [
+    {"symbol": "SPY", "class": "ETF", "tier_cap_usd": 10000},
+    {"symbol": "QQQ", "class": "ETF", "tier_cap_usd": 10000},
+    {"symbol": "IWM", "class": "ETF", "tier_cap_usd": 10000}
+  ],
+  "rails": {
+    "price_floor_usd": 1.0,
+    "daily_loss_halt_usd": 750,
+    "retained_floor_usd": 22000,
+    "hard_halt_usd": 20000,
+    "per_name_cap": {
+      "pct_of_initial": 0.4,
+      "absolute_usd": 10000
+    },
+    "max_qty_per_order": 50,
+    "orders_per_day": 8,
+    "max_entries_per_symbol_per_day": 1,
+    "max_positions": 2,
+    "gross_cap_usd": 25000,
+    "max_quote_age_seconds": 15,
+    "spread_bps_max": 15,
+    "snapshot_age_seconds": 30,
+    "decision_input_max_age_seconds": 120,
+    "submit_deadline_et": "15:48:30",
+    "max_open_orders": 3,
+    "buying_power_alert_pct": 0.1,
+    "baseline_tolerance_pct": 0.15,
+    "fees": {
+      "per_order_usd": 0.99,
+      "per_share_usd": 0.000166,
+      "per_share_cap_usd": 8.3
+    }
+  },
+  "flatten": {
+    "rules": [
+      {
+        "at_et": "15:50",
+        "decision": "paper-session-close",
+        "scope": "cancel any unfilled entry; a carried position is not flattened"
+      }
+    ],
+    "final_valid_to": "2026-11-22T02:00:00Z"
+  },
+  "sleeves": [
+    {
+      "id": "practice_dip",
+      "decision": "paper-0001",
+      "archetype": "ranked_stock",
+      "reason_prefix": "PDIP",
+      "verdict_gate": "required",
+      "news_check": true,
+      "asset": "equity_or_etf",
+      "structure": "long_stock",
+      "symbols": ["SPY", "QQQ", "IWM"],
+      "window": {
+        "from": "2026-11-18",
+        "to": "2026-11-21",
+        "cycles_et": ["15:45"]
+      },
+      "trigger": "etf ret20 <= -0.05 AND close < SMA(50); earnings verified inside the next 10 calendar days or a DE_RISK verdict rejects; CAUTION caps size at 60%",
+      "size": {
+        "max_notional_usd": 10000,
+        "max_open_positions": 1,
+        "max_entries_per_day": 1
+      },
+      "stop": {
+        "pct_below_entry": 0.05,
+        "order_type": "LIMIT"
+      },
+      "target": {
+        "kind": "sma",
+        "sma_period": 20
+      },
+      "hold_cap_sessions": 3,
+      "exits": [],
+      "hard_close": {
+        "at_et": "15:50",
+        "never_hold_into_expiry": false
+      },
+      "max_loss_usd": 500,
+      "max_loss_basis": "stop"
+    }
+  ],
+  "research": {
+    "role": "Scout",
+    "cycles_et": ["15:45"],
+    "submit_by_et": "15:48:30",
+    "single_delegate": true,
+    "brief_facts": [
+      "next earnings date per symbol, with source and timestamp, or UNVERIFIED",
+      "scheduled macro events in the next 24 hours that materially move index ETFs",
+      "one verdict per symbol: NORMAL, CAUTION or DE_RISK, with the reason"
+    ]
+  },
+  "strategy": {
+    "id": "dip_recovery_ranked",
+    "screener": {
+      "kline": {
+        "ktype": 2,
+        "bars": 60,
+        "adjustment": "raw (unadjusted)"
+      },
+      "min_completed_closes": 51,
+      "ret_lookback": 20,
+      "sma_slow": 50,
+      "sma_fast": 20,
+      "thresholds": {
+        "ETF": -0.05,
+        "EQUITY": -0.07
+      },
+      "rank_tie_epsilon_pct": 0.5,
+      "max_entries_per_cycle": 1
+    },
+    "news_recheck": true,
+    "earnings_window_days": 10,
+    "caution_size_factor": 0.6
+  }
+}

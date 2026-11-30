@@ -1,0 +1,46 @@
+{
+  "id": "0026",
+  "kind": "qca_forward_deadline_wakeup_amendment",
+  "status": "APPROVED",
+  "approved_by": "human",
+  "recorded_at_utc": "2026-11-19T07:34:45Z",
+  "human_source": "Human authorized correcting schedule wakeups to cover the required 15:50 and 12:50 ET actions on 2026-11-19.",
+  "authorizes": {
+    "schedule_id": "sched_b8d047ac0fed5e3288bc45bf",
+    "name": "v4 cycle — QCA Guard execution (intraday)",
+    "previous_expression": "*/15 9-15 * * 1-5",
+    "expression": "0,15,30,45,50 9-15 * * 1-5",
+    "timezone": "America/New_York",
+    "stop_at": "2026-11-28T02:00:00Z",
+    "scope": "Add minute-50 wakeups to the existing schedule, and update its cadence description. No new schedule or execution plane.",
+    "deadline_coverage": [
+      "15:50 ET unfilled-entry cancellation on regular sessions",
+      "2026-11-25 15:50 ET event-sleeve hard flatten",
+      "2026-11-27 12:50 ET final all-position flatten"
+    ],
+    "weekday_scheduled_runs_before": 28,
+    "weekday_scheduled_runs_after": 35,
+    "additional_scheduled_runs_per_weekday": 7
+  },
+  "unchanged": [
+    "Existing Guard and Scout template prompts, tools, Skills, vaults and bindings",
+    "Single schedule identity, active state and kill switch",
+    "Execution timeout 240000 ms, max_attempts 1, max_concurrent_runs 1, new_session mode",
+    "15:45 ET entry-cycle restriction and all entry date windows",
+    "Account scope, sizing, stops, targets, risk limits, instrument allowlist and LIMIT-only execution",
+    "No retry of rejected or uncertain orders; reconcile before subsequent orders",
+    "Local execution remains disabled"
+  ],
+  "not_authorized": [
+    "Manual invocation of a trading cycle or direct broker order operations in this maintenance task",
+    "Any change to live strategy parameters or halt wording",
+    "New schedules or a widened trading window"
+  ],
+  "limitations": [
+    "A configured wakeup is not proof of an executed cycle or a fill by the deadline.",
+    "LIMIT fills and cancellation acknowledgments remain dependent on broker response and agent/runtime availability.",
+    "Scheduled stops remain polled rather than continuous."
+  ],
+  "kill_switch": "Pause or archive the existing sched_b8d047ac0fed5e3288bc45bf schedule.",
+  "verification_record": "logs/session/2026-11-19-qca-deadline-wakeups.json"
+}

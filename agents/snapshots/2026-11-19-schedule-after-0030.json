@@ -1,0 +1,43 @@
+{
+  "archived_at": null,
+  "created_at": "2026-11-18T17:05:30Z",
+  "description": "Executes the v4 cycle on quarter-hours plus minute 50, 09:00-15:50 ET weekdays, under run approval 0019 and standing dispatch 0020. Decision 0026 adds minute-50 wakeups for 15:50 cancellation/event flatten and 12:50 final flatten; new entries remain restricted by the Guard prompt to the 15:45 ET cycle. Order authority = decision 0021. Pausing or archiving this single schedule is the kill switch. Scheduled wakeups do not guarantee timely execution or LIMIT fills.",
+  "environment_id": "env_00vs363zfco3lcejxpaz",
+  "execution": {
+    "max_attempts": 1,
+    "max_concurrent_runs": 1,
+    "session_mode": "new_session",
+    "timeout_ms": 240000
+  },
+  "id": "sched_b8d047ac0fed5e3288bc45bf",
+  "identity_id": "idn_168074f151f272d1de6f7d57",
+  "initial_events": [
+    {
+      "content": "Trading cycle. Execute exactly one v4 cycle per your system prompt, then stop.\n\nACCOUNT: market_id 100, last-4 9977, title containing \"Challenge\". Never echo the raw acc_id — report last-4 only, in every message and in the report.\n\nAUTHORITY: run approval 0019 (2026-11-19 → 2026-11-27, every risk rail retained) and standing dispatch 0020 are in force. No per-order human approval is required inside this window. You may de-risk at any time (skip, cut, exit, halt). Risk-increasing changes are prohibited: do not alter the entry window, stop, target, size caps, universe, or any limit; do not create, pause, modify or archive any schedule; do not change configuration.\n\nORDER OF WORK: reconcile → halts → exits before entries → entry eligibility → report. If the market is closed or this is not a regular session, report NO_TRADE with the market-state reason and stop. If any required leg fails, report NO_TRADE with reason codes and stop — a blocked order is a finding, not an obstacle. Never retry a rejected order.\n\nOUTPUT: exactly one cycle_report JSON object, with ISO-8601 decided_at_utc. Fees are ESTIMATED. Freshness is UNVERIFIED unless tool timestamps prove otherwise. No order without a deterministic text token and an explicit LIMIT price.",
+      "type": "user.message"
+    }
+  ],
+  "metadata": {
+    "dispatch": "0020",
+    "kill_switch": "pause or archive this schedule",
+    "order_authority": "decision_0021",
+    "purpose": "competition_trading_cycle",
+    "run_approval": "0019"
+  },
+  "name": "v4 cycle — QCA Guard execution (intraday)",
+  "paused_reason": null,
+  "sinks": [],
+  "status": "active",
+  "template_id": "tmpl_e1df20be730c42d7e13af735",
+  "trigger_policy": {
+    "expression": "0,15,30,45,50 9-15 * * 1-5",
+    "last_run_at": "2026-11-19T16:15:00Z",
+    "stop_at": "2026-11-28T02:00:00Z",
+    "timezone": "America/New_York",
+    "type": "cron",
+    "upcoming_runs_at": [
+      "2026-11-19T16:30:00Z"
+    ]
+  },
+  "updated_at": "2026-11-19T16:15:00Z"
+}

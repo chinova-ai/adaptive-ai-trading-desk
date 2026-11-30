@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "resolution_status": "PAPER_ACCOUNTS_VERIFIED_READONLY",
+  "guard": {
+    "require_simulated": true,
+    "deny_env": ["live"],
+    "allow_only_ids": []
+  },
+  "accounts": {
+    "paper_test": {
+      "role": "testing",
+      "env": "paper",
+      "simulated": true,
+      "account_id": "***6810",
+      "label": "US Margin Account [Paper Trading]",
+      "market_id": 100,
+      "verified_at": "2026-11-17",
+      "source": "sim_trade_account_list",
+      "note": "Ordinary paper account. Research and rehearsal only. Not the competition account."
+    },
+    "competition": {
+      "role": "competition",
+      "env": "paper",
+      "simulated": true,
+      "account_id": "***9977",
+      "label": "Moomoo x Qoder AI Paper Trading Agent Challenge",
+      "market_id": 100,
+      "account_type": 2,
+      "verified_at": "2026-11-17",
+      "source": "sim_trade_account_list",
+      "starting_assets_usd": 100000,
+      "max_power_long_usd": 200000,
+      "note": "Scores count here. Never mixed with paper_test. Paper env advertises 2x long power; this build still caps at cash."
+    },
+    "live_do_not_touch": {
+      "role": "forbidden",
+      "env": "live",
+      "simulated": false,
+      "account_id": null,
+      "note": "Guard must always reject. Present only so the guard has an explicit negative case."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "study_id": "dip_base_daily_halt",
+  "family": "dip_recovery",
+  "universe": ["SPY", "QQQ", "IWM", "AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "TSLA"],
+  "etfs": ["SPY", "QQQ", "IWM"],
+  "notes": "The deployed v17.1 dip sleeve, with the halt read as decision 0019/0023 approved it: equity at or below the prior close minus $2,500.",
+  "params": {
+    "etf_threshold": -0.05,
+    "equity_threshold": -0.07,
+    "sma_long": 50,
+    "sma_short": 20,
+    "stop_pct": 0.05,
+    "max_hold": 5,
+    "size_usd": 30000.0,
+    "gross_usd": 120000.0,
+    "max_positions": 4,
+    "max_qty": 170,
+    "halt_mode": "daily",
+    "daily_loss_usd": 2500.0,
+    "drawdown_floor_usd": 94000.0,
+    "trend_filter": "none",
+    "decompose_overnight": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "pack_id": "competition-tc-2026",
+  "source": "docs/11-handbook-analysis.md §9, recorded 2026-11-20; frozen by decision 0048",
+  "initial_assets_usd": 100000,
+  "per_name_cap": {
+    "pct_of_initial": 0.40,
+    "absolute_usd": 40000,
+    "options_excluded": true
+  },
+  "price_floor_usd": 1.00,
+  "market_cap_floor_usd": 500000000,
+  "orders_per_day_ceiling": 200,
+  "max_positions_ceiling": 100,
+  "gross_margin_ceiling_x_initial": 2.0,
+  "min_tickers": 3,
+  "final_flat_by": "2026-11-28T02:00:00Z",
+  "metrics": {
+    "score": "risk_adjusted_return",
+    "nav_basis": "daily_eod"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "fee_assumption_scope_not_order_approval",
+  "recorded_date_utc": "2026-11-18",
+  "approval_summary": "Human authorized proceeding with paper-trading work using reasonable estimated fees.",
+  "scope": {
+    "account_alias": "paper_test",
+    "account_last4": "6810",
+    "simulated_only": true,
+    "symbol": "SPY",
+    "estimated_fee_use": true,
+    "estimated_fees_are_verified_charges": false
+  },
+  "implementation_assumption": {
+    "model": "ordinary_spy_conservative_half_dollar_v1",
+    "description": "Ordinary-stock commission/platform minima plus settlement, higher reviewed stock regulatory rate and activity allowance, rounded upward to USD 0.50. Uses full intended quantity and the higher entry/target price; at current small SPY size this is USD 2.50 per filled order. This is an engineering estimate, not the broker tariff or a guaranteed fee ceiling.",
+    "cash_reconciliation": "Only tracked filled orders receive an uncertainty allowance. Actual order identity, quantities, prices and positions must match. Completed flat batches record cash-implied aggregate fees, not invented per-order allocations; subsequent cash drift cannot reuse old allowances."
+  },
+  "unchanged_boundaries": {
+    "order_authority": false,
+    "trading_enabled_change": false,
+    "kill_switch_change": false,
+    "risk_limit_change": false,
+    "competition_account_access": false,
+    "unattended_trading": false,
+    "schedules": false,
+    "specific_run_approval_still_required": true
+  }
+}

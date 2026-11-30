@@ -1,0 +1,33 @@
+{
+  "profile_version": 1,
+  "profile_id": "competition-2026-11-18",
+  "title": "Moomoo x Qoder challenge — seven-session campaign, Guard + Scout from one manifest",
+  "account": {
+    "last4": "9977",
+    "role": "competition",
+    "starting_capital_usd": 100000
+  },
+  "valid_from": "2026-11-18T16:31:00Z",
+  "valid_to": "2026-11-28T02:00:00Z",
+  "guard": {
+    "spec": "agents/reusable/runs/competition-2026-11-18.json",
+    "deployed_artifact": "agents/prompts/portfolio_guard_p0.txt"
+  },
+  "research": {
+    "spec": "agents/reusable/runs/competition-research-2026-11-18.json",
+    "deployed_artifact": "agents/prompts/scout.md"
+  },
+  "policy": {
+    "pack": "agents/reusable/policies/competition-tc-2026.json"
+  },
+  "runtime": {
+    "primary": "qca-forward",
+    "fallback": "desktop-local",
+    "local_config": "config/competition_v4.json",
+    "dashboard_scope_last4": "9977"
+  },
+  "notes": [
+    "The deployed Guard artifact is frozen at v17.20 during the migration; profile render output is the candidate, not a deployment.",
+    "The deployed Scout artifact predates the split; profile render output is the candidate."
+  ]
+}

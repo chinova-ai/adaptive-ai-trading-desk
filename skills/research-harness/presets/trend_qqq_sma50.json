@@ -1,0 +1,9 @@
+{
+  "study_id": "trend_qqq_sma50",
+  "family": "trend_follow",
+  "symbol": "QQQ",
+  "notes": "Faster trend variant, kept as a comparison: higher total return, wider drawdown and a worse six-session tail than SPY SMA(200).",
+  "params": {
+    "sma": 50
+  }
+}

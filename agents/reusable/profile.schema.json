@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "profile.schema.json",
+  "title": "Agent profile — one manifest binding a Guard run spec, a research spec and a policy pack",
+  "description": "The deployable unit. A profile names the account, window and universe once; the Guard and Scout specs must agree with it, and tea/profile.py renders both artifacts from it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_version", "profile_id", "title", "account", "valid_from", "valid_to", "guard", "research", "policy", "runtime"],
+  "properties": {
+    "profile_version": {"const": 1},
+    "profile_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["last4", "role", "starting_capital_usd"],
+      "properties": {
+        "last4": {"type": "string", "pattern": "^[0-9]{4}$"},
+        "role": {"type": "string", "minLength": 1},
+        "starting_capital_usd": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "valid_from": {"type": "string", "format": "date-time"},
+    "valid_to": {"type": "string", "format": "date-time"},
+    "guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spec", "deployed_artifact"],
+      "properties": {
+        "spec": {"type": "string", "minLength": 1},
+        "deployed_artifact": {"type": "string", "minLength": 1}
+      }
+    },
+    "research": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spec", "deployed_artifact"],
+      "properties": {
+        "spec": {"type": "string", "minLength": 1},
+        "deployed_artifact": {"type": "string", "minLength": 1}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pack"],
+      "properties": {
+        "pack": {"type": "string", "minLength": 1}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "fallback"],
+      "properties": {
+        "primary": {"type": "string", "minLength": 1},
+        "fallback": {"type": "string", "minLength": 1},
+        "local_config": {"type": "string", "minLength": 1},
+        "dashboard_scope_last4": {"type": "string", "pattern": "^[0-9]{4}$"}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

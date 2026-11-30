@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "source": "Exact saved get_forward_template response items; runtime observations are recorded separately",
+ "forward_child_version_pinning": "NOT_EXPOSED_BY_TEMPLATE_REFERENCE_SCHEMA",
+ "template_get_version": "NOT_RETURNED",
+ "entries": [
+  {
+   "role": "portfolio_guard",
+   "path": "agents/snapshots/2026-11-27-guard-after-0058-v1720.json",
+   "sha256": "a4920558b5f7e62627f57cf0363b3d5b51e152617ca8a8650ea85007c381cd67",
+   "capture_provenance": "local p0 regen (tests.test_qca_p0_patch.build) v17.20, decision 0058: §5g fade line widened from 0.995 to 0.985 * session_open for the 2026-11-27 10:30 ET look only, after the 09:45/09:50/10:00 cycles returned FINAL_GAP_FADED; cloud DEPLOYED 2026-11-27T23:18:45+08:00 by console paste; readback BYTE-EXACT (87,678 B, sha256 8aa0a421...) including the single trailing newline",
+   "system_sha256": "8aa0a4211d1280d2fb687fe3af188a3e06edf3f0454b79cb6d2274b64b924062",
+   "template_id": "tmpl_e1df20be730c42d7e13af735",
+   "last_observed_runtime_template_version": null,
+   "runtime_session_id": "sess_00vudjkimoohsmig3g8f",
+   "last_execution_session_id": "sess_00wrpcrdvn2m83s3cr23",
+   "last_execution_started_at": "2026-11-27T14:45:00Z",
+   "last_execution_precedes_deployment": true,
+   "deployment": {
+    "system_source": "agents/prompts/portfolio_guard_p0.txt",
+    "deployed_at": "2026-11-27T23:18:45+08:00",
+    "decision": "logs/decisions/0058-faded-gap-entry-2026-11-27.json",
+    "readback": "VERIFIED_BYTE_EXACT",
+    "readback_file": "agents/snapshots/2026-11-27-guard-v1720-deployed-readback.json",
+    "readback_checks": "GET readback: system 87,678 bytes, sha256 8aa0a4211d1280d2fb687fe3af188a3e06edf3f0454b79cb6d2274b64b924062; identical to local agents/prompts/portfolio_guard_p0.txt including the single trailing newline; first line \"# Portfolio Guard — v17.20, faded-gap entry at 10:30 (0058)\"; template active; model auto; env env_00vs363zfco3lcejxpaz; 3 skills enabled; moomoo MCP url; Scout tmpl_25048a58aeace9a26930daf1 + self.",
+    "note": "v17.20 (amendment 0057-a2 / decision 0058, user-approved 2026-11-27 ~23:10 SGT: \"Enter the faded gap now\"). One change only: the §5g fade gate is spot >= 0.995 * session_open on the 09:45/10:00/10:15 looks and spot >= 0.985 * session_open (635.9) on the 10:30 ET look. Gap gate, session_open 645.48 pin, strike formula (0.988 * session_open -> 638), 40 contracts, cost cap min(40000, 0.95*cash), LIMIT-at-ask, 0.45x stop, 12:30/12:45/12:50 ladder, one-entry token and the 58k/56k floors are unchanged. Deploy path: console paste (a system push exceeds the host ~80 KB JSON-RPC cap). Description field still reads \"v17.18\" — stale label, harmless."
+   },
+   "captured_at": "2026-11-27T23:19:00+08:00",
+   "acceptance_session_id": "sess_00w2e4krd4c8x9dllkzm",
+   "acceptance_at": "2026-11-20T12:38:40Z"
+  },
+  {
+   "role": "scout",
+   "path": "agents/snapshots/2026-11-30-scout-v23-deployed-readback.json",
+   "sha256": "b2262a57ac7b4ad57b6608444b9923667a253022ab6e9084426a1c747ead592a",
+   "capture_provenance": "API deploy via update_forward_template (idempotency 0063-scout-v23-2026-11-30-r3, 2026-11-30T17:02:30+08:00), GET readback BYTE-EXACT vs the tested render (agents/prompts/scout_render_v23.txt, sha256 90f3d313ed6e0dee507ece5ab9e75cb481aeccb8f169025ac6b8b1cd5759f48a, incl. single trailing newline). Two earlier attempts corrected by the readback-diff discipline: r1 carried a one-line hard-wrap slip (section 4 'interpretation goes|in' vs render 'goes in|analysis') and r2 duplicated the section 4 interpretation bullet — both caught by diffing the GET readback against the render and redeployed; r3 verified clean (diff empty, hash 90f3d313...). Readback diff transcript at /tmp/scout-readback-r3.md.",
+   "system_sha256": "90f3d313ed6e0dee507ece5ab9e75cb481aeccb8f169025ac6b8b1cd5759f48a",
+   "captured_at": "2026-11-30T17:03:00+08:00",
+   "template_id": "tmpl_25048a58aeace9a26930daf1",
+   "last_observed_runtime_template_version": null,
+   "runtime_session_id": "sess_00vudjcp2mpdskwx5n2s",
+   "last_research_session_id": "sess_00vyaaiwsm8e99f81p50",
+   "deployment": {
+    "system_source": "agents/prompts/scout_render_v23.txt",
+    "deployed_at": "2026-11-30T17:02:30+08:00",
+    "decision": "logs/decisions/0063-scout-research-templates-2026-11-30.json",
+    "readback": "VERIFIED_BYTE_EXACT",
+    "note": "v23 by decision 0063: Scout becomes a deterministic render — agents/reusable/scout_core.md (instance-free core) + agents/reusable/runs/competition-research-2026-11-18.json (spec) via tea.scoutspec render. Adds section 8 research task templates S1-S4 (external-factors brief; similar-situation study order — Scout scopes, operator/Quant computes, backtested proof: tea.daily_study 1,483 sessions, 29 dip-long trades, 72.4% win, +0.94%/trade; peer-strategy teardown human-fed; pre-market one-pager). All templates research-only, non-self-activating (explicit assignment only), spend the opportunity-research budget. v22 legacy prose remains frozen at agents/snapshots/2026-11-30-scout-before-0063.json; local contract copy agents/prompts/scout.md unchanged. No execution authority, no rails, no schedule changes.",
+    "readback_artifact": "agents/snapshots/2026-11-30-scout-v23-deployed-readback.json",
+    "readback_checks": "GET readback after r3 deploy: system 14,631 bytes, sha256 90f3d313ed6e0dee507ece5ab9e75cb481aeccb8f169025ac6b8b1cd5759f48a — diff-empty vs agents/prompts/scout_render_v23.txt including the single trailing newline; section 4 bullet appears exactly once; bindings untouched (4 skills incl. unusual-flow/derivatives, 11 moomoo tools + Read always_allow, multiagent null, model auto, env env_00vs363zfco3lcejxpaz, vault vault_00vs38bmjda81ys8y1z4). Trading schedule remains archived (kill switch); Scout has no schedule of its own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,915 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moomoo-trading-agent.local/agents/reusable/run_spec.schema.json",
+  "title": "Portfolio Guard run spec",
+  "description": "Everything session-specific about one Portfolio Guard run. The reusable core (guard_core.md) reads these values; it must never contain a date, a decision number, a symbol or a broker tool name of its own.",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "run_id",
+    "account",
+    "capital_usd",
+    "valid_from",
+    "valid_to",
+    "tools",
+    "universe",
+    "rails",
+    "strategy",
+    "sleeves"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {
+      "const": 2
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "account": {
+      "type": "object",
+      "required": [
+        "market_id",
+        "last4",
+        "title_marker"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "market_id": {
+          "type": "integer"
+        },
+        "last4": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "title_marker": {
+          "type": "string"
+        },
+        "simulated_required": {
+          "const": true
+        }
+      }
+    },
+    "capital_usd": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tools": {
+      "type": "object",
+      "description": "The broker-agnostic tool binding. Swapping brokerage means editing this block, not the core.",
+      "required": [
+        "broker"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "broker": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "read_only_builtin": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "denied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "run_record": {
+          "type": "string"
+        },
+        "standing_dispatch": {
+          "type": "string"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retry": {
+          "type": "object",
+          "description": "Bounded same-cycle retry authority. Absent means no retry of any kind.",
+          "required": [
+            "decision",
+            "max_attempts",
+            "rejection_class"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "max_attempts": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            },
+            "rejection_class": {
+              "type": "string"
+            },
+            "deadline_et": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": [
+        "prefix"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "prefix": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "universe": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "symbol",
+          "class",
+          "tier_cap_usd"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "pattern": "^[A-Z]{1,6}$"
+          },
+          "class": {
+            "enum": [
+              "ETF",
+              "EQUITY"
+            ]
+          },
+          "tier_cap_usd": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "rails": {
+      "type": "object",
+      "required": [
+        "price_floor_usd",
+        "daily_loss_halt_usd",
+        "retained_floor_usd",
+        "hard_halt_usd",
+        "per_name_cap",
+        "max_qty_per_order",
+        "orders_per_day",
+        "max_entries_per_symbol_per_day",
+        "max_positions",
+        "gross_cap_usd",
+        "spread_bps_max",
+        "snapshot_age_seconds",
+        "decision_input_max_age_seconds",
+        "submit_deadline_et",
+        "max_open_orders",
+        "buying_power_alert_pct",
+        "baseline_tolerance_pct",
+        "fees"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "price_floor_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "daily_loss_halt_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "retained_floor_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hard_halt_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "per_name_cap": {
+          "type": "object",
+          "required": [
+            "pct_of_initial",
+            "absolute_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pct_of_initial": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "absolute_usd": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "decision": {
+              "type": "string"
+            }
+          }
+        },
+        "max_qty_per_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "orders_per_day": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_entries_per_symbol_per_day": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_positions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gross_cap_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_quote_age_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spread_bps_max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "snapshot_age_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decision_input_max_age_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "submit_deadline_et": {
+          "type": "string",
+          "pattern": "^[0-2][0-9]:[0-5][0-9](:[0-5][0-9])?$"
+        },
+        "max_open_orders": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "buying_power_alert_pct": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "baseline_tolerance_pct": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "fees": {
+          "type": "object",
+          "required": [
+            "per_order_usd",
+            "per_share_usd",
+            "per_share_cap_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "per_order_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "per_share_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "per_share_cap_usd": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "floor_override": {
+          "type": "object",
+          "description": "Per-run replacement for the two loss floors. Valid only inside [valid_from, valid_to].",
+          "required": [
+            "decision",
+            "applies_on",
+            "retained_floor_usd",
+            "hard_halt_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "applies_on": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "retained_floor_usd": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "hard_halt_usd": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "description": "The screen that ranks stock/ETF candidates. Sleeve triggers reference these values instead of restating them.",
+      "required": [
+        "id",
+        "screener"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "screener": {
+          "type": "object",
+          "required": [
+            "kline",
+            "min_completed_closes",
+            "ret_lookback",
+            "sma_slow",
+            "sma_fast",
+            "thresholds",
+            "rank_tie_epsilon_pct",
+            "max_entries_per_cycle"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kline": {
+              "type": "object",
+              "required": [
+                "ktype",
+                "bars",
+                "adjustment"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "ktype": {
+                  "type": "integer"
+                },
+                "bars": {
+                  "type": "integer"
+                },
+                "adjustment": {
+                  "type": "string"
+                }
+              }
+            },
+            "min_completed_closes": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "ret_lookback": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sma_slow": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "sma_fast": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "thresholds": {
+              "type": "object",
+              "required": [
+                "ETF",
+                "EQUITY"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "ETF": {
+                  "type": "number"
+                },
+                "EQUITY": {
+                  "type": "number"
+                }
+              }
+            },
+            "rank_tie_epsilon_pct": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max_entries_per_cycle": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "news_recheck": {
+          "type": "boolean"
+        },
+        "earnings_window_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "caution_size_factor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "flatten": {
+      "type": "object",
+      "description": "Unconditional flat-all moments. Each entry flattens every position regardless of price.",
+      "additionalProperties": false,
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "at_et",
+              "decision"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "at_et": {
+                "type": "string"
+              },
+              "decision": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "final_valid_to": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "sleeves": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sleeve"
+      }
+    },
+    "research": {
+      "type": "object",
+      "description": "Optional research delegate. Absent means no delegation.",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "cycles_et": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "submit_by_et": {
+          "type": "string"
+        },
+        "single_delegate": {
+          "type": "boolean"
+        },
+        "brief_facts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sleeve": {
+      "type": "object",
+      "required": [
+        "id",
+        "decision",
+        "archetype",
+        "reason_prefix",
+        "asset",
+        "structure",
+        "window",
+        "trigger",
+        "size",
+        "stop",
+        "exits",
+        "hard_close",
+        "max_loss_usd"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "archetype": {
+          "enum": [
+            "ranked_stock",
+            "single_stock",
+            "event_stock",
+            "long_option",
+            "short_option"
+          ]
+        },
+        "reason_prefix": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "asset": {
+          "enum": [
+            "equity",
+            "etf",
+            "equity_or_etf",
+            "option"
+          ]
+        },
+        "structure": {
+          "enum": [
+            "long_stock",
+            "long_call",
+            "long_put",
+            "short_put"
+          ]
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "legs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1
+        },
+        "expiry_rule": {
+          "type": "string"
+        },
+        "window": {
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "cycles_et"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string",
+              "format": "date"
+            },
+            "to": {
+              "type": "string",
+              "format": "date"
+            },
+            "cycles_et": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Entry-legal cycles: an exact 'HH:MM', an inclusive 'HH:MM-HH:MM' range, or '*' for every cycle of the session.",
+              "items": {
+                "type": "string",
+                "pattern": "^(\\*|[0-2][0-9]:[0-5][0-9](-[0-2][0-9]:[0-5][0-9])?)$"
+              }
+            }
+          }
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strike_rule": {
+          "type": "string"
+        },
+        "contract": {
+          "type": "object",
+          "description": "How the option series code is derived and verified. Required for an option leg.",
+          "required": [
+            "code_prefix",
+            "strike_multiplier",
+            "strike_digits",
+            "bounds_usd",
+            "premium_floor_usd",
+            "book_required"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "code_prefix": {
+              "type": "string"
+            },
+            "strike_multiplier": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "strike_digits": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "bounds_usd": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            "premium_floor_usd": {
+              "type": "number"
+            },
+            "delta_max": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "reservation_pct_strike": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "cost_cap_pct_cash": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "book_required": {
+              "type": "boolean"
+            }
+          }
+        },
+        "verdict_gate": {
+          "description": "How the research delegate's per-symbol verdict constrains entry.",
+          "enum": [
+            "required",
+            "de_risk_blocks",
+            "none"
+          ]
+        },
+        "news_check": {
+          "type": "boolean"
+        },
+        "size": {
+          "type": "object",
+          "required": [
+            "max_notional_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max_notional_usd": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max_cost_usd": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max_contracts": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fixed_contracts": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_open_positions": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_entries_per_day": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_entries_in_window": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "adds": {
+              "type": "array",
+              "description": "Additional lots. Each requires its own decision.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "decision",
+                  "max_contracts"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "decision": {
+                    "type": "string"
+                  },
+                  "max_contracts": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sizing": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "stop": {
+          "type": "object",
+          "required": [
+            "order_type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "multiple_of_entry": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "pct_below_entry": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "order_type": {
+              "const": "LIMIT"
+            }
+          }
+        },
+        "target": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "multiple_of_entry",
+                "sma",
+                "none"
+              ]
+            },
+            "multiple": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sma_period": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "why_none": {
+              "type": "string"
+            }
+          }
+        },
+        "hold_cap_sessions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "exits": {
+          "type": "array",
+          "description": "Ordered time-based exit ladder. Each rung sells `fraction` of the ORIGINAL position; a rung may be 1.0 (sell the full then-open quantity, v17.20 residual style). Rungs must be in clock order and land at or before hard_close; the hard close sweeps any remainder.",
+          "items": {
+            "type": "object",
+            "required": [
+              "at_et",
+              "fraction"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "at_et": {
+                "type": "string"
+              },
+              "fraction": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "hard_close": {
+          "type": "object",
+          "required": [
+            "at_et",
+            "never_hold_into_expiry"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "at_et": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "never_hold_into_expiry": {
+              "type": "boolean"
+            }
+          }
+        },
+        "bank_at_net_assets_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "funding_sells": {
+          "type": "array",
+          "description": "Symbols to exit at the sleeve's trigger to fund it. Each is a separate, already-authorized exit.",
+          "items": {
+            "type": "object",
+            "required": [
+              "symbol",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "symbol": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "exemptions": {
+          "type": "array",
+          "description": "Named global rails this sleeve is exempt from. Each entry names its own decision.",
+          "items": {
+            "type": "object",
+            "required": [
+              "rail",
+              "decision"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rail": {
+                "type": "string"
+              },
+              "decision": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "max_loss_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_loss_basis": {
+          "description": "What the max loss number measures: the stop-bounded intended loss, the premium actually paid, or the full assignment exposure.",
+          "enum": [
+            "stop",
+            "premium",
+            "assignment"
+          ]
+        }
+      }
+    }
+  }
+}

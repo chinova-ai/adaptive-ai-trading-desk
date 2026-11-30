@@ -1,0 +1,39 @@
+{
+  "id": "0043",
+  "title": "Decision 0043 — Guard v17.7.1: 2026-11-27 final flatten moved 12:50 ET → 11:30 ET (retry margin before the half-day close)",
+  "date": "2026-11-22",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human approved moving the Friday flatten to 11:30 ET, otherwise unchanged, on 2026-11-22.",
+  "scope": [
+    "Guard system prompt only (v17.7 → v17.7.1): every 2026-11-27 final-flatten reference changes from 12:50 ET to 11:30 ET — the §4 'Final flatten' row, the §6 scheduled-flatten bullet, the §6 deadline bullet, the §5c cap-exit reference, plus a §1 decision reference and the version title.",
+    "No gate, order-path, tool, skill, schedule, entry-window, stop, target, sizing or risk-limit changes. Tools/skills arrays, schedule cron, model and environment remain exactly as v17.7.",
+    "Local mirror edits only: tests/test_prompt_contracts.py, tests/test_qca_execution_policy.py and tests/test_qca_p0_patch.py pins updated 12:50 → 11:30; tea/scout.py and docs (README, 00-requirements, 05-strategy-plan, 16-competition-playbook) flatten mentions updated for consistency. No runtime behavior of the local runner changes (retired plane)."
+  ],
+  "why": [
+    "The prior 12:50 ET flatten left a 10-minute window before the 13:00 half-day close: if the last cycles failed, there was no retry margin, and the escalation required late-night operator availability.",
+    "The standing schedule cron (0,15,30,45,50 9-15 * * 1-5 ET) runs a cycle every 15 minutes plus minute 50. Flattening at 11:30 ET leaves eight scheduled retry cycles — 11:30, 11:45, 11:50, 12:00, 12:15, 12:30, 12:45, 12:50 — before the close. The 'all cycles failed' scenario shrinks to a full-day schedule outage, which is fatal under any deadline.",
+    "Competition compliance unchanged: the judge requires final flat by 13:00 ET (02:00 SGT Nov 28); 11:30 ET is comfortably inside that.",
+    "No entry/flatten conflict: the only entry window is the 15:45 ET cycle, which does not exist on the 11-27 half-day (close 13:00), so Friday is exit-only in practice under both times.",
+    "An 11:30 ET poll is proven live: the 2026-11-20 11:30 cycle executed a polled stop breach (see qca-entry-gates-0035)."
+  ],
+  "deployed_change": {
+    "version": "v17.7.1",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain, verified byte-exact by test_exact_source (50,413 chars, sha256 204c563186d07bdbf54f35a8867f1aa5567f07bd2a0243f9ad35169e4c5c691d)",
+    "snapshot": "agents/snapshots/2026-11-22-guard-after-0043.json (sha256 8927376f9b22438be3fc2e5ab127b85521769c77a67342cdce1ca692065d0f25)",
+    "rules": [
+      "Flatten: on 2026-11-27, exit any position by 11:30 ET regardless of price (LIMIT at the bid, never market).",
+      "The §4 'Final flatten' row, §6 scheduled-flatten and deadline bullets, and the §5c cap-exit reference all read 11:30 ET; zero '12:50' strings remain in the prompt.",
+      "Missed-deadline semantics unchanged: the next observed regular cycle after a missed deadline continues already-authorized protection.",
+      "Schedule, tools, skills, environment, model, multiagent and risk limits untouched."
+    ]
+  },
+  "deploy_ceremony": [
+    "p0 regen byte-exact vs artifact (test_exact_source) — done 2026-11-22 (50,413 chars, sha256 204c5631…).",
+    "Snapshot + manifest.json sha256/system_sha256 updated — done 2026-11-22 (test_deployed_snapshot_and_configuration passes).",
+    "test_qca_p0_patch + test_qca_execution_policy: 25/25 pass. test_prompt_contracts: Guard tests pass; 3 pre-existing Scout failures (stale v20 snapshot vs local scout.md v21 from decision 0040) are unrelated to this decision and tracked separately.",
+    "QCA update_forward_template with the v17.7.1 system; tools/skills arrays and schedule preserved; byte-diff readback; schedule stays the standing 0021/0020 dispatch.",
+    "Kill switch unchanged: stopping the Forward schedule. Manual-flatten fallbacks: manual run_forward_schedule trigger (Guard executes its own sells) or the user sells in the moomoo paper UI; direct Desktop-placed orders remain out of bounds (only portfolio_guard submits orders on ••9977)."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-22 SGT."
+}

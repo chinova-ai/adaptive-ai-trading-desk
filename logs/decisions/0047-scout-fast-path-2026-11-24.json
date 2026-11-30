@@ -1,0 +1,42 @@
+{
+  "id": "0047",
+  "title": "Decision 0047 — Scout v22 entry-window fast mode + Guard v17.10 delegation sharpening (fixes the SCOUT_UNAVAILABLE structural flaw)",
+  "date": "2026-11-24",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human approved Scout fast-path and Guard sharpening on 2026-11-24. Deadline extension and a persistence probe were not approved.",
+  "scope": [
+    "Scout template prompt (v21 → v22): new §4 'Entry-window fast mode (decision 0047)' paragraph — when the delegation carries `fast_mode: true` (the Guard's 15:45 ET entry-window brief), deliver every requested verdict FIRST within a 90-second target; spend the two-call news budget on the candidates, batching symbols into shared queries; take earnings dates from the retrieved news/quote evidence in hand (`UNVERIFIED` is acceptable, the verdict prices in that uncertainty per 0038); run the market snapshot and broad-market news only if they do not delay a verdict; apply capital-flow/short-interest/option-chain evidence and the event scan only after every verdict is complete and time remains — skip them entirely rather than risk a late brief. All other rules, budgets and the output contract unchanged; fast mode tightens ordering and evidence scope, never verdict standards.",
+    "Guard system prompt (v17.9 → v17.10): §5a entry-cycle bullet sets `fast_mode: true` and names the three ETFs plus any equity candidates already computed (at most the top three ranked); new 'News re-check at submit (decision 0047)' paragraph — one `news_search` for the chosen candidate immediately before each dip entry, material new disqualifying news rejects that candidate with `NEWS_UNSAFE` and the walk continues to the next ranked candidate; new §8 reason code `NEWS_UNSAFE`; intro decision-reference sentence and v17.10 title.",
+    "KEEP unchanged: all sleeves (dip $45k 0044, cap $30k 0042, event $10k 0024, short-put 0045), the 0046 bounded retry, all gates, order path, risk limits, halt thresholds, schedule cron, tools, skills, model, environment, multiagent roster. The 15:48:30 ET submit-or-abandon deadline and the fail-closed `SCOUT_UNAVAILABLE` path stay exactly as-is.",
+    "REJECTED alternatives (user chose the recommended option): (a) nudging the submit deadline to 15:49:00 ET — the submission rail itself stays untouched; (b) the 15:30 ET pre-delegation — the brief is not persisted across Guard sessions ('the research_brief reply lands in Guard's context, not in a file, queue or shared store'), so no channel exists to hand a 15:30 brief to the fresh 15:45 session; it needs a new persistence channel and a probe first, not landable for the last two entry sessions."
+  ],
+  "why": [
+    "2026-11-23 live evidence: Guard delegated at 20:45:42Z; the brief returned after the 15:48:30 ET deadline → NVDA (ret20 −23.25%, all numeric gates passed) was rejected SCOUT_UNAVAILABLE; the late brief showed NVDA would have been CAUTION → 60% size — a real ~$27k entry died to handoff latency, not to any rail.",
+    "The verdict gate (0038) serializes Scout's 3–8 minute brief behind the 3.5-minute entry window; on a full-symbol day the equity path can essentially never complete. The structural cause is the brief's own size: decision 0040 raised Scout's budget to 12 calls with flow/short/options evidence, while the pre-0040 profile measured ~72 s round trip in the 0039 acceptance (v20 Scout, 7 tools).",
+    "Fast mode restores the pre-0040 speed profile exactly for the entry window: verdicts — the only thing the gate consumes — first within 90 s, evidence after. The Guard-side news re-check at submit closes the resulting evidence gap on the chosen candidate with fresh news.",
+    "Boundedness: the change touches only briefing ORDER and evidence scope inside the entry window; every gate, deadline, budget ceiling and the fail-closed SCOUT_UNAVAILABLE path is preserved. If Scout still misses the window, the outcome is identical to today — no new risk."
+  ],
+  "deployed_change": {
+    "guard_version": "v17.10",
+    "scout_version": "v22",
+    "guard_artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "scout_artifact": "agents/prompts/scout.md",
+    "guard_generation": "tests/test_qca_p0_patch.py::build() patch chain (0047 appended after the 0046 chain); §5a comes from the SCOUT_5A constant, verified byte-exact by test_exact_source",
+    "rules": [
+      "Scout fast mode: fast_mode: true → verdicts first ≤ 90 s; ≤ 2 batched news calls spent on candidates; earnings from news/quote evidence in hand (UNVERIFIED acceptable); snapshot/broad-market news only if no verdict is delayed; flow/short/options evidence and event scan only after all verdicts, else skipped; budgets and output contract unchanged.",
+      "Guard: entry-cycle delegation carries fast_mode: true and names the ETF trio plus any computed candidates (≤ top 3); news re-check at submit — one news_search for the chosen candidate before each dip entry, NEWS_UNSAFE reject on material new disqualifying news, walk continues.",
+      "Unchanged: 15:48:30 ET deadline, SCOUT_UNAVAILABLE fail-closed, single delegate per cycle, never minute-50, all sleeves, 0046 retry, all caps and halts."
+    ]
+  },
+  "deploy_ceremony": [
+    "DONE: decision record written 2026-11-24 SGT (this file).",
+    "DONE: agents/prompts/scout.md gained the §4 fast-mode paragraph (v22) — 2026-11-24T05:10+08:00.",
+    "DONE: tests/test_qca_p0_patch.py — SCOUT_5A constant rewrite, 0047 chain (NEWS_UNSAFE code, v17.10 title, intro sentence), test_delegation_overlap_and_entry_deadline updated, new test_scout_fast_mode_0047; p0 regen byte-exact (test_exact_source).",
+    "DONE: snapshots agents/snapshots/2026-11-24-scout-v22.json (sha256 f804d247501a23a92ee50782a5edc932c6009cb8a1fabc271325dffd67a60870) + 2026-11-24-guard-after-0047.json (sha256 95112be802c083a98f33cb2a4956a46153f55f87135735790ae588b58e482235); manifest.json both entries updated (sha256/system_sha256).",
+    "DONE: full suite green — 475 passed / 6 skipped (pre-existing skips).",
+    "DONE: Scout template tmpl_25048a58aeace9a26930daf1 deployed 2026-11-24T10:35:45+08:00 (system+description only, idempotency key 0047-scout-v22-2026-11-24): update echo byte-exact, GET readback byte-exact — system 29,599 bytes, sha256 4e3352ddb828cfab53a8f5ec5249a61b00d6e8d8b28d3f32da11cd865dfb98cf, identical to agents/prompts/scout.md; bindings untouched (4 skills, 11 moomoo tools + Read, multiagent null, model auto, env env_00vs363zfco3lcejxpaz, vaults vault_00vs38bmjda81ys8y1z4); readback artifact agents/snapshots/2026-11-24-scout-v22-deployed-readback.json.",
+    "DONE: Guard template tmpl_e1df20be730c42d7e13af735 deployed 2026-11-24T10:41:57+08:00 (system+description only, idempotency key 0047-guard-v1710-2026-11-24): update echo byte-exact, GET readback byte-exact — system 59,398 bytes, sha256 3366bd3c89a287629dcf26f862351b2655880dbac2cfca49c39f4f0408cf5ce9, identical to agents/prompts/portfolio_guard_p0.txt; bindings untouched (3 skills, moomoo MCP, multiagent coordinator Scout+self, model auto, env env_00vs363zfco3lcejxpaz, vaults vault_00vs38bmjda81ys8y1z4); readback artifact agents/snapshots/2026-11-24-guard-v1710-deployed-readback.json.",
+    "DONE: schedule sched_b8d047ac0fed5e3288bc45bf verified ACTIVE (paused_reason null), cron '0,15,30,45,50 9-15 * * 1-5' America/New_York unchanged, last_run_at 2026-11-23T20:50:00Z, next run 2026-11-24T14:00:00Z — never paused by 0047. Kill switch unchanged. Both deploys completed before the 2026-11-24 20:45Z entry cycle."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-24 SGT."
+}

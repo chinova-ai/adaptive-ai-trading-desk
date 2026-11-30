@@ -1,0 +1,42 @@
+{
+  "id": "0049",
+  "title": "Decision 0049 — Guard v17.12: cap the short-put reservation at $40,000 (20% of strike × 100), removing the last live $45,000 rail",
+  "date": "2026-11-24",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human directed correction of the reservation to the competition-rule $40,000 cap on 2026-11-24.",
+  "scope": [
+    "Guard system prompt only (v17.11 → v17.12), short-put sleeve only: the §4 'Short-put sleeve (0045)' row's reservation goes 'reservation 20% of strike × 100 ≤ $45,000' → '≤ $40,000'; the §5d reservation gate goes '`put_reservation <= 45000`' → '`put_reservation <= 40000`'; the intro decision list gains one sentence citing `logs/decisions/0049-put-reservation-40k-2026-11-24.json`; the version title becomes v17.12.",
+    "KEEP unchanged: everything else — dip sizing $40k (0048), CAUTION $24k, cap sleeve $30k, event sleeve $10k, all 0045 sleeve rails (1 contract, 5%-OTM strike, $1.00 premium floor, |delta| ≤ 0.12, 2× premium stop, hard close 2026-11-27 11:30 ET, entries 2026-11-24/25 15:45 ET only), tools/skills/schedule/model/environment.",
+    "T&C note: the handbook's 40%-of-initial-assets clause covers stock/ETF exposure only and options sit outside it (the T&C explicitly allows options), so $45,000 was T&C-compliant. This decision is a stricter-than-required alignment with the human-approved $40,000 maximum — the user's instruction governs over the closed reading. The only remaining $45,000 string in the shipped prompt after this patch is the historical 0044 intro sentence describing what 0044 did.",
+    "Practical effect: reservation = 20% × strike × 100 ≈ $14,140 per contract at current strikes; the cap binds only at 3+ contracts ($42,420 would breach $40k). The authorized sleeve is exactly 1 contract, so this binds nothing today; it fixes the ceiling for any future scale decision."
+  ],
+  "why": [
+    "User correction 2026-11-24: after the 0048 deploy, the human confirmed the $40,000 cap instead of $45,000. Two $45,000 strings remained live in v17.11: the §4 short-put reservation row and the §5d put_reservation gate.",
+    "Consistency: 0048 removed $45k from every stock/ETF rail; leaving a $45k reservation on the options sleeve invites exactly the kind of cap-vs-exception confusion this decision removes. One number everywhere ($40,000) is auditable; a documented T&C exemption that the judge or a future reader misreads is a risk with no upside at 1 contract.",
+    "Zero behavioral change at the authorized size: the sleeve is authorized for exactly 1 contract (0045), reservation ~$14k at current strikes — far under either cap. This is a rail-hygiene patch, not a sizing change."
+  ],
+  "deployed_change": {
+    "version": "v17.12",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain (0049 appended after the 0048 chain), verified byte-exact by test_exact_source",
+    "snapshot": "agents/snapshots/2026-11-24-guard-after-0049.json",
+    "rules": [
+      "§4 short-put row: reservation 20% of strike × 100 ≤ $40,000.",
+      "§5d: `put_reservation <= 40000`, else `PUT_SLOT_FULL`.",
+      "No '45000' string remains anywhere in the prompt; the only '$45,000' is the historical 0044 intro sentence.",
+      "All 0045 sleeve rails, 0048 dip caps, cap/event sleeves, tools, skills, schedule, model and environment untouched."
+    ]
+  },
+  "deploy_ceremony": [
+    "Decision record written 2026-11-24 SGT (this file).",
+    "Patch chain 0049 landed in tests/test_qca_p0_patch.py::build() and mirrored in agents/prompts/portfolio_guard.md (§4 row, §5d gate) 2026-11-24.",
+    "T&C compliance tests updated (tests/test_tc_compliance.py: allowed-45k contexts now only the 0044 history sentence and the 0049 intro sentence; new test_put_reservation_capped_at_40k_0049); p0 regenerated from build() — 60,055 chars, trailing newline.",
+    "Full suite green: 485 passed / 6 skipped (python3 -m unittest discover -s tests) 2026-11-24.",
+    "Snapshot agents/snapshots/2026-11-24-guard-after-0049.json + manifest.json row updated (file sha256 10d74b6daf0b107129ba909fe593a91049e4a46bc515940351591b773a133405, system sha256 71f88a0c3176003ac6479ab037c6345dacd6bdf7942920e176de015a424e30e7).",
+    "Cloud deploy via update_forward_template (template tmpl_e1df20be730c42d7e13af735, idempotency_key 0049-guard-v1712-2026-11-24, system+description only, all bindings omitted) 2026-11-24T18:35:59+08:00.",
+    "Echo check: 60,055 chars, ends with newline, sha256 71f88a0c... — byte-identical to local p0.",
+    "GET readback (get_forward_template) VERIFIED_BYTE_EXACT — sha256 71f88a0c... matches local; artifact saved at agents/snapshots/2026-11-24-guard-v1712-deployed-readback.json.",
+    "Bindings untouched: 3 skills same versions, moomoo MCP, multiagent coordinator Scout tmpl_25048a58aeace9a26930daf1+self, model auto, env env_00vs363zfco3lcejxpaz. Schedule sched_b8d047ac0fed5e3288bc45bf ACTIVE, paused_reason null, cron unchanged, never paused — next run 2026-11-24T14:00:00Z (09:00 ET)."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-24 SGT."
+}

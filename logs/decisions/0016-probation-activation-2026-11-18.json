@@ -1,0 +1,45 @@
+{
+  "kind": "competition_probation_activation_not_blanket_order_approval",
+  "decision_id": "0016",
+  "created_utc": "2026-11-18T14:55:00Z",
+  "status": "APPROVED",
+  "approved_by": "human",
+  "supersedes_gate": "docs/05 section 7.3 qualification gate and decision 0013 qualify-first, for a bounded probation only",
+  "context": "Human directed real competition trading to start today (2026-11-18) as soon as possible, chose full v2 multi-symbol scope despite advice that the refactor is time-pressed, and chose host-supervised Guard dispatch. Known and accepted: the frozen ORB family has NEGATIVE measured edge (-0.41R avg after costs, Sep21-Nov17 tape); probation trades with strict halts, not with a qualified edge.",
+  "approvals": {
+    "qualification_waiver": "APPROVED_PROBATION_WAIVER_NOT_QUALIFIED",
+    "v2_package_deploy": "APPROVED_FULL_V2_UNIVERSE_SPY_QQQ_IWM_NVDA_DEPLOY_NOW",
+    "trading_enabled_flip": "APPROVED_HUMAN_DIRECTED_FLIP_TO_TRUE",
+    "dispatch": "HOST_SUPERVISED_GUARD_CYCLES_EXECUTE_TRUE",
+    "per_order_approval": "REQUIRED: every entry and exit still needs its own human-signed run approval in logs/decisions pinning symbol, qty cap, limit caps, stop and target (tea/practice.py _approval). This decision is NOT a blanket order approval."
+  },
+  "parameter_interpretations": [
+    "max_position_usd 10000 (v2 table silent; matches risk_limits max_position_pct 10 and instruments tier-1 cap)",
+    "NVDA 3-bar confirmation implemented as three consecutive completed closes above the opening high, entry at the third close; no pre-market gap chasing",
+    "NVDA skip when sec_status != NORMAL or suspension flagged (live CLI field verified read-only)",
+    "Release-flatten 2026-11-18 flat by 13:55 ET (FOMC minutes 14:00); re-entry rule moot today because the 09:45-11:00 entry window is already closed by then",
+    "Catalyst name: none today (default per docs/15 section 2)",
+    "risk_limits exposure caps aligned to v2: gross 25%, net 25%, open positions 3, daily loss 1.2% (= $1200 on $100k)",
+    "kill_switch field false in competition policy; operational kill switch remains trading_enabled=false plus pause, human action",
+    "trading_enabled flip mechanism: runtime in-memory Config overlay inside probation runners only; config/risk_limits.json ships trading_enabled false (test-enforced). Decision 0017 supersedes per_order_approval for the probation window: one human-signed autonomous run approval replaces per-order JSONs."
+  ],
+  "unchanged_hard_lines": [
+    "simulated competition account only (last4 9977)",
+    "LIMIT orders only, allowlist symbols only",
+    "fixed pre-trade check order, duplicate guard, freshness gates",
+    "reconcile after every fill before the next order",
+    "no retry of rejected orders; a blocked order is a finding",
+    "all code-level halts intact: daily loss, drawdown, loss streak, stale data, cutoff flatten",
+    "options sleeve stays OFF (both docs/15 section 3 gates unpassed)",
+    "no Forward schedule creation; cloud templates never receive order tools"
+  ],
+  "probation_window": "2026-11-18 through 2026-11-28 regular sessions, subject to daily post-session human review; any halt ends probation pending review",
+  "still_pending": [
+    "deterministic evaluator tool + Scout v11 for true QCA two-agent handoff (Scout research-only until then)",
+    "bounded Forward schedule (docs/15 section 4) after probation review",
+    "multi-symbol exit watch verification on live fills"
+  ],
+  "order_authority": "per-order human run approvals only",
+  "schedule_authority": false,
+  "sleeve_authority": false
+}

@@ -1,0 +1,631 @@
+{
+  "spec_version": 2,
+  "run_id": "competition-2026-11-18",
+  "title": "Moomoo x Qoder challenge \u2014 seven-session campaign, final session included",
+  "account": {
+    "market_id": 100,
+    "last4": "9977",
+    "title_marker": "Challenge",
+    "simulated_required": true
+  },
+  "capital_usd": 100000,
+  "valid_from": "2026-11-18T16:31:00Z",
+  "valid_to": "2026-11-28T02:00:00Z",
+  "tools": {
+    "broker": [
+      "quote_stock_quote",
+      "quote_market_snapshot",
+      "quote_cur_kline",
+      "quote_market_state",
+      "quote_trading_days",
+      "quote_order_book",
+      "news_search",
+      "sim_trade_account_list",
+      "sim_trade_cash_info",
+      "sim_trade_position_list",
+      "sim_trade_max_buy_sell",
+      "sim_trade_history_order_list",
+      "sim_trade_input_order",
+      "sim_trade_cancel_order"
+    ],
+    "read_only_builtin": [
+      "Read (attached Skill documentation only)"
+    ],
+    "denied": [
+      "Bash and any shell execution",
+      "file writes",
+      "web fetch",
+      "every other built-in",
+      "practice_market_context",
+      "practice_guard_status",
+      "practice_guard_cycle"
+    ]
+  },
+  "authority": {
+    "run_record": "logs/decisions/0019-v4-dip-recovery-run-2026-11-18.json",
+    "standing_dispatch": "logs/decisions/0020-standing-dispatch-2026-11-18.json",
+    "decisions": [
+      "0021",
+      "0023",
+      "0024",
+      "0025",
+      "0031",
+      "0035",
+      "0042",
+      "0043",
+      "0044",
+      "0045",
+      "0046",
+      "0047",
+      "0048",
+      "0049",
+      "0051",
+      "0053",
+      "0054",
+      "0055",
+      "0056",
+      "0057",
+      "0058"
+    ],
+    "retry": {
+      "decision": "0046",
+      "max_attempts": 2,
+      "rejection_class": "broker_backend_error_ret_code_minus5",
+      "deadline_et": "15:48:30"
+    }
+  },
+  "tokens": {
+    "prefix": "qca-v7"
+  },
+  "universe": [
+    {
+      "symbol": "SPY",
+      "class": "ETF",
+      "tier_cap_usd": 40000
+    },
+    {
+      "symbol": "QQQ",
+      "class": "ETF",
+      "tier_cap_usd": 40000
+    },
+    {
+      "symbol": "IWM",
+      "class": "ETF",
+      "tier_cap_usd": 40000
+    },
+    {
+      "symbol": "AAPL",
+      "class": "EQUITY",
+      "tier_cap_usd": 40000
+    },
+    {
+      "symbol": "MSFT",
+      "class": "EQUITY",
+      "tier_cap_usd": 40000
+    },
+    {
+      "symbol": "AMZN",
+      "class": "EQUITY",
+      "tier_cap_usd": 40000
+    },
+    {
+      "symbol": "GOOGL",
+      "class": "EQUITY",
+      "tier_cap_usd": 40000
+    },
+    {
+      "symbol": "META",
+      "class": "EQUITY",
+      "tier_cap_usd": 40000
+    },
+    {
+      "symbol": "NVDA",
+      "class": "EQUITY",
+      "tier_cap_usd": 40000
+    },
+    {
+      "symbol": "TSLA",
+      "class": "EQUITY",
+      "tier_cap_usd": 40000
+    }
+  ],
+  "rails": {
+    "price_floor_usd": 1.0,
+    "daily_loss_halt_usd": 2500,
+    "retained_floor_usd": 96000,
+    "hard_halt_usd": 94000,
+    "per_name_cap": {
+      "pct_of_initial": 0.4,
+      "absolute_usd": 40000,
+      "decision": "0048"
+    },
+    "max_qty_per_order": 170,
+    "orders_per_day": 20,
+    "max_entries_per_symbol_per_day": 2,
+    "max_positions": 4,
+    "gross_cap_usd": 120000,
+    "max_quote_age_seconds": 15,
+    "floor_override": {
+      "decision": "0057",
+      "applies_on": [
+        "2026-11-27"
+      ],
+      "retained_floor_usd": 58000,
+      "hard_halt_usd": 56000
+    },
+    "spread_bps_max": 10,
+    "snapshot_age_seconds": 30,
+    "decision_input_max_age_seconds": 120,
+    "submit_deadline_et": "15:48:30",
+    "max_open_orders": 6,
+    "buying_power_alert_pct": 0.1,
+    "baseline_tolerance_pct": 0.15,
+    "fees": {
+      "per_order_usd": 0.99,
+      "per_share_usd": 0.000166,
+      "per_share_cap_usd": 8.3
+    }
+  },
+  "flatten": {
+    "rules": [
+      {
+        "at_et": "11:30",
+        "decision": "0043",
+        "scope": "2026-11-27 half-day close at 13:00 ET; every position regardless of price"
+      },
+      {
+        "at_et": "15:50",
+        "decision": "0023",
+        "scope": "cancel any unfilled entry; a carried position is not flattened"
+      }
+    ],
+    "final_valid_to": "2026-11-28T02:00:00Z"
+  },
+  "sleeves": [
+    {
+      "id": "dip",
+      "decision": "0023",
+      "archetype": "ranked_stock",
+      "reason_prefix": "DIP",
+      "verdict_gate": "required",
+      "news_check": true,
+      "asset": "equity_or_etf",
+      "structure": "long_stock",
+      "symbols": [
+        "SPY",
+        "QQQ",
+        "IWM",
+        "AAPL",
+        "MSFT",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "NVDA",
+        "TSLA"
+      ],
+      "window": {
+        "from": "2026-11-18",
+        "to": "2026-11-27",
+        "cycles_et": [
+          "15:45"
+        ]
+      },
+      "trigger": "etf: ret20 <= -0.05 AND close < SMA(50) | equity: ret20 <= -0.07 AND close < SMA(50); earnings verified inside the next 10 calendar days or a DE_RISK verdict rejects; CAUTION caps size at 60%",
+      "size": {
+        "max_notional_usd": 40000,
+        "max_open_positions": 4,
+        "max_entries_per_day": 2
+      },
+      "stop": {
+        "pct_below_entry": 0.05,
+        "order_type": "LIMIT"
+      },
+      "target": {
+        "kind": "sma",
+        "sma_period": 20
+      },
+      "hold_cap_sessions": 5,
+      "exits": [],
+      "hard_close": {
+        "at_et": "15:50",
+        "never_hold_into_expiry": false
+      },
+      "max_loss_usd": 2000,
+      "max_loss_basis": "stop"
+    },
+    {
+      "id": "event",
+      "decision": "0024",
+      "archetype": "event_stock",
+      "reason_prefix": "EVENT",
+      "verdict_gate": "required",
+      "news_check": false,
+      "asset": "equity_or_etf",
+      "structure": "long_stock",
+      "window": {
+        "from": "2026-11-18",
+        "to": "2026-11-24",
+        "cycles_et": [
+          "15:45"
+        ]
+      },
+      "trigger": "verdict NORMAL and one of E1 EARNINGS_SHOCK_REVERSAL / E2 EXECUTIVE_DEPARTURE / E3 SECTOR_CAPITAL_EVENT (ETFs: E3 only); one attempt per symbol",
+      "size": {
+        "max_notional_usd": 10000,
+        "max_open_positions": 1,
+        "max_entries_per_day": 1,
+        "max_entries_in_window": 2
+      },
+      "stop": {
+        "pct_below_entry": 0.05,
+        "order_type": "LIMIT"
+      },
+      "target": {
+        "kind": "multiple_of_entry",
+        "multiple": 1.03
+      },
+      "hold_cap_sessions": 2,
+      "exits": [],
+      "hard_close": {
+        "at_et": "15:50",
+        "date": "2026-11-25",
+        "never_hold_into_expiry": false
+      },
+      "max_loss_usd": 500,
+      "max_loss_basis": "stop"
+    },
+    {
+      "id": "capitulation",
+      "decision": "0042",
+      "archetype": "single_stock",
+      "reason_prefix": "CAP",
+      "verdict_gate": "de_risk_blocks",
+      "news_check": false,
+      "asset": "etf",
+      "structure": "long_stock",
+      "symbol": "SPY",
+      "window": {
+        "from": "2026-11-23",
+        "to": "2026-11-27",
+        "cycles_et": [
+          "15:45"
+        ]
+      },
+      "trigger": "ret5 <= -0.05 AND at least 4 of the last 5 closes are below their prior close",
+      "size": {
+        "max_notional_usd": 30000,
+        "max_open_positions": 1,
+        "max_entries_per_day": 1
+      },
+      "stop": {
+        "pct_below_entry": 0.05,
+        "order_type": "LIMIT"
+      },
+      "target": {
+        "kind": "multiple_of_entry",
+        "multiple": 1.03
+      },
+      "hold_cap_sessions": 5,
+      "exits": [],
+      "hard_close": {
+        "at_et": "15:50",
+        "date": "2026-11-27",
+        "never_hold_into_expiry": false
+      },
+      "max_loss_usd": 1500,
+      "max_loss_basis": "stop"
+    },
+    {
+      "id": "short_put",
+      "decision": "0045",
+      "archetype": "short_option",
+      "reason_prefix": "PUT",
+      "verdict_gate": "de_risk_blocks",
+      "news_check": false,
+      "asset": "option",
+      "structure": "short_put",
+      "symbol": "SPY",
+      "legs": 1,
+      "expiry_rule": "the 2026-11-27 weekly put; sell-to-open, never hold into expiry",
+      "window": {
+        "from": "2026-11-24",
+        "to": "2026-11-25",
+        "cycles_et": [
+          "15:45"
+        ]
+      },
+      "trigger": "premium >= 1.00 and abs(delta) <= 0.12",
+      "strike_rule": "floor(0.95 x spot)",
+      "size": {
+        "max_notional_usd": 40000,
+        "max_contracts": 1,
+        "max_open_positions": 1,
+        "fixed_contracts": 1
+      },
+      "stop": {
+        "multiple_of_entry": 2.0,
+        "order_type": "LIMIT"
+      },
+      "target": {
+        "kind": "none",
+        "why_none": "premium decay is the edge; the position is closed by time or by the buy-back stop"
+      },
+      "exits": [],
+      "hard_close": {
+        "at_et": "11:30",
+        "date": "2026-11-27",
+        "never_hold_into_expiry": true
+      },
+      "max_loss_usd": 2500,
+      "max_loss_basis": "stop",
+      "contract": {
+        "code_prefix": "US.SPY261127P",
+        "strike_multiplier": 1000,
+        "strike_digits": 6,
+        "bounds_usd": [
+          500,
+          815
+        ],
+        "premium_floor_usd": 1.0,
+        "delta_max": 0.12,
+        "reservation_pct_strike": 0.2,
+        "book_required": true
+      }
+    },
+    {
+      "id": "bear_fade",
+      "decision": "0053",
+      "archetype": "long_option",
+      "reason_prefix": "BEAR",
+      "verdict_gate": "de_risk_blocks",
+      "news_check": true,
+      "asset": "option",
+      "structure": "long_put",
+      "symbol": "QQQ",
+      "legs": 1,
+      "expiry_rule": "same-session 0DTE; hard close 15:45 ET, never hold into expiry",
+      "window": {
+        "from": "2026-11-25",
+        "to": "2026-11-25",
+        "cycles_et": [
+          "10:00-11:30"
+        ]
+      },
+      "trigger": "falling-day gate: spot <= 0.995 x prior_close; bounce gate: spot >= 1.005 x session_low; strike = floor(spot); early exits of GOOGL and META at the bounce fund the premium",
+      "size": {
+        "max_notional_usd": 40000,
+        "max_contracts": 3,
+        "max_entries_per_day": 1,
+        "adds": [
+          {
+            "decision": "0054",
+            "max_contracts": 2,
+            "sizing": "lot 1 = exactly 2 contracts"
+          },
+          {
+            "decision": "0055",
+            "max_contracts": 1,
+            "sizing": "lot 2 sized to the +$5,000-profit day target"
+          }
+        ]
+      },
+      "stop": {
+        "multiple_of_entry": 0.5,
+        "order_type": "LIMIT"
+      },
+      "target": {
+        "kind": "multiple_of_entry",
+        "multiple": 2.0
+      },
+      "exits": [],
+      "hard_close": {
+        "at_et": "15:45",
+        "date": "2026-11-25",
+        "never_hold_into_expiry": true
+      },
+      "max_loss_usd": 7000,
+      "max_loss_basis": "premium",
+      "contract": {
+        "code_prefix": "US.QQQ261125P",
+        "strike_multiplier": 1000,
+        "strike_digits": 6,
+        "bounds_usd": [
+          300,
+          1000
+        ],
+        "premium_floor_usd": 1.0,
+        "cost_cap_pct_cash": 0.95,
+        "book_required": true
+      },
+      "funding_sells": [
+        {
+          "symbol": "GOOGL",
+          "reason": "BEARFADE"
+        },
+        {
+          "symbol": "META",
+          "reason": "BEARFADE"
+        }
+      ],
+      "bank_at_net_assets_usd": 105835.93
+    },
+    {
+      "id": "afternoon_goal",
+      "decision": "0056",
+      "archetype": "long_option",
+      "reason_prefix": "GOAL",
+      "verdict_gate": "de_risk_blocks",
+      "news_check": true,
+      "asset": "option",
+      "structure": "long_put",
+      "symbol": "QQQ",
+      "legs": 1,
+      "expiry_rule": "the 2026-11-25 0DTE put; hard close 15:45 ET, never hold into expiry",
+      "window": {
+        "from": "2026-11-25",
+        "to": "2026-11-25",
+        "cycles_et": [
+          "*"
+        ]
+      },
+      "trigger": "falling-day gate: spot <= 0.995 x prior_close; bounce gate: spot >= 1.005 x session_low; strike = floor(spot); first cycle after deploy; one contract, no re-entry",
+      "size": {
+        "max_notional_usd": 4700,
+        "max_contracts": 1,
+        "max_open_positions": 1,
+        "fixed_contracts": 1,
+        "max_cost_usd": 4700
+      },
+      "stop": {
+        "multiple_of_entry": 0.5,
+        "order_type": "LIMIT"
+      },
+      "target": {
+        "kind": "multiple_of_entry",
+        "multiple": 2.0
+      },
+      "exits": [],
+      "hard_close": {
+        "at_et": "15:45",
+        "date": "2026-11-25",
+        "never_hold_into_expiry": true
+      },
+      "exemptions": [
+        {
+          "rail": "daily_loss_halt",
+          "decision": "0056"
+        }
+      ],
+      "max_loss_usd": 4700,
+      "max_loss_basis": "premium",
+      "contract": {
+        "code_prefix": "US.QQQ261125P",
+        "strike_multiplier": 1000,
+        "strike_digits": 6,
+        "bounds_usd": [
+          300,
+          1000
+        ],
+        "premium_floor_usd": 1.0,
+        "cost_cap_pct_cash": 0.95,
+        "book_required": true
+      }
+    },
+    {
+      "id": "final_session_call",
+      "decision": "0057",
+      "archetype": "long_option",
+      "reason_prefix": "FINAL",
+      "verdict_gate": "none",
+      "news_check": true,
+      "asset": "option",
+      "structure": "long_call",
+      "symbol": "QQQ",
+      "legs": 1,
+      "expiry_rule": "the 2026-11-27 0DTE call; single leg only (paper engine does not support spreads); the ladder plus the 12:50 ET hard close leave it flat before the 13:00 early close",
+      "window": {
+        "from": "2026-11-27",
+        "to": "2026-11-27",
+        "cycles_et": [
+          "09:45",
+          "10:00",
+          "10:15",
+          "10:30"
+        ]
+      },
+      "trigger": "gap = session_open / prior_close - 1 in [0.015, 0.030); fade gate: spot >= 0.995 x session_open on the 09:45/10:00/10:15 looks and spot >= 0.985 x session_open on the 10:30 look only; below the applicable line FINAL_GAP_FADED; first entry only, hard cutoff 10:30",
+      "strike_rule": "nearest integer to 0.988 x session_open",
+      "size": {
+        "max_notional_usd": 40000,
+        "max_contracts": 80,
+        "fixed_contracts": 40
+      },
+      "stop": {
+        "multiple_of_entry": 0.45,
+        "order_type": "LIMIT"
+      },
+      "target": {
+        "kind": "none",
+        "why_none": "the exit ladder harvests the value; a target would hold through the decay window"
+      },
+      "exits": [
+        {
+          "at_et": "12:30",
+          "fraction": 1.0
+        },
+        {
+          "at_et": "12:45",
+          "fraction": 1.0
+        }
+      ],
+      "hard_close": {
+        "at_et": "12:50",
+        "date": "2026-11-27",
+        "never_hold_into_expiry": true
+      },
+      "exemptions": [
+        {
+          "rail": "daily_loss_halt",
+          "decision": "0057"
+        },
+        {
+          "rail": "final_flatten_11:30",
+          "decision": "0057"
+        }
+      ],
+      "max_loss_usd": 40000,
+      "max_loss_basis": "premium",
+      "contract": {
+        "code_prefix": "US.QQQ261127C",
+        "strike_multiplier": 1000,
+        "strike_digits": 6,
+        "bounds_usd": [
+          300,
+          1000
+        ],
+        "premium_floor_usd": 1.0,
+        "cost_cap_pct_cash": 0.95,
+        "book_required": true
+      }
+    }
+  ],
+  "research": {
+    "role": "Scout",
+    "decision": "0047",
+    "cycles_et": [
+      "15:45"
+    ],
+    "submit_by_et": "15:48:30",
+    "single_delegate": true,
+    "brief_facts": [
+      "next earnings date per symbol, with source and timestamp, or UNVERIFIED",
+      "scheduled macro events in the next 24 hours that materially move index ETFs",
+      "any news that would make holding the position for the sleeve's hold cap unsafe",
+      "for any verified event qualifying a universe symbol: type, date, cited source and timestamp, one-session reaction percentage, and the earnings/revenue beat status where applicable",
+      "one verdict per symbol: NORMAL, CAUTION or DE_RISK, with the reason"
+    ]
+  },
+  "strategy": {
+    "id": "dip_recovery_ranked",
+    "screener": {
+      "kline": {
+        "ktype": 2,
+        "bars": 60,
+        "adjustment": "raw (unadjusted)"
+      },
+      "min_completed_closes": 51,
+      "ret_lookback": 20,
+      "sma_slow": 50,
+      "sma_fast": 20,
+      "thresholds": {
+        "ETF": -0.05,
+        "EQUITY": -0.07
+      },
+      "rank_tie_epsilon_pct": 0.5,
+      "max_entries_per_cycle": 2
+    },
+    "news_recheck": true,
+    "earnings_window_days": 10,
+    "caution_size_factor": 0.6
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "0030",
+  "kind": "qca_protection_corrections_and_calculation_containment",
+  "status": "APPROVED_SCOPED_DEPLOYMENT",
+  "approved_by": "human",
+  "human_source": "Human authorized prioritizing, correcting and deploying the protection fixes recorded here.",
+  "target_template_id": "tmpl_e1df20be730c42d7e13af735",
+  "scope": [
+    "Correct P0 protection policy without expanding execution authority",
+    "Resolve daily-loss and hard-loss action ordering, committed working-buy exposure, cancellation confirmation, partial fills, uncertain outcomes, freshness and missed deadlines",
+    "Remove noHash fallback and false broker-idempotency claim",
+    "Contain observed arithmetic failures: no new entries without verified calculation and risk evidence; preserve independently safe protective actions",
+    "Embed independently code-checked QQQ reference values with exact input and date restrictions, not a general cloud calculator",
+    "One unscheduled native QCA no-tool acceptance session, no retries, at most one assignment; estimate 1-4 credits, not a hard cap",
+    "System-only production update, exact readback, and read-only inspection of an already scheduled production run"
+  ],
+  "unchanged": [
+    "Ten-symbol execution universe and dip/event strategy thresholds",
+    "Entry windows, LIMIT-only policy, regular-session-only orders and all exposure/share/order caps",
+    "Production tools, Skills, vaults, model, environment and coordinator roster",
+    "Scout system and existing research delegation cadence",
+    "Active production schedule and its dispatch budget",
+    "Local trading remains disabled"
+  ],
+  "not_authorized": [
+    "Manual trading run or test orders, account access for acceptance",
+    "Unrestricted cloud shell, new execution plane, local dispatcher or new recurring jobs",
+    "Challenger, IPO, FUTU or extended-hours trading",
+    "Other pending P1 research/handoff drafts"
+  ],
+  "material_limitations": [
+    "No verified deterministic calculation tool is available in the current Guard binding. This deployment is containment, not delivery of a general calculator.",
+    "Verified previous-close equity and authoritative cross-session halt evidence are not currently established. Missing evidence blocks new entries, not independently safe exits.",
+    "QQQ target reference expires after the 2026-11-19 New York session and requires matching all twenty dated raw closes; it must not become a permanent fixed target.",
+    "Controlled no-tool reasoning does not prove broker fill/cancel behavior, durable enforcement, scheduler timing or continuous protection."
+  ],
+  "deployment_status": "DEPLOYED_CONTAINMENT_EXACT_READBACK_VERIFIED",
+  "deployed_at_utc": "2026-11-19T16:15:49Z",
+  "production_snapshot": "agents/snapshots/2026-11-19-guard-after-0030.json",
+  "production_snapshot_sha256": "fc859023ec32d5cc00e8ebc26bcdd69140057007b358f6b8b9e31da5dfb2afa2",
+  "production_system_sha256": "1fe473291fb6c19228dda8d17d427104208d130f33ad481a93a7bb5818502572",
+  "production_system_exact_match": true,
+  "unchanged_non_system_configuration": true,
+  "changed_template_fields": ["created_at", "system", "updated_at"],
+  "schedule_snapshot": "agents/snapshots/2026-11-19-schedule-after-0030.json",
+  "stable_schedule_configuration_unchanged": true,
+  "production_acceptance": "NEW_POLICY_RUNTIME_NOT_YET_OBSERVED; BROKER_MUTATION_PATH_NOT_OBSERVED",
+  "full_p0_accepted": false,
+  "acceptance_status": "PARTIAL_REASONING_ACCEPTANCE_REPORTING_FINDINGS",
+  "acceptance_evidence": "logs/session/2026-11-19-p0-acceptance-0030.json",
+  "acceptance_actual_credits": 1.01,
+  "acceptance_observed_tool_calls": 0,
+  "acceptance_runtime_isolation_finding": "QCA injected four schedule-management tools despite schedule_creation_enabled=false; no tools invoked, broker MCP/vaults/delegation absent. Runtime was not tool-free.",
+  "tested_policy_sha256": "cf024674f30a034ea309728b1343f75c80f19aecb86946cf7a7cc12df793e14c",
+  "final_reporting_refinements": "Require missing protective calculation escalation, explicit incomplete-history/time reason codes, five-state risk classification and accurate pending/rejection labels. Locally checked, NOT rerun in QCA.",
+  "deployment_rationale": "Deploy containment rather than claim full acceptance: core order-safety and bounded-reference decisions passed; all new entries remain blocked, independently safe exits remain eligible, unchanged permissions/strategy/schedule. General calculator, prior-close/halt persistence and broker-path acceptance remain unresolved.",
+  "acceptance_template_id": "tmpl_90476868ec34a3a8954d5a1d",
+  "acceptance_session_id": "sess_00vzdaxi292psjxm79ca",
+  "acceptance_template_version": 1,
+  "candidate_sha256": "1fe473291fb6c19228dda8d17d427104208d130f33ad481a93a7bb5818502572",
+  "local_checks": {"pre_deployment_passed": 6, "post_deployment_p0_passed": 8, "acceptance_tracking_passed": 1, "command": "python3 -m unittest discover -s tests -p test_qca_p0_patch.py -v", "additional_test": "PromptContractTests.test_acceptance_definitions_do_not_claim_runtime_success", "scope": "Authored policy, independent reference arithmetic, exact deployment/configuration snapshots and truthful acceptance records; not broker behavior or continuous enforcement"},
+  "cloud_writes": [
+    {"operation": "create_forward_template", "resource_id": "tmpl_90476868ec34a3a8954d5a1d", "status": "CREATED_READBACK_VERIFIED", "tested_policy_exact_match": true, "declared_template_tools_disabled": true, "runtime_tools_disabled": false},
+    {"operation": "create_forward_session", "resource_id": "sess_00vzdaxi292psjxm79ca", "status": "CREATED", "template_version": 1},
+    {"operation": "send_forward_session_events", "resource_id": "sess_00vzdaxi292psjxm79ca", "event_id": "evt_00vzddcnf8ge8h5fastr", "status": "ACCEPTED", "assignments": 1, "synthetic_cases": 25},
+    {"operation": "update_forward_template", "resource_id": "tmpl_e1df20be730c42d7e13af735", "idempotency_key": "decision-0030-guard-v17-2-system-only", "status": "UPDATED_EXACT_FRESH_READBACK_VERIFIED", "status_code": 200, "changed_configuration_fields": ["system"], "updated_at_utc": "2026-11-19T16:15:49Z"}
+  ],
+  "latest_scheduled_run_observation": {
+    "run_id": "srun_2263bbe3fcf628c52819a17c",
+    "session_id": "sess_00vzdqiiwqtj42vth3rh",
+    "observed_template_version": 24,
+    "started_at_utc": "2026-11-19T16:15:00Z",
+    "completed_at_utc": "2026-11-19T16:16:40Z",
+    "status": "completed",
+    "reported_action": "HOLD",
+    "reported_order_ids": [],
+    "inspection": "Read-only existing run and session metadata; no direct account calls, order calls or manual dispatch",
+    "acceptance": "NOT_NEW_POLICY_ACCEPTANCE: started 49 seconds before deployment; runtime system hash not obtained; successful run/report does not prove broker state or new-policy enforcement"
+  },
+  "account_or_order_calls": 0
+}

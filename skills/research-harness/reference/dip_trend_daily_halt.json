@@ -1,0 +1,33 @@
+{
+  "data_sha256": "f441a1c43bd1ea313410276a35be8d9a2bcb1ccf445e223c60fc3a44a8b716b1",
+  "family": "dip_recovery",
+  "last": "2026-11-17",
+  "results": {
+    "deep_halt": false,
+    "exposure_sessions": null,
+    "halt_days": 0,
+    "halt_mode": "daily",
+    "hit_pct": 58.5,
+    "max_dd_pct": 7.38,
+    "mean_trade_pct": 0.733,
+    "sessions": 369,
+    "sharpe": 1.04,
+    "total_return_pct": 11.49,
+    "trades": 53,
+    "window_best_pct": 7.883,
+    "window_best_start": "2026-06-25",
+    "window_mean_pct": 0.218,
+    "window_n": 313,
+    "window_p10_pct": -1.257,
+    "window_p90_pct": 1.809,
+    "window_positive_pct": 39.3,
+    "window_sd_pct": 1.341,
+    "window_sessions": 6,
+    "window_windows": 313,
+    "window_worst_pct": -4.756,
+    "window_worst_start": "2026-06-16"
+  },
+  "sessions": 369,
+  "study_id": "dip_trend_daily_halt",
+  "windows": 313
+}

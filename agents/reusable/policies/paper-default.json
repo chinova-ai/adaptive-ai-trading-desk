@@ -1,0 +1,21 @@
+{
+  "pack_id": "paper-default",
+  "source": "Repository practice policy — no competition terms apply",
+  "initial_assets_usd": 25000,
+  "per_name_cap": {
+    "pct_of_initial": 0.40,
+    "absolute_usd": 10000,
+    "options_excluded": true
+  },
+  "price_floor_usd": 1.00,
+  "market_cap_floor_usd": 500000000,
+  "orders_per_day_ceiling": 50,
+  "max_positions_ceiling": 20,
+  "gross_margin_ceiling_x_initial": 2.0,
+  "min_tickers": 1,
+  "final_flat_by": "2026-11-22T02:00:00Z",
+  "metrics": {
+    "score": "risk_adjusted_return",
+    "nav_basis": "daily_eod"
+  }
+}

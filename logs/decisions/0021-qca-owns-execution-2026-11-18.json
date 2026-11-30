@@ -1,0 +1,32 @@
+{
+  "id": "0021",
+  "kind": "execution_plane_change_qca_owns_trading",
+  "status": "APPROVED",
+  "approved_by": "human",
+  "approved_at_utc": "2026-11-18T16:55:00Z",
+  "human_source": "Human designated QCA as the primary trading execution plane on 2026-11-18; local code supports engineering and research.",
+  "supersedes": "the decision-desk split in 0019/0020 where the local runner was the only order path",
+  "change": [
+    "The QCA Forward Portfolio Guard template becomes the executing principal: it reads market data through the Moomoo MCP, decides, submits LIMIT orders, manages exits and reconciles.",
+    "Execution authority in cloud is granted only through the template tool allowlist: quote tools, news_search, sim_trade_account_list, sim_trade_cash_info, sim_trade_position_list, sim_trade_max_buy_sell, sim_trade_history_order_list, sim_trade_input_order, sim_trade_cancel_order.",
+    "A QCA Forward schedule in America/New_York replaces the local cron loop as the operating cadence. Pausing the schedule is the kill switch; there is no other cloud on/off bit.",
+    "The local Python runner (tea.practice_cli v4-auto and its crons) becomes a manual fallback only and places no orders in normal operation."
+  ],
+  "unchanged": [
+    "competition account last-4 9977, market_id 100, simulated only",
+    "US.SPY only; LIMIT only with a price; no market orders; no options, futures, crypto, shorts or margin",
+    "risk limits from config/competition_v4.json: $30,000 per trade, $35,000 position and gross, 60 shares per order, 10 orders/day, 1 entry/symbol/day, $2,500 daily-loss halt, $6,000 drawdown halt",
+    "5% stop, SMA(20) target, 5-session cap, 15:50 ET flatten, 2026-11-27 12:50 ET flatten, 09:35-15:30 ET entries",
+    "duplicate guard, no retry of rejected or uncertain orders, reconcile before the next order",
+    "fee estimates labelled ESTIMATED; no claim of continuous stop protection",
+    "no secrets in output; account references by last-4"
+  ],
+  "compensating_controls": [
+    "no deterministic code runs in the cloud: the rules are the binding prompt copy and the broker is the source of truth, so the arithmetic and the gate evidence are written into every cycle report for audit",
+    "the host-side QCA_DECISION_* gate remains available for the fallback runner but is no longer the primary path",
+    "the schedule is the only authority to act; a paused schedule and an expired 0019 window both stop orders",
+    "first acceptance session must run with an explicit observe-only instruction and no candidate, reviewed before the schedule is armed"
+  ],
+  "revocation": "pause or archive the Forward schedule; let 0019 expire 2026-11-28T02:00Z; revert the Guard template tool allowlist to read-only",
+  "repo_ship_default": "config/risk_limits.json keeps trading_enabled false; the cloud allowlist is the execution switch for QCA, not a config flag in the repo"
+}

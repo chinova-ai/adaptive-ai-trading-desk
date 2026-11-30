@@ -1,0 +1,43 @@
+{
+  "id": "0054",
+  "title": "Decision 0054 — Guard v17.15: §5e post-flatten exception + bear-fade put sized at two contracts with total premium capped at $4,000",
+  "date": "2026-11-25",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human approved the post-flatten loss-state exemption and two contracts with at most $4,000 total premium on 2026-11-25 SGT, addressing the entry-blocking defect in 0053.",
+  "scope": [
+    "Guard system prompt only (v17.14 → v17.15), two changes in one hotfix:",
+    "(1) §5e post-flatten exception: on 2026-11-25 only, a LOSS_EXIT daily-loss halt does NOT block the bear-fade put sleeve once its mandatory protective flatten has completed and reconciled — all four held positions sold or confirmed flat, no working orders, FLAT_CONFIRMED. The sleeve then evaluates on its normal 10:00–11:30 ET cadence, funded by the reconciled post-flatten cash. HARD_LOSS_EXIT (net assets ≤ $94,000), EXECUTION_BLOCKED and an unresolved or incomplete flatten still block the sleeve absolutely; the daily-loss halt stays in force for every other entry all session.",
+    "(2) Bear sizing one → two contracts: exactly qty = 2 of the single US.QQQ 0DTE put expiring 2026-11-25; total_premium = round(2 × last_price × 100, 2) must satisfy total_premium <= min(4000, 0.95 × verified cash), else BEAR_PREM_ABOVE_CAP; capacity gate max_buy_qty >= 2; exits SELL the full open quantity (2 contracts); §4 row '(0053, sized by 0054)' exactly 2 contracts, premium ≤ min($4,000, 95% of verified cash).",
+    "Options are exempt from the T&C 40%-of-initial-assets per-name cap (tests/test_tc_compliance.py OPTIONS_EXCLUDED_FROM_CAP); decision 0049's precedent caps the reservation at $40,000 anyway — $4,000 of premium is far inside every rail.",
+    "KEEP unchanged: all risk rails, floors ($96,000 retained / $94,000 hard / $2,500 daily), sizing caps, stops, targets, entry windows of every other sleeve, universe, tools, skills, schedule, model and environment. The decision 0046 bounded retry covers §5 dip entries only, never the bear sleeve."
+  ],
+  "why": [
+    "User's stated defect: as deployed (0053), the sleeve could never fire on the very day it was built for — a loss state (triggered by the falling tape itself) blocks all entries, and the floor rail supersedes it. To enable the approved put entry, the sleeve needs the one-session carve-out.",
+    "The exception is bounded: single day (2026-11-25, the last entry session), single sleeve (§5e), gated on a completed and reconciled protective flatten, still blocked absolutely by the hard halt and execution uncertainty.",
+    "User's sizing rationale: the T&C $40k cap applies to stocks/ETFs only; options are exempt, so the bear bet can be larger than the $40k stock rail allows. Two contracts at ≤ $4,000 total premium were chosen from the menu (worst day ≈ −6.9%; 2× win ≈ +1.2% — the only green-day outcome).",
+    "Hotfix lane per the user's standing instruction: T&C compliance test automated + one-message chat approval + byte-exact cloud readback + minimal decision record; full documentation after."
+  ],
+  "deployed_change": {
+    "version": "v17.15",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain (0054 appended after the 0053 chain), p0 regenerated 69,446 bytes, sha256 d24680eb9e3592dc2a945abd5da3500ecaea255048aed168e947ae6144e494f6, trailing newline",
+    "rules": [
+      "§5e: LOSS_EXIT does not block the sleeve on 2026-11-25 once the mandatory flatten completed and reconciled (FLAT_CONFIRMED); HARD_LOSS_EXIT / EXECUTION_BLOCKED / incomplete flatten block absolutely; daily-loss halt stays in force for every other entry.",
+      "§5e sizing: exactly qty = 2; total_premium <= min(4000, 0.95 × verified cash); max_buy_qty >= 2; exits SELL full open quantity (2 contracts).",
+      "§4 row: 'Bear-fade put sleeve (0053, sized by 0054)' — exactly 2 contracts, premium ≤ min($4,000, 95% of verified cash).",
+      "Intro decision list cites logs/decisions/0054-post-flatten-bear-fade-2026-11-25.json; title v17.15.",
+      "T&C compliance suite green against the exact artifact (options exempt; no frozen count changed)."
+    ]
+  },
+  "deploy_ceremony": [
+    "DONE 2026-11-25T22:1x+08:00 — draft agents/prompts/portfolio_guard.md §5e edited (exception sentence, 2-contract premium/capacity/size/exit language); 0054 chain added to build() with assert anchors.",
+    "DONE 2026-11-25T22:1x+08:00 — p0 regenerated: 69,446 bytes, trailing newline, sha256 d24680eb…, header v17.15.",
+    "DONE 2026-11-25T22:1x+08:00 — full suite green: 57 tests passed, 1 skip, 0 failures (including tests/test_tc_compliance.py against the exact artifact, per AGENTS.md).",
+    "DONE 2026-11-25T22:2x+08:00 — snapshot agents/snapshots/2026-11-25-guard-after-0054.json + manifest portfolio_guard row set PENDING_DEPLOY.",
+    "DONE 2026-11-25T22:48:29+08:00 — cloud deploy via update_forward_template (tmpl_e1df20be730c42d7e13af735, idempotency key 0054-guard-v1715-2026-11-25, system+description only).",
+    "DONE 2026-11-25T22:49+08:00 — GET readback VERIFIED_BYTE_EXACT: 69,446 bytes, sha256 d24680eb9e3592dc2a945abd5da3500ecaea255048aed168e947ae6144e494f6, trailing newline; description v17.15; skills/Scout binding/moomoo MCP/model/env untouched.",
+    "DONE 2026-11-25T22:49+08:00 — schedule sched_b8d047ac0fed5e3288bc45bf never paused: ACTIVE, paused_reason null, cron 0,15,30,45,50 9-15 * * 1-5 America/New_York unchanged, stop_at 2026-11-28T02:00:00Z, next run 2026-11-25T15:00:00Z (= 10:00 ET, the first §5e sleeve cycle).",
+    "DONE 2026-11-25T22:49+08:00 — readback artifact agents/snapshots/2026-11-25-guard-v1715-deployed-readback.json saved; manifest deployment block flipped."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-25 SGT."
+}

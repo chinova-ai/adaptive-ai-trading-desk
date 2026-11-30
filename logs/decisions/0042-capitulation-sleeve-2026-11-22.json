@@ -1,0 +1,48 @@
+{
+  "id": "0042",
+  "title": "Decision 0042 — Guard v17.7: bounded capitulation sleeve (SPY crash-exhaustion) + paper option-path test authorization",
+  "date": "2026-11-22",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human approved deployment of the capitulation sleeve and a subsequent paper option-path test on 2026-11-22.",
+  "scope": [
+    "Guard system prompt only (v17.6 → v17.7): new §5c capitulation sleeve, two §4 risk-table rows, one §6 exit-rule bullet, §8 report JSON cap_sleeve object plus CAP_* reason codes, title and §1 decision reference.",
+    "No gate, order-path, tool, skill, schedule or risk-limit changes. Tools/skills arrays, schedule cron, model and environment remain exactly as v17.6.",
+    "config/instruments.json is NOT modified. OPTION remains in excluded_asset_classes; the option-path test exception lives in this record only and applies to the test account ••6810 exclusively."
+  ],
+  "why": [
+    "Composite backtest of adaptive variants (tea/sim_adaptive.py) rejected regime gates, gate sizing, the short-SPY hedge (negative carry) and the S2 put-buy sleeve (corrected premium model: 64 trades, 29.7% win, −$476k full history).",
+    "S-MOM short-momentum variants are structurally negative (overnight drift is positive; the real asymmetry is clustered fast falls, not a down edge).",
+    "The capitulation sleeve is the single survivor with a positive measured edge: standalone full history 15 trades, 86.7% win, +$432/trade (worst mark-to-market −$2,070); the live trigger is the simplified ret5 branch only (ret5 <= −0.05 AND ≥4 of the last 5 closes down): 11 trades, 90.9% win, +$514/trade, worst trade −$1,489. The vol-spike branch is not LLM-computable and is deliberately omitted.",
+    "The trigger fires on the 2026-11-20 completed data (SPY ret5 −8.56%, 5/5 closes down), so the sleeve is armed for the final entry-capable sessions."
+  ],
+  "deployed_change": {
+    "version": "v17.7",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain, verified byte-exact by test_exact_source (50226 chars, sha256 b3b5d82dc6dc1216b902f72d4ad39d9f8a981c0fa340f115f699b19ebb0029b3)",
+    "snapshot": "agents/snapshots/2026-11-22-guard-after-0042.json (sha256 76f9b029d3130b3411695629de60846cd0d2d29b633fa50851659f10d014fa7b)",
+    "rules": [
+      "Entry: 15:45 ET cycle only, 2026-11-23 through 2026-11-27, after dip entries decided; US.SPY long only.",
+      "Trigger: ret5 = close[-1]/close[-6] − 1 ≤ −0.05 AND ≥4 of the 5 close-to-prior-close comparisons down; ≥7 closes required; unverified series = CALCULATION_UNVERIFIED, no cap entry.",
+      "Bounded: ≤1 open cap position, ≤$30,000 notional, ≤1 entry/day, qty capped at 170 and at the sim_trade_max_buy_sell maximum; committed_exposure + cap_notional ≤ 120000 and committed_slots < 4.",
+      "Price: two-sided book, spread/mid ≤ 0.0010, REGULAR market state, LIMIT at the ask rounded to the cent; stop = floor(entry × 0.95 to the cent), target = round(entry × 1.03, 2), require stop < entry < target.",
+      "Exit: at the bid when last ≤ stop or last ≥ target; at 5 held sessions; final flatten 2026-11-27 12:50 ET applies; no same-session cap re-entry after a stop-out.",
+      "Token: text = \"qca-v6c-\" + session date + \"-SPY-\" + last completed bar date + \"-\" + attempt n; a rejected or uncertain cap order is never resubmitted.",
+      "Failures reported as CAP_NOT_IN_CRASH, CAP_NO_EXHAUSTION, CAP_SPY_HELD, CAP_SLOT_FULL; Scout DE_RISK on SPY skips with SCOUT_DE_RISK; a missing brief does not block (ETF)."
+    ]
+  },
+  "option_path_test": {
+    "authorized": true,
+    "account": "••6810 (simulated test-only paper account; competition account ••9977 untouched by this test)",
+    "asset_class_exception": "OPTION remains excluded in config/instruments.json for the Guard; this record authorizes option orders ONLY on ••6810 for path verification.",
+    "test": "Verify SPY option code format via quote_option_expiration_date / quote_option_chain, then place ONE paper limit buy (e.g. 1 contract, US.SPY261127P650000-style code), verify acceptance, check fill next session.",
+    "constraints": ["LIMIT with an explicit price, never market", "1 contract only", "no further option orders without a new human-approved decision record", "no config or allowlist changes are made to enable this test"]
+  },
+  "deploy_ceremony": [
+    "p0 regen byte-exact vs artifact (test_exact_source) — done 2026-11-22.",
+    "Snapshot + manifest.json sha256/system_sha256 updated — done 2026-11-22 (test_deployed_snapshot_and_configuration passes).",
+    "Read-only acceptance clone (order tools disabled) before the live window; exercise §5c gating and report JSON.",
+    "QCA update_forward_template with the v17.7 system, tools/skills arrays and schedule preserved; byte-diff readback; schedule stays the standing 0021/0020 dispatch.",
+    "Kill switch unchanged: stopping the Forward schedule."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-22 SGT."
+}

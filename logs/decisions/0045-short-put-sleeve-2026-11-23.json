@@ -1,0 +1,45 @@
+{
+  "id": "0045",
+  "title": "Decision 0045 — Guard v17.8: bounded short-put sleeve on the US.SPY 2026-11-27 weekly put (one contract; the only options authorization)",
+  "date": "2026-11-23",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human approved proof of the short-put sleeve for Tuesday enablement on 2026-11-23, selecting 5%-OTM, a $100 premium floor, and deployment after the 16:00 ET close without a schedule pause or stop-monitoring gap.",
+  "scope": [
+    "Guard system prompt only (v17.7.2 → v17.8): new §5d short-put sleeve, §4 table rows ('Short-put sleeve (0045)' and 'Put stop / flatten'), the instrument-classes row extended for the 0045 sleeve only, one §6 exit bullet, the §8 report JSON `put_sleeve` object plus report prose, eleven new PUT_* reason codes, the intro decision-reference sentence, and the v17.8 title.",
+    "Sleeve parameters (the approved option, verbatim intent): ≤ 1 open US.SPY 2026-11-27 weekly put, sell-to-open only, exactly 1 contract; entries 2026-11-24 and 2026-11-25 15:45 ET only; dynamic strike = largest listed strike ≤ floor(0.95 × spot) in whole dollars; premium last_price ≥ $1.00; |delta| ≤ 0.12; reservation 20% of strike × 100 ≤ $45,000 and committed_exposure + put_reservation ≤ $120,000; LIMIT sell-to-open at the contract's last price; token `qca-v6p-<YYYYMMDD>-SPY-<n>`; 2 × entry-premium buy-back stop (PUT_STOP); mandatory close 2026-11-27 11:30 ET regardless of price (PUT_FLATTEN); never hold into expiry.",
+    "Bounded options exception: decision 0023 scoped the competition to equities/ETFs only; 0045 authorizes options for THIS sleeve alone (US.SPY listed index puts, 2026-11-27 expiry). config/instruments.json is untouched — no new symbol. The sleeve derives the contract code deterministically (US.SPY261127P<strike×1000>, strikes 500–815) and validates it via quote_stock_quote, because quote_option_chain is NOT in the Guard's tool binding and the 2026-11-23 drill proved no tool-binding change is required.",
+    "Premium-floor adaptation: the draft floor assumed ~$300 premiums; SPY's +4.9% rally (2026-11-23) repriced the 655 put to $0.39. The approved replacement is the dynamic 5%-OTM strike + $1.00 floor with |delta| ≤ 0.12, keeping the sold put ~2.5–3% OTM in the current tape.",
+    "KEEP unchanged: dip $45k (0044), cap $30k (0042), event $10k (0024) sleeves; all gates, order path, tools, skills, schedule cron, model, environment, stops, targets, hold caps, risk limits and halt thresholds exactly as v17.7.2."
+  ],
+  "why": [
+    "Drill proof completed 2026-11-23 on the paper test account ••6810 (logs/drill/option-put-20261123-a/session.json): chain → quote → capacity → SELL 1 US.SPY261127P655000 filled at 0.39 → BUY back filled at 0.39 → flat. The full paper option path works with the existing Guard tool binding and sell-at-last-price fills; no MCP tool or binding changes.",
+    "Backtest evidence: 10/10 short-put wins, +$152/trade average in a rich-IV regime — a small sample, so the sleeve is bounded to one contract across two entry days with a 2× premium stop and a hard 2026-11-27 11:30 ET flatten.",
+    "The premium floor broke in the live tape; the chosen parameters restore a tradable design without chasing rich-IV strikes that no longer exist.",
+    "Utilization: adds a second income stream inside the $120,000 authorized gross and the $45,000 sleeve cap without touching dip sizing or the floor-based halt math."
+  ],
+  "deployed_change": {
+    "version": "v17.8",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain (0045 appended after the 0044 chain), verified byte-exact by test_exact_source",
+    "snapshot": "agents/snapshots/2026-11-23-guard-after-0045.json",
+    "rules": [
+      "Sleeve: ≤ 1 open US.SPY261127Pxxx put; entries 2026-11-24 and 2026-11-25 15:45 ET only; strike = floor(0.95 × spot) with 500 ≤ strike ≤ 815; premium ≥ 1.00; |delta| ≤ 0.12; qty 1; reservation 0.20 × strike × 100 ≤ 45,000 and committed_exposure + put_reservation ≤ 120,000.",
+      "Exits: stop_premium = 2 × entry_premium (avg fill); BUY 1 LIMIT at fresh last when last ≥ stop_premium (PUT_STOP); mandatory 2026-11-27 11:30 ET close (PUT_FLATTEN); never into expiry; no put re-entry in the same session after a put stop-out.",
+      "Reason codes added: PUT_WINDOW_CLOSED, PUT_ALREADY_OPEN, PUT_PREM_BELOW_FLOOR, PUT_DELTA_TOO_HIGH, PUT_STRIKE_INVALID, PUT_CALC_UNVERIFIED, PUT_SLOT_FULL, PUT_CAPACITY_UNAVAILABLE, PUT_STOP, PUT_FLATTEN, PUT_PREMIUM_UNVERIFIED.",
+      "Dip/cap/event sleeves, schedule, tools, skills, environment, model, multiagent and risk limits byte-unchanged."
+    ]
+  },
+  "deploy_ceremony": [
+    "Decision record written 2026-11-23 SGT (this file).",
+    "agents/prompts/portfolio_guard.md draft mirror edits: §4 sleeve rows + instrument-classes row, new §5d, §6 exit bullet, §8 put_sleeve JSON + prose + codes.",
+    "build() gains the 0045 patch chain + v17.8 title; p0 regen byte-exact (test_exact_source).",
+    "Tests updated: test_qca_p0_patch.test_short_put_sleeve_0045; test_prompt_contracts GUARD_CLAUSES gain put_sleeve clauses.",
+    "Snapshot agents/snapshots/2026-11-23-guard-after-0045.json + manifest.json sha256/system_sha256 updated (test_deployed_snapshot_and_configuration passes).",
+    "Full suite green: 474 tests, 6 skips.",
+    "Deploy timing per user: after 16:00 ET close 2026-11-23, NO schedule pause (classifier blocked the pause; user chose post-close deploy instead — no cycle gap, no stop-monitoring gap).",
+    "DONE 2026-11-23T21:08:19Z (post-close 16:08 ET): update_forward_template with the complete 56,406-char system + description; idempotency key 0045-guard-v178-2026-11-23; cloud updated_at 2026-11-24T05:08:19+08:00.",
+    "DONE: write echo 59.2 KB, echo system = 56,406 chars, sha256 f43682e937cb52b69f04cce5da298b7ba80b7e24d83e36a0aaafd371442101b9 (no truncation); GET readback byte-exact, all fields identical to the write echo; artifact agents/snapshots/2026-11-23-guard-v178-deployed-readback.json (item from the GET, status active).",
+    "DONE: bindings verified untouched (tools: 14 moomoo quote/news/sim-trade tools + Read-only built-in, Bash/Edit/Write etc. disallowed, byte-identical to the pre-deploy snapshot; 3 skills; moomoo MCP; multiagent coordinator+Scout; model auto; environment env_00vs363zfco3lcejxpaz). Schedule sched_b8d047ac0fed5e3288bc45bf verified ACTIVE, never paused, cron unchanged, next run 2026-11-24T14:00:00Z (09:00 ET Tue); kill switch unchanged. Kill switch = pausing the Forward schedule."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-23 SGT."
+}

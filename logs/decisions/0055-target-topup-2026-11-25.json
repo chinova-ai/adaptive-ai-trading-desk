@@ -1,0 +1,30 @@
+{
+  "id": "0055",
+  "title": "Target-driven bear top-up + flat-sell bank at +$5,000 (Guard v17.16)",
+  "date": "2026-11-25",
+  "status": "DEPLOYED",
+  "approval_source": "Human approved the top-up decision on 2026-11-25 with a $40,000 ceiling. An initial 10% return objective was superseded by the final instruction to flatten at $5,000 profit (5%).",
+  "scope": "Guard §5e bear-fade sleeve only, 2026-11-25 session only. No change to any other sleeve, risk rail, halt, T&C cap, or trading authority.",
+  "why": "Lot 1 (2 x QQQ 0DTE put, 0054) is the only P&L driver with ~$97.9k net assets vs the $105,835.93 bank line; the user wants materially more bear exposure (they noted the $40k ceiling was far from spent) AND a rule that flattens the whole sleeve the moment session profit reaches +$5,000.",
+  "deployed_change": {
+    "version": "v17.16",
+    "header": "# Portfolio Guard — v17.16, target top-up, flat at +$5,000 (0055)",
+    "day_target": "reconciled total_asset >= 105,835.93 (= 100,835.93 2026-11-24 settlement + $5,000)",
+    "sizing": "topup_qty = ceil((105835.93 - total_asset - 842) / (100 * last_price)), capped at max_buy_qty, floor((40000 - 842)/(100*last_price)) (the $40,000 total-premium cap across both lots) and floor(0.95 * verified cash / (100 * last_price)); capped topup_qty < 1 => BEAR_PREM_ABOVE_CAP, no top-up",
+    "entries": "at most two bear entries on 2026-11-25: the 0054 lot (token -QQQ-1) plus ONE 0055 top-up (token -QQQ-2); a lot-1 stop-out does not cancel the top-up; a lot-2 stop-out never re-enters",
+    "banking": "on any cycle, if reconciled total_asset >= 105,835.93, SELL every open bear lot's full open quantity LIMIT at the fresh last price (BEAR_TARGET_REACHED), take no new entries for the rest of the session, hold cash to the 16:00 ET close. Flat = book to cash; equities were already flattened 10:01 ET per 0054 and cannot re-enter today (daily-loss halt in force for every non-bear entry).",
+    "exits_unchanged": "per-lot stop 0.5x / target 2x entry premium, hard close 15:45 ET, never hold 0DTE into expiry; $94,000 HARD_LOSS_EXIT and the $2,500 daily halt unchanged",
+    "new_codes": "BEAR_TARGET_IN_REACH, BEAR_TARGET_REACHED; report object bear_topup",
+    "risk_disclosure": "at the example ~36-contract 611P sizing (~$12.4k premium) the $94k hard halt fires at ~30% adverse QQQ move at a poll; at the full $40k premium it fires at ~9%. The user accepted this; the hard halt was NOT lowered."
+  },
+  "deploy_ceremony": {
+    "gate_tc_compliance": "PASS — python3 -m unittest tests.test_tc_compliance (frozen T&C counts unchanged; suite 56 OK / 1 skip incl. patch, contracts, execution policy)",
+    "human_approval": "Human approval summarized in approval_source; private wording omitted",
+    "byte_exact_readback": "VERIFIED — stored template system sha256 e2a0f56c08ef7b1a8498d95a3fa7cfa35d0f8f957706a1229c417d7d625697f3 == local agents/prompts/portfolio_guard_p0.txt (71,704 chars), get_forward_template after update_forward_template",
+    "deployed_at": "2026-11-25T23:54:16+08:00",
+    "template_id": "tmpl_e1df20be730c42d7e13af735",
+    "schedule": "sched_b8d047ac0fed5e3288bc45bf — not paused; template update does not touch the schedule",
+    "docs_after": "full documentation deferred per hotfix lane"
+  },
+  "approval": "APPROVED_BY_HUMAN"
+}

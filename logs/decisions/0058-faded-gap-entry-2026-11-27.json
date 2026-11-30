@@ -1,0 +1,90 @@
+{
+  "decision_id": "0058",
+  "title": "Faded-gap entry on the 10:30 ET look: widen the §5g fade line to 0.985 x session_open",
+  "date": "2026-11-27",
+  "decided_at_sgt": "2026-11-27T23:10:00+08:00",
+  "decided_at_et": "2026-11-27T10:10:00-05:00",
+  "status": "DEPLOYED_VERIFIED",
+  "approval_source": "Human approved entry under the faded-gap amendment on 2026-11-27 at approximately 23:10 SGT.",
+  "plane": "QCA Forward Portfolio Guard (cloud), enabled sim-trade tool allowlist, active schedule sched_b8d047ac0fed5e3288bc45bf, template tmpl_e1df20be730c42d7e13af735",
+  "account": "competition account ••9977 (simulated=true)",
+  "goal": "Minimum +5% total return in the final half-session (NLV 98,212.21 -> 103,122.65).",
+  "context": {
+    "session_open": 645.48,
+    "prior_close": 633.93,
+    "gap_gate": "PASS (+1.820%)",
+    "looks_result": [
+      {
+        "cycle_et": "09:45",
+        "code": "FINAL_GAP_FADED",
+        "spot": 640.02,
+        "line": 642.2526
+      },
+      {
+        "cycle_et": "09:50",
+        "code": "FINAL_GAP_FADED",
+        "spot": 639.59,
+        "line": 642.2526
+      },
+      {
+        "cycle_et": "10:00",
+        "code": "FINAL_GAP_FADED",
+        "spot": 637.49,
+        "line": 642.2526
+      }
+    ],
+    "diagnosis": "At QQQ ~640 the 638-strike 0DTE call costs ~3.49, so 40 contracts cost ~$13,960 - the size cap is not binding; the 0.995 fade line is. The price the sleeve needs to reach +5% NLV (QQQ ~641.5-642) sits BELOW the line the old rule waited for, so the rule could only enter after the profitable part of the recovery had already happened."
+  },
+  "change": {
+    "scope": "§5g fade gate, 10:30 ET look only, 2026-11-27",
+    "before": "spot >= 0.995 * session_open (642.2526) on every look",
+    "after": "spot >= 0.995 * session_open on the 09:45 / 10:00 / 10:15 looks; spot >= 0.985 * session_open (635.9) on the 10:30 ET look (decision 0058)",
+    "unchanged": [
+      "gap gate 0.015 <= session_open/prior_close - 1 < 0.030",
+      "session_open pinned to the first 1-minute bar (645.48)",
+      "strike = nearest integer to 0.988 * session_open = 638, US.QQQ261127C638000",
+      "40 contracts, cost <= min(40000, 0.95 * verified cash)",
+      "LIMIT at the ask, order_side 1, no market orders",
+      "stop 0.45 * entry premium",
+      "exit ladder FINAL_EXIT_1/2/3 at 12:30 / 12:45 / 12:50 ET",
+      "one entry token qca-v7a-20261127-QQQ-…, no resubmission",
+      "floors LOSS_EXIT 58,000 / HARD_LOSS_EXIT 56,000 (anomaly rails below max loss)",
+      "exemption from the $2,500 daily-halt flatten and the §6 11:30 ET flatten"
+    ]
+  },
+  "expected_outcome": {
+    "entry_at_qqq_640": "40 x 638C at ~3.49 ~= 13,960 premium",
+    "needs_for_plus_5pct": "QQQ ~641.5-642 by the exit ladder",
+    "estimated_probability": "~35-40%",
+    "downside": "-$7.8k at the 0.45x stop, ~-$14k if held to worthless"
+  },
+  "gate_tc_compliance": {
+    "command": "python3 -m unittest tests.test_tc_compliance",
+    "result": "OK (7 tests)",
+    "notes": "Single leg, 0DTE, $40,000 per-name cap respected; no options-excluded names; LIMIT only."
+  },
+  "artifact": {
+    "path": "agents/prompts/portfolio_guard_p0.txt",
+    "version": "v17.20",
+    "first_line": "# Portfolio Guard — v17.20, faded-gap entry at 10:30 (0058)",
+    "bytes": 87678,
+    "sha256": "8aa0a4211d1280d2fb687fe3af188a3e06edf3f0454b79cb6d2274b64b924062"
+  },
+  "deploy": {
+    "path": "console paste into template tmpl_e1df20be730c42d7e13af735 SYSTEM PROMPT",
+    "deadline_et": "2026-11-27T10:25:00-05:00",
+    "reason_for_deadline": "The 10:30 ET cycle is the last §5g look; a later save cannot enter.",
+    "verification": "BYTE_EXACT — cloud system 87,678 B sha256 8aa0a4211d1280d2fb687fe3af188a3e06edf3f0454b79cb6d2274b64b924062 == local artifact, trailing newline preserved",
+    "deployed_at_sgt": "2026-11-27T23:18:45+08:00",
+    "deployed_at_et": "2026-11-27T10:18:45-05:00",
+    "readback_file": "agents/snapshots/2026-11-27-guard-v1720-deployed-readback.json",
+    "snapshot_file": "agents/snapshots/2026-11-27-guard-after-0058-v1720.json",
+    "tests": {
+      "tc_compliance": "OK (7)",
+      "full_suite": "OK (489, 6 skipped)"
+    }
+  },
+  "amendments": [
+    "0057-a2 (this record) supersedes the v17.19 fade line for the 10:30 look only"
+  ]
+}

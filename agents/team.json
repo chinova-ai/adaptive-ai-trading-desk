@@ -1,0 +1,48 @@
+{
+  "version": 3,
+  "team": "tea-practice-mvp",
+  "design_doc": "docs/13-implementation-brief.md",
+  "human_risk_owner": {
+    "owns": ["risk limits", "kill switch", "trading_enabled", "run-specific approval", "competition promotion"],
+    "note": "No agent can approve itself, enable trading, or change risk policy."
+  },
+  "runtime_policy": {
+    "primary": "qca-forward", "fallback": "desktop-local",
+    "timezone": "America/New_York", "overlap_policy": "skip_if_locked",
+    "unattended_enabled": false, "schedules_enabled": false,
+    "execution_host": "reusable-guarded-tools-not-yet-cloud-verified",
+    "coordination": "native-qca-forward",
+    "brokerage_source_of_truth": "moomoo",
+    "local_worker_status": "PAUSED_NOT_DEPLOYED",
+    "status": "NATIVE_COORDINATION_VERIFIED_EXECUTION_BLOCKED"
+  },
+  "contracts": {
+    "proposal": {"schema": "agents/contracts/proposal.schema.json"},
+    "run_record": {"schema": "agents/contracts/run_record.schema.json"},
+    "recon": {"schema": "agents/contracts/recon.schema.json"}
+  },
+  "agents": [
+    {
+      "id": "scout", "name": "Scout", "runtime": "qca-forward", "placement": "cloud",
+      "template_id": "tmpl_25048a58aeace9a26930daf1",
+      "mission": "Research SPY and return evidenced momentum proposals; never execute.",
+      "schedule_cron_et": [], "prompt": "agents/prompts/scout.md",
+      "tools": {"allow": ["market_evidence"], "deny": ["orders.*", "account.*", "config.*", "credentials.*"]},
+      "outputs": ["structured proposal or NO_TRADE"],
+      "abort_codes": ["STALE_BARS", "OUTSIDE_STRATEGY_WINDOW", "NO_BREAKOUT"]
+    },
+    {
+      "id": "portfolio_guard", "name": "Portfolio Guard", "runtime": "qca-forward", "placement": "cloud",
+      "template_id": "tmpl_e1df20be730c42d7e13af735",
+      "mission": "Coordinate Scout natively in QCA; use reusable tools for risk, sizing, approval and decisions. Only Guard may execute through approved PracticeGuard/OrderPipeline checks; no competition cloud execution binding is verified.",
+      "schedule_cron_et": [], "prompt": "agents/prompts/portfolio_guard.md",
+      "tools": {"allow": ["practice_state", "request_scout", "submit_proposal", "manage_exits", "orders.submit"],
+                "deny": ["orders.market", "orders.raw", "account.transfer", "config.*", "credentials.*"]},
+      "outputs": ["logs/practice.sqlite3", "logs/audit", "run record"],
+      "abort_codes": ["RECONCILIATION_REQUIRED", "EXECUTION_ALREADY_RUNNING", "HUMAN_APPROVAL_REQUIRED", "SUBMISSION_OUTCOME_UNKNOWN"]
+    }
+  ],
+  "workflows": [],
+  "tool_binding_note": "Role allow lists describe intended reusable guarded interfaces, not completed execution bindings. Both Templates have five approved market/news MCP tools and the existing Vault. Native Guard-to-Scout dispatch and mailbox reply were verified on2026-11-18. Pinned quote/news Skills are attached to both; simulated-trading guidance is attached to Guard only. All five Skill instruction reads and five direct MCP acceptance calls succeeded. Read is the only enabled standard built-in; Bash and other Moomoo tools remain denied. Skill CLI examples are documentation, not executable authority. Native coordination tools are supplied by QCA. Legacy custom host tools remain explicit manual shadow fallback only. Cloud risk/decision/execution tools are not yet verified for competition; never substitute raw order calls.",
+  "handoff": {"channel": "native-qca-thread-messages", "validation": "reusable deterministic tool required before execution", "fail_mode": "closed", "stale_after_seconds": 60}
+}

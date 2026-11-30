@@ -1,0 +1,89 @@
+{
+  "spec_version": 1,
+  "run_id": "paper-practice-research-2026-11-18",
+  "title": "Paper practice — Scout research for the render-only portability profile",
+  "valid_from": "2026-11-17T16:31:00Z",
+  "valid_to": "2026-11-22T02:00:00Z",
+  "account": {
+    "last4": "6810",
+    "role": "practice",
+    "starting_capital_usd": 25000
+  },
+  "universe": [
+    {"symbol": "SPY", "class": "ETF"},
+    {"symbol": "QQQ", "class": "ETF"},
+    {"symbol": "IWM", "class": "ETF"},
+    {"symbol": "AAPL", "class": "EQUITY"}
+  ],
+  "brief": {
+    "cycles_et": ["15:45"],
+    "fast_mode_cycle_et": "15:45",
+    "submit_by_et": "15:48:30",
+    "verdicts": ["NORMAL", "CAUTION", "DE_RISK"],
+    "earnings_gate_days": 10,
+    "hold_horizon_sessions": 3,
+    "recommendations_actions": ["EVALUATE_ENTRY", "WAIT", "RESEARCH_ONLY"],
+    "spread_ceiling_bps": 15
+  },
+  "events": {
+    "types": [
+      {
+        "code": "E1",
+        "name": "earnings shock reversal",
+        "window": 5,
+        "window_unit": "sessions",
+        "etf_allowed": false,
+        "detail": "state whether the report beat consensus on EPS and on revenue, plus the reaction session's one-session percentage"
+      },
+      {
+        "code": "E3",
+        "name": "sector capital event",
+        "window": 2,
+        "window_unit": "sessions",
+        "etf_allowed": true,
+        "detail": "a cited sector-level capital event with the symbol's one-session percentage"
+      }
+    ]
+  },
+  "budgets": {
+    "tool_calls_max": 8,
+    "news_calls_max": 1,
+    "positioning_calls_max": 2,
+    "positioning_per_symbol_max": 1,
+    "target_seconds": 60,
+    "words_max": 400,
+    "evidence_max": 8,
+    "opportunity_tool_calls_max": 12
+  },
+  "tools": {
+    "read": [
+      "quote_stock_quote",
+      "quote_market_snapshot",
+      "quote_cur_kline",
+      "quote_market_state",
+      "quote_trading_days",
+      "quote_order_book",
+      "news_search",
+      "quote_capital_flow_history",
+      "quote_short_interest",
+      "Read (attached Skill documentation only)"
+    ],
+    "denied": [
+      "Bash and any shell execution",
+      "file writes",
+      "web fetch",
+      "every other built-in",
+      "every other Moomoo tool",
+      "account and order tools"
+    ]
+  },
+  "contract": {
+    "brief_schema": "agents/contracts/research_brief.schema.json",
+    "brief_type": "research_brief",
+    "opportunity_statuses": [
+      "RESEARCH_ONLY",
+      "INSUFFICIENT_EVIDENCE",
+      "REJECT"
+    ]
+  }
+}

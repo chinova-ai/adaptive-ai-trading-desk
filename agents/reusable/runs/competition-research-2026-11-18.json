@@ -1,0 +1,166 @@
+{
+  "spec_version": 1,
+  "run_id": "competition-research-2026-11-18",
+  "title": "Moomoo x Qoder challenge — Scout research brief for the seven-session campaign",
+  "valid_from": "2026-11-18T16:31:00Z",
+  "valid_to": "2026-11-28T02:00:00Z",
+  "account": {
+    "last4": "9977",
+    "role": "competition",
+    "starting_capital_usd": 100000
+  },
+  "universe": [
+    {
+      "symbol": "SPY",
+      "class": "ETF"
+    },
+    {
+      "symbol": "QQQ",
+      "class": "ETF"
+    },
+    {
+      "symbol": "IWM",
+      "class": "ETF"
+    },
+    {
+      "symbol": "AAPL",
+      "class": "EQUITY"
+    },
+    {
+      "symbol": "MSFT",
+      "class": "EQUITY"
+    },
+    {
+      "symbol": "AMZN",
+      "class": "EQUITY"
+    },
+    {
+      "symbol": "GOOGL",
+      "class": "EQUITY"
+    },
+    {
+      "symbol": "META",
+      "class": "EQUITY"
+    },
+    {
+      "symbol": "NVDA",
+      "class": "EQUITY"
+    },
+    {
+      "symbol": "TSLA",
+      "class": "EQUITY"
+    }
+  ],
+  "brief": {
+    "cycles_et": [
+      "*"
+    ],
+    "fast_mode_cycle_et": "15:45",
+    "submit_by_et": "15:48:30",
+    "verdicts": [
+      "NORMAL",
+      "CAUTION",
+      "DE_RISK"
+    ],
+    "earnings_gate_days": 10,
+    "hold_horizon_sessions": 5,
+    "recommendations_actions": [
+      "EVALUATE_ENTRY",
+      "REVIEW_RISK",
+      "WAIT",
+      "RESEARCH_ONLY"
+    ],
+    "spread_ceiling_bps": 10
+  },
+  "events": {
+    "types": [
+      {
+        "code": "E1",
+        "name": "earnings shock reversal",
+        "window": 5,
+        "window_unit": "sessions",
+        "etf_allowed": false,
+        "detail": "state whether the report beat consensus on EPS and on revenue, plus the reaction session's one-session percentage"
+      },
+      {
+        "code": "E2",
+        "name": "executive departure",
+        "window": 10,
+        "window_unit": "calendar_days",
+        "etf_allowed": false,
+        "detail": "a CEO or CFO departure, resignation or removal announcement"
+      },
+      {
+        "code": "E3",
+        "name": "sector capital event",
+        "window": 2,
+        "window_unit": "sessions",
+        "etf_allowed": true,
+        "detail": "a cited sector-level capital event — a large IPO pricing or listing, or a major funding announcement — with the symbol's one-session percentage"
+      }
+    ]
+  },
+  "budgets": {
+    "tool_calls_max": 12,
+    "news_calls_max": 2,
+    "positioning_calls_max": 4,
+    "positioning_per_symbol_max": 2,
+    "target_seconds": 90,
+    "words_max": 700,
+    "evidence_max": 12,
+    "opportunity_tool_calls_max": 18
+  },
+  "tools": {
+    "read": [
+      "quote_stock_quote",
+      "quote_market_snapshot",
+      "quote_cur_kline",
+      "quote_market_state",
+      "quote_trading_days",
+      "quote_order_book",
+      "news_search",
+      "quote_capital_flow_history",
+      "quote_short_interest",
+      "quote_capital_distribution",
+      "quote_option_chain",
+      "Read (attached Skill documentation only)"
+    ],
+    "denied": [
+      "Bash and any shell execution",
+      "file writes",
+      "web fetch",
+      "every other built-in",
+      "every other Moomoo tool",
+      "account and order tools"
+    ]
+  },
+  "contract": {
+    "brief_schema": "agents/contracts/research_brief.schema.json",
+    "brief_type": "research_brief",
+    "opportunity_statuses": [
+      "RESEARCH_ONLY",
+      "INSUFFICIENT_EVIDENCE",
+      "CANDIDATE_FOR_AUTHORIZATION",
+      "REJECT"
+    ]
+  },
+  "research_only_priorities": [
+    {
+      "symbol": "US.FUTU",
+      "name": "Futu Holdings",
+      "note": "include in explicitly assigned broad opportunity reviews; never the execution universe"
+    }
+  ],
+  "study_windows_et": [
+    {
+      "from": "08:45",
+      "to": "09:20",
+      "label": "pre-market review"
+    },
+    {
+      "from": "16:10",
+      "to": "17:00",
+      "label": "post-market review"
+    }
+  ]
+}

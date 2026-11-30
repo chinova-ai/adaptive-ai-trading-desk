@@ -1,0 +1,22 @@
+{
+  "kind": "integration_scope_approval_not_order_approval",
+  "recorded_date": "2026-11-18",
+  "source": "explicit user message in Desktop conversation",
+  "approval_summary": "Human authorized read-only/shadow cloud-to-local integration and transfer of redacted ordinary-paper account data to QCA. Orders and schedules were not authorized.",
+  "account_alias": "paper_test",
+  "account_last4": "6810",
+  "identity_id": "idn_168074f151f272d1de6f7d57",
+  "allowed_tools": {
+    "scout": ["practice_market_context"],
+    "portfolio_guard": ["practice_market_context", "practice_guard_status", "practice_guard_cycle"]
+  },
+  "transport": "manually initiated authenticated Forward client to local host; no public inbound listener",
+  "mode": "shadow_only",
+  "data_sharing": "Completed SPY bars and frozen strategy rules; redacted ordinary-paper reconciliation and strategy-budget state to the bound QCA Guard Session",
+  "order_authority": false,
+  "schedule_authority": false,
+  "competition_authority": false,
+  "unattended_authority": false,
+  "credentials_or_full_account_ids_allowed": false,
+  "risk_configuration_changes_authorized": false
+}

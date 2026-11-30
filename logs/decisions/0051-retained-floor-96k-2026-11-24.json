@@ -1,0 +1,38 @@
+{
+  "id": "0051",
+  "title": "Decision 0051 — Guard v17.13: lower the retained fixed floor from $97,500 to $96,000 ($2,500 daily halt and $94,000 hard halt unchanged)",
+  "date": "2026-11-24",
+  "status": "APPROVED_BY_HUMAN",
+  "approval_source": "Human explicitly approved lowering the daily-loss floor from $97,500 to $96,000 on 2026-11-24, freeing $1,500 of loss budget; the dispatch amendment is recorded in 0050.",
+  "scope": [
+    "Guard system prompt only (v17.12 → v17.13), the retained fixed floor only: the §4 row 'Retained fixed floor' goes 'net assets ≤ $97,500' → 'net assets ≤ $96,000'; §4a `effective_loss_floor = max(97500, daily_floor)` → `max(96000, daily_floor)`; 'Keeping $97,500 as an additional floor' → 'Keeping $96,000 as an additional floor'; the LOSS_EXIT condition `E <= 97500` → `E <= 96000`; the version title becomes v17.13 and the intro decision list gains one sentence citing `logs/decisions/0051-retained-floor-96k-2026-11-24.json`.",
+    "KEEP unchanged: the $2,500 daily halt (`daily_floor = E_prev_close - 2500`), the $94,000 drawdown/hard halt (HARD_LOSS_EXIT `E <= 94000`, human review, never automatic resumption), every sizing rail ($40k per-name/0048, $40k put reservation/0049, CAUTION $24k, cap sleeve $30k, event sleeve $10k, $120k gross), stops, targets, entry window, universe, tools, skills, schedule, model and environment.",
+    "Effect: `effective_loss_floor = max(96000, daily_floor)` — the daily floor still binds whenever E_prev_close − 2500 > 96,000 (i.e. E_prev_close > 98,500, which is the current case at ~$101k NLV); the retained floor is the backstop that stops the derived daily check from loosening below $96,000. The floor loss budget widens by $1,500, insuring a second $40k entry's 5% stop ($2,000) inside the floor. The hierarchy stays daily ≥ $96,000 retained ≥ $94,000 hard."
+  ],
+  "why": [
+    "User instruction 2026-11-24: lowering the floor to $96,000 was explicitly approved. The user's stated goal is fuller deployment inside the risk rails (the judge flagged cash under-utilization), and the binding rail on new risk is the floor budget, not the $120k gross cap or buying power.",
+    "Measured effect is bounded and known: worst-case daily loss widens from ~$3.8k to ~$5.3k (floor 97,500 → 96,000 at ~$101.3k NLV). The $2,500 daily halt still halts entries on any single bad day; the $94,000 hard halt still requires human review and never auto-resumes. The competition's final sessions (Nov 24 entry, Nov 25 entry, Nov 27 flatten) sit above the floor at current NLV.",
+    "Counterweight recorded and accepted by the user's decision: the judge's Sharpe is daily-EOD-NLV based and one large loss day dominates it; widening the floor raises the worst-case day. The user weighed this against under-utilization and chose B. This is the same variance-vs-deployment trade the 11-23 menu quantified; the decision belongs to the user and is now encoded, not improvised."
+  ],
+  "deployed_change": {
+    "version": "v17.13",
+    "artifact": "agents/prompts/portfolio_guard_p0.txt",
+    "generation": "tests/test_qca_p0_patch.py::build() patch chain (0051 appended after the 0049 chain), verified byte-exact by test_exact_source",
+    "rules": [
+      "§4 row: Retained fixed floor — net assets ≤ $96,000 → protective flatten, no new entries today; not a daily P/L definition.",
+      "§4a: `effective_loss_floor = max(96000, daily_floor)`; LOSS_EXIT `E <= 96000`; 'Keeping $96,000 as an additional floor'.",
+      "No '97500' string remains anywhere in the prompt; the only '$97,500' is the 0051 intro sentence's historical mention (from $97,500 to $96,000).",
+      "The $2,500 daily halt, the $94,000 hard halt, all sizing rails, tools, skills, schedule, model and environment untouched."
+    ]
+  },
+  "deploy_ceremony": [
+    "DONE 2026-11-24T19:25+08:00 — patch chain 0051 landed in tests/test_qca_p0_patch.py::build() (after the 0049 chain); draft mirror agents/prompts/portfolio_guard.md updated; dependent tests updated (test_qca_p0_patch.py, test_qca_execution_policy.py, test_prompt_contracts.py).",
+    "DONE 2026-11-24T19:25+08:00 — p0 regenerated: 60,284 chars, trailing newline; title v17.13; §4 row $96,000; §4a max(96000, daily_floor); LOSS_EXIT E <= 96000; no '97500' anywhere; $94,000 hard-halt rails intact.",
+    "DONE 2026-11-24T19:28+08:00 — full suite green: 486 tests passed, 6 pre-existing skips, 0 failures (including tests/test_tc_compliance.py against the exact artifact text, per AGENTS.md).",
+    "DONE 2026-11-24T19:30+08:00 — snapshot agents/snapshots/2026-11-24-guard-after-0051.json (system 60,284 chars, sha256 f5224db0226fa42db0a97fc3c05bcffe416df1a87af984943788c0de7648a3be) + manifest.json portfolio_guard row updated.",
+    "DONE 2026-11-24T19:10:42+08:00 — cloud deploy via update_forward_template (tmpl_e1df20be730c42d7e13af735, idempotency key 0051-guard-v1713-2026-11-24, system+description only). Update echo byte-exact: 60,284 chars, sha256 f5224db0…, trailing newline; description v17.13; skills/Scout binding/moomoo MCP/model/env untouched.",
+    "DONE 2026-11-24T19:11+08:00 — GET readback VERIFIED_BYTE_EXACT (60,284 chars, sha256 f5224db0226fa42db0a97fc3c05bcffe416df1a87af984943788c0de7648a3be, trailing newline); schedule sched_b8d047ac0fed5e3288bc45bf never paused: ACTIVE, paused_reason null, cron 0,15,30,45,50 9-15 * * 1-5 America/New_York unchanged, next run 2026-11-24T14:00:00Z; dispatch carries the 0050 retry sentence.",
+    "DONE 2026-11-24T19:12+08:00 — readback artifact agents/snapshots/2026-11-24-guard-v1713-deployed-readback.json saved; manifest deployment block flipped (deployed_at, readback VERIFIED_BYTE_EXACT, readback_artifact, readback_checks)."
+  ],
+  "approval": "Human approved; scope and approval date are summarized in approval_source. Record written 2026-11-24 SGT."
+}

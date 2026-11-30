@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brief.schema.json",
+  "title": "Session Brief (A1 output, A2 input)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "date", "generated_at_utc", "runtime", "regime",
+               "ratio", "atr14", "opening_range", "active", "universe",
+               "quote_age_max_s", "verdict"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "generated_at_utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "runtime": {"enum": ["qca-forward", "desktop-local"]},
+    "regime": {"enum": ["TREND", "RANGE", "AMBIGUOUS"]},
+    "ratio": {"type": "number", "minimum": 0},
+    "atr14": {"type": "number", "minimum": 0},
+    "opening_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["high", "low"],
+      "properties": {
+        "high": {"type": "number", "exclusiveMinimum": 0},
+        "low": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "active": {
+      "type": "array",
+      "items": {"enum": ["orb", "vwap_reversion", "momentum_pullback"]}
+    },
+    "universe": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Z]{1,5}$"}},
+    "quote_age_max_s": {"type": "number", "minimum": 0},
+    "notes": {"type": "string", "maxLength": 2000},
+    "verdict": {"enum": ["READY", "BLOCKED"]}
+  }
+}

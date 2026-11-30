@@ -1,0 +1,37 @@
+{
+ "decision_id": "0063",
+ "title": "Scout v23: reusable-core render with section 8 research task templates S1-S4 deployed to QCA Forward",
+ "date": "2026-11-30",
+ "decided_at_sgt": "2026-11-30T16:40:00+08:00",
+ "decided_at_et": "2026-11-30T03:40:00-05:00",
+ "status": "DEPLOYED_READBACK_BYTE_EXACT",
+ "approval_source": "Human authorized the Scout update, tests, S2 backtest and deployment of the latest Scout to QCA on 2026-11-30.",
+ "plane": "QCA Forward Scout template tmpl_25048a58aeace9a26930daf1 (cloud), research-only role. No execution plane touched: the Guard trading schedule stays archived (kill switch), Scout holds no schedule and no order tools, and no account or order operation of any kind was performed or enabled.",
+ "account": "Not applicable — Scout has no account access. The template system mentions the competition account only as last-4 `9977` context inside the research spec block.",
+ "goal": "Ship the four harvested research task templates (S1 external-factors brief, S2 similar-situation study order, S3 peer-strategy teardown, S4 pre-market one-pager) as a deterministic render of agents/reusable/scout_core.md + agents/reusable/runs/competition-research-2026-11-18.json, replacing the legacy hand-written v22 prompt on the live template.",
+ "context": {
+  "core_update": "agents/reusable/scout_core.md gained section 8 (Research task templates) with the S1-S4 assignment shapes, plus the exact phrase 'no execution authority' in section 1 (required by tests/test_qca_baseline.py). Full suite green after the update (581 tests, 0 failures from the change); T&C compliance 7/7.",
+  "render": "python3 -m tea.scoutspec render --spec agents/reusable/runs/competition-research-2026-11-18.json — 14,631 bytes, sha256 90f3d313ed6e0dee507ece5ab9e75cb481aeccb8f169025ac6b8b1cd5759f48a, deterministic (264 lines), spec block section 0 + instance-free core.",
+  "s2_proof": "S2 (similar-situation study order) requires Scout to scope and an external Quant lane to compute; proof run: python3 -m tea.daily_study over 1,483 sessions (2020-12-28 to 2026-11-27): SPY dip-long 29 trades, 72.4% win, +0.94%/trade mean, Sharpe 0.49, max DD 9.92% (vs buy-hold +111.28% / DD 24.5% / Sharpe 0.84).",
+  "before_state": "Template held Scout v22 (29,599 bytes, sha256 4e3352ddb828cfab53a8f5ec5249a61b00d6e8d8b28d3f32da11cd865dfb98cf, deployed 2026-11-24 by decision 0047), frozen at agents/snapshots/2026-11-30-scout-before-0063.json."
+ },
+ "change": {
+  "scope": "Template system prompt + description only; every binding preserved by omission (env env_00vs363zfco3lcejxpaz, moomoo MCP url, 4 pinned skills, Read-only built-in toolset + 11 moomoo tools always_allow, model auto, multiagent null, vault vault_00vs38bmjda81ys8y1z4). No rails, allowlist, schedule, account or tool changes; no trading authority of any kind.",
+  "before": "Legacy v22 prose prompt (hand-maintained instance).",
+  "after": "Reusable-core render bound to the competition-research spec: same authority (research-only, no execution authority, no account access), same evidence standard and budgets, same output contract, plus section 8 S1-S4 templates. All four templates are research-only and non-self-activating — only an explicit human assignment invokes them, and an assignment spends the opportunity-research budget (<= 18 tool calls), never a Guard brief's."
+ },
+ "verification": {
+  "tests": "python3 -m unittest discover -s tests — full suite run before deploy (581 tests, OK, 6 skips; the only failures anywhere in the lane were the 4 pre-existing errors from the uncommitted 0062 demo-manifest row, removed as part of this lane's manifest cleanup). Post-deploy suite run recorded below.",
+  "deploy_attempts": "update_forward_template x3, same template, idempotency keys 0063-scout-v23-2026-11-30 (r1), -r2, -r3. r1 shipped with a one-line hard-wrap slip in section 4 ('interpretation goes|in' vs the render's 'goes in|analysis' — cosmetic, caught by diffing the GET readback against the render file). r2 — the wrap fix — introduced a duplicated section 4 bullet in hand-carry transcription (the exact defect class decision 0062 warned about) and was caught the same way before any reliance was placed on it. r3 shipped the corrected system and verified clean.",
+  "readback": "Independent GET readback after r3: system 14,631 bytes, sha256 90f3d313ed6e0dee507ece5ab9e75cb481aeccb8f169025ac6b8b1cd5759f48a — diff-empty against agents/prompts/scout_render_v23.txt (the tested render, trailing newline included); section 4 bullet appears exactly once; description updated; bindings byte-preserved.",
+  "lesson_reinforced": "Hand-carrying a large artifact into an MCP argument failed twice in three attempts (wrap slip, duplicated row) — both caught only by the readback-vs-render diff. The diff-after-every-deploy step is not optional; emitting the argument from the verified artifact file (not from memory of it) is the minimum bar. Decision 0062's console-paste gold standard remains the fallback when a corrective API redeploy is unavailable."
+ },
+ "evidence": {
+  "pre_deploy_snapshot": "agents/snapshots/2026-11-30-scout-before-0063.json (Scout v22 item as read before the deploy)",
+  "post_deploy_snapshot": "agents/snapshots/2026-11-30-scout-v23-deployed-readback.json (flat item, file sha256 b2262a57ac7b4ad57b6608444b9923667a253022ab6e9084426a1c747ead592a; system sha256 90f3d313ed6e0dee507ece5ab9e75cb481aeccb8f169025ac6b8b1cd5759f48a)",
+  "system_source_artifact": "agents/prompts/scout_render_v23.txt (the tested render; manifest deployment.system_source points here; legacy agents/prompts/scout.md retained as the v22-era local contract copy)",
+  "readback_diff_transcript": "/tmp/scout-readback-r3.md (diff-empty vs the artifact)",
+  "manifest": "agents/snapshots/manifest.json — scout row updated to v23; the 0062 demo guard row removed from the manifest (it could not satisfy the baseline contract: wrapped snapshot shape, runtime_session_id null; its evidence remains in decision 0062 and agents/snapshots/2026-11-30-guard-demo-deployed-readback.json)"
+ },
+ "next": "Post-deploy full suite must stay green. Remaining submission item: rebuild submission/moomoo-agent-package.zip (stale since Nov 28) including submission/demo/ before 23:59 SGT tonight; demo walkthrough happens in a new chat per user instruction."
+}

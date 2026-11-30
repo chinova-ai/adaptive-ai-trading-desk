@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "notes": "US-listed equities/ETFs only — by our scope choice, not by competition rule: the handbook T&C allows US stocks, ETFs and options, and excludes futures only. Options (options_authorized: false), OTC, ADRs with thin liquidity, and leveraged/inverse ETFs are excluded by decision 0023. Decision 0023 (balanced leverage) sets a flat 30,000 USD per-symbol cap so up to four positions can reach the 120,000 USD gross limit; allowlist membership is unchanged from version 1.",
+  "excluded_asset_classes": ["FUTURE", "OPTION", "CRYPTO", "OTC", "FOREX"],
+  "symbols": {
+    "SPY": {"tier": 1, "class": "ETF", "max_notional_usd": 30000, "note": "S&P 500 core; tightest spread"},
+    "QQQ": {"tier": 1, "class": "ETF", "max_notional_usd": 30000, "note": "Nasdaq-100; high beta"},
+    "IWM": {"tier": 1, "class": "ETF", "max_notional_usd": 30000, "note": "Russell 2000; intraday range"},
+    "AAPL": {"tier": 1, "class": "EQUITY", "max_notional_usd": 30000},
+    "MSFT": {"tier": 1, "class": "EQUITY", "max_notional_usd": 30000},
+    "NVDA": {"tier": 1, "class": "EQUITY", "max_notional_usd": 30000, "note": "high volatility"},
+    "AMZN": {"tier": 1, "class": "EQUITY", "max_notional_usd": 30000},
+    "META": {"tier": 1, "class": "EQUITY", "max_notional_usd": 30000},
+    "GOOGL": {"tier": 1, "class": "EQUITY", "max_notional_usd": 30000},
+    "TSLA": {"tier": 1, "class": "EQUITY", "max_notional_usd": 30000, "note": "event/headline risk"}
+  },
+  "hard_exclusions": ["TQQQ", "SQQQ", "SOXL", "UVXY", "SPX", "NDX", "ES", "NQ", "CL", "GC"]
+}

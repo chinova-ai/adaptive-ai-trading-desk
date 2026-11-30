@@ -1,0 +1,61 @@
+{
+  "id": "0057",
+  "title": "Final-session 0DTE call sleeve (Guard v17.18)",
+  "date": "2026-11-27",
+  "status": "DEPLOYED",
+  "approval_source": "Human approved deployment of decision 0057 on 2026-11-27 SGT, retaining the -55% premium stop and the reviewed 65% hit-rate estimate, and selecting strike 640 over 636.",
+  "scope": "Guard §5g final-session call sleeve only, 2026-11-27 ET half session (09:30-13:00 ET) only. For 2026-11-27 only it replaces the §4a floors with $58,000 / $56,000 and exempts the §5g lot from the $2,500 daily-halt flatten. No change to any other sleeve, risk rail, T&C cap, schedule, account, or local config.",
+  "why": "The competition goal is a minimum +5% total return on the last session: NLV $98,212.21 -> $103,122.65 (+$4,910). Equity and ETF sleeves cannot reach it (the $40,000 T&C per-name cap and daily halt), so the only remaining instrument with that reach is one leveraged single-leg 0DTE call. 17-session analogue set (prior-10-session drawdown <= -5% and open gap +1.5%..+3.0%): 11/17 (65%) hold open +0.43% by 12:30 ET; unconditional gap-ups of the same size hold 48%, so the 65% is regime-conditional and is reported as such. Exit timing on 20 sessions of 5-minute bars: 45% at 12:30 vs 40% at the 13:00 close (agreement 17/20). Both rail re-sets were mandatory: with the current $96,000 floor and $94,000 hard halt, and the $2,500 daily-halt flatten, a flat tape flattens the position by 10:30-11:00 ET regardless of the thesis; the replacement floors sit below the sleeve's maximum loss, so they are anomaly rails, not protection.",
+  "user_choices": {
+    "strike": "640 (nearest integer to 0.988 x a 648 open); same ~65% as 636 with a larger payoff",
+    "stop": "-55% of entry premium (0.45x), per decision 1 \"65% unchanged\"",
+    "structure": "single leg only - judge ruling 2026-11-27: the paper engine opens each leg independently and cannot close a spread"
+  },
+  "deployed_change": {
+    "version": "v17.18",
+    "header": "# Portfolio Guard — v17.18, final-session call sleeve (0057)",
+    "entry_window": "2026-11-27 09:45 ET cycle only, with exactly one retry on the 10:00 ET cycle and only when the 09:45 evaluation ended FINAL_CALC_UNVERIFIED; outside those cycles FINAL_WINDOW_CLOSED. Overrides the 15:45-ET-only window for this sleeve alone.",
+    "gates": "prior_close from the last completed daily bar (2026-11-25); session_open = open of the FIRST 1-minute bar of today's session (quote_cur_kline ktype=1), never the forming daily bar or pre-market; gap gate 0.015 <= session_open/prior_close - 1 < 0.030 (FINAL_GAP_FAILED); fade gate spot >= 0.995 * session_open (FINAL_GAP_FADED); news_search re-check (FINAL_NEWS_UNSAFE); strike = nearest integer to 0.988 * session_open, contract US.QQQ261127C + six-digit strike (648 -> US.QQQ261127C640000, FINAL_CODE_INVALID, verified with a fresh two-sided quote); premium ask >= 1.00 and cost = 40*100*ask <= min(40000, 0.95 * verified cash) (FINAL_PREM_OUT_OF_RANGE); max_buy_qty >= 40 (FINAL_CAPACITY_UNAVAILABLE); market state REGULAR (MARKET_CLOSED); at most ONE entry token qca-v7a-20261127-QQQ- (FINAL_ALREADY_ENTERED); no open US.QQQ position (FINAL_POSITION_EXISTS).",
+    "sizing": "exactly 40 contracts; LIMIT at the quoted ask (two decimals); order_side 1 (buy to open), order_type 1; reference sizing 648 open -> 640 strike -> 9.647 premium -> $38,589 cost -> $59,624 cash; delta ~0.95 = ~3,800 QQQ share-equivalents ~ 25x leverage; goal +5% (option +12.7%) needs QQQ +0.43%; flat day ~ -$6,437 (theta).",
+    "halt_exemption": "for the §5g lot ONLY: the $2,500 daily-loss halt's protective flatten does NOT apply, and on 2026-11-27 LOSS_EXIT fires at reconciled E <= $58,000 and HARD_LOSS_EXIT at E <= $56,000 instead of $96,000/$94,000; EXECUTION_BLOCKED and an unresolved/incomplete flatten still block the sleeve absolutely.",
+    "exits": "stop_premium = round(0.45 * entry_premium, 2) -> SELL the full open quantity at the fresh bid, FINAL_STOP; exit ladder as three separate authorized submissions: 12:30 ET full quantity (FINAL_EXIT_1), 12:45 ET full remaining (FINAL_EXIT_2), 12:50 ET full remaining (FINAL_EXIT_3); unreadable 12:50 bid permits a LIMIT at $0.05 with FINAL_BID_UNREADABLE; the 12:30 ladder submission takes precedence over the stop in that cycle; after 12:50 FINAL_FLAT_CONFIRMED / FINAL_FLAT_FAILED; never hold a 0DTE option into expiry (ITM -> 100 shares per contract, exercise behaviour unverified).",
+    "new_codes": "FINAL_WINDOW_CLOSED, FINAL_ALREADY_ENTERED, FINAL_POSITION_EXISTS, FINAL_GAP_FAILED, FINAL_GAP_FADED, FINAL_CALC_UNVERIFIED, FINAL_CODE_INVALID, FINAL_PREM_OUT_OF_RANGE, FINAL_CAPACITY_UNAVAILABLE, FINAL_NEWS_UNSAFE, FINAL_PREMIUM_UNVERIFIED, FINAL_STOP, FINAL_EXIT_1, FINAL_EXIT_2, FINAL_EXIT_3, FINAL_BID_UNREADABLE, FINAL_FLAT_CONFIRMED, FINAL_FLAT_FAILED",
+    "risk_disclosure": "worst case is the full premium (NLV ~ $59,624, -39.3%) on a gap close below the strike; the -55% stop normally caps the loss near $21,000 (NLV ~ $76,988) but gaps can jump it; outcome distribution is bimodal (-$14.9k to +$5.1k is empty); the 58k/56k floors cannot fire from this position alone because they sit below its maximum loss - size, not the floors, is the only control; the gap gate opens on ~3.4% of sessions, so the most likely outcome is FINAL_GAP_FAILED and no trade."
+  },
+  "deploy_ceremony": {
+    "gate_tc_compliance": "PASS - tests/test_tc_compliance.py green on the exact v17.18 artifact including the §5g cost cap min(40000, 0.95 * verified cash); tests/test_qca_p0_patch.py 25/25 green post-deploy (snapshot assertion satisfied by the 2026-11-27 snapshot); full suite 489 tests OK, 6 skips",
+    "human_approval": "Human approval summarized in approval_source; private wording omitted",
+    "byte_exact_readback": "VERIFIED_CONTENT_EXACT_TERMINAL_NEWLINE_STRIPPED - cloud system 86,363 bytes, sha256 dd977852c0f25a88e1f1c2110379d93ff1be7b8414f2b9df43e0fe608574c990 = local agents/prompts/portfolio_guard_p0.txt minus its single trailing newline (86,364 B, sha256 c90aaec1f3100798af6d6806fd4b67f6f2f8185b1be279674b0924345eb73a8a); every other byte identical; first line '# Portfolio Guard — v17.18, final-session call sleeve (0057)'; evidence agents/snapshots/2026-11-27-guard-v1718-deployed-readback.json",
+    "deployed_at": "2026-11-27T18:22:35+08:00 (cloud updated_at; 05:22 ET, well before the 09:45 ET entry cycle)",
+    "template_id": "tmpl_e1df20be730c42d7e13af735",
+    "schedule": "sched_b8d047ac0fed5e3288bc45bf - never paused; template update does not touch the schedule (cron 0,15,30,45,50 9-15 ET covers the 09:45 and 10:00 entry cycles and the 12:30/12:45/12:50 exit ladder)",
+    "incident": "Two earlier MCP system pushes (idempotency keys 0057-guard-v1718-2026-11-27 and -b) returned -32603 and wrote nothing (readback confirmed v17.17 intact); root cause is the ~80 KB transport truncation above. A description-only probe then set the template description to v17.18 ahead of the body; the console paste completed the body so description and system now agree.",
+    "deploy_path": "console paste into the Forward template SYSTEM PROMPT field + save (user performed the paste). An MCP update_forward_template system push is not possible at this size: the host truncates the outgoing JSON-RPC body at ~80 KB (client log HTTP 400 'malformed payload ... expected ,'), while a description-only probe write succeeded - transport cap, not validation.",
+    "readback_bindings": "model auto; environment env_00vs363zfco3lcejxpaz; skills 3 enabled; moomoo MCP https://mcp.moomoo.com/mcp; Scout tmpl_25048a58aeace9a26930daf1 + self coordinator; tools/vault identical to the 2026-11-19 baseline. Schedule sched_b8d047ac0fed5e3288bc45bf ACTIVE (never paused), cron 0,15,30,45,50 9-15 * * 1-5 America/New_York unchanged, stop_at 2026-11-28T02:00:00Z, next run 2026-11-27T14:00:00Z (09:00 ET), then 09:45 and 10:00 entry cycles and the 12:30/12:45/12:50 exit ladder."
+  },
+  "approval": "APPROVED_BY_HUMAN",
+  "live_outcome": null,
+  "amendments": [
+    {
+      "id": "0057-a1",
+      "version": "v17.19",
+      "date": "2026-11-27",
+      "approval_source": "Human approved four entry looks from 09:45 through 10:30 ET and previously approved patching the 11:30 ET flatten conflict after the 09:45 cycle.",
+      "trigger": "the §5g entry was a single-timestamp threshold: one 09:45 ET evaluation and an unfillable trade if that print failed. The 09:45 ET cycle then returned FINAL_GAP_FADED (spot 640.02 vs threshold 642.2526, gap gate itself PASS +1.8220%), so under v17.18 the competition would have ended at $98,212.21 with no exposure.",
+      "change_1_entry_window": "§5g evaluates on the 2026-11-27 09:45, 10:00, 10:15 and 10:30 ET cycles, in that order, first entry only; a FINAL_CALC_UNVERIFIED cycle is re-evaluated on the next listed cycle; closed for the day after 10:30. Every cycle re-reads all gates fresh; session_open and the gap gate stay pinned to the session's first 1-minute bar, so the contract is identical at every look. Same strike formula (nearest integer to 0.988 * session_open), same 40 contracts, same cost cap min($40,000, 95% of verified cash), same one-entry token prefix qca-v7a-20261127-QQQ-, same stop 0.45x, same 12:30/12:45/12:50 ladder. No risk rail is loosened; only the number of evaluation timestamps changes (one -> four within the same 60-minute window).",
+      "change_2_flatten_exemption": "the §5g lot is now explicitly exempt from the §6 scheduled 11:30 ET final flatten on 2026-11-27 (previously only the $2,500 daily-loss-halt flatten was exempted). Without this, a lot opened at 10:00-10:30 would have been liquidated an hour before its own exit ladder. §5g's ladder is authoritative for this lot; §6 carries a matching cross-reference.",
+      "unchanged": "floors LOSS_EXIT $58,000 / HARD_LOSS_EXIT $56,000 for 2026-11-27 only; single leg only; never held into expiry; EXECUTION_BLOCKED and unresolved-flatten blocks still absolute; same schedule sched_b8d047ac0fed5e3288bc45bf (never paused).",
+      "gate_tc_compliance": "PASS - tests/test_tc_compliance.py 7/7 green on the exact v17.19 artifact (per-name $40,000 cap, cost cap min(40000, 95% cash) unchanged); tests/test_qca_p0_patch.py 25/25 after the post-deploy snapshot; full suite green",
+      "artifact": {
+        "path": "agents/prompts/portfolio_guard_p0.txt",
+        "bytes": 87107,
+        "sha256": "0776b819f26e44e5d89a9c377675f3fddb98a8e3034d34626388749557885467",
+        "first_line": "# Portfolio Guard — v17.19, four-look final-session sleeve (0057)"
+      },
+      "byte_exact_readback": "VERIFIED_BYTE_EXACT - cloud system 87,107 bytes sha256 0776b819... identical to the local artifact including the single trailing newline (the console preserved it this time); evidence agents/snapshots/2026-11-27-guard-v1719-deployed-readback.json",
+      "deployed_at": "2026-11-27T22:49:53+08:00 (cloud updated_at; 09:49:53 ET, 10 minutes before the first additional look)",
+      "deploy_path": "console paste of the exact artifact into the SYSTEM PROMPT field, then save (MCP system push exceeds the host's ~80 KB JSON-RPC transport cap)",
+      "post_deploy_observation_note": "template description still reads 'Portfolio Guard v17.18 — ...' (label only, not load-bearing); system prompt is v17.19"
+    }
+  ]
+}

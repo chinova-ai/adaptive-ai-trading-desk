@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "guide_section": 6,
+  "status": "PARTIAL_STAGING_ONLY_AUTOMATION_NOT_AUTHORIZED",
+  "identity_id": "idn_168074f151f272d1de6f7d57",
+  "accepted": {
+    "id": "sched_336609082f62c788e56c8aa3",
+    "name": "MVP end-of-session market review — manual staging",
+    "created_at": "2026-11-18T07:18:12Z",
+    "updated_at": "2026-11-18T07:19:10Z",
+    "status": "paused",
+    "pause_readback": "INDEPENDENT_SCHEDULE_LIST_CONFIRMED",
+    "trigger_policy": {"type":"manual","last_run_at":null,"upcoming_runs_at":[]},
+    "execution": {"max_attempts":1,"max_concurrent_runs":1,"session_mode":"new_session","timeout_ms":60000},
+    "sinks": [],
+    "scope": "Public SPY quote and market state only; no account/order queries, delegation, Slack delivery or retries. Brokerage P&L/fills/reconciliation NOT_QUERIED; EXECUTION_BLOCKED.",
+    "proposed_time_et": "16:10 regular sessions; not configured as a trigger",
+    "run_invoked": false
+  },
+  "denied": {
+    "name": "MVP public-market briefing — manual staging",
+    "id": null,
+    "idempotency_key": "guide6-20261118-public-brief-manual-v1",
+    "reason": "HOST_CLASSIFIER_UNAUTHORIZED_PERSISTENCE",
+    "result": "Creation blocked. Exact mechanism and scope require human authorization. Not retried through another tool, endpoint or UI.",
+    "proposed_time_et": "09:20 regular sessions; not configured as a trigger"
+  },
+  "parallel_outcome": "Two independent create calls were submitted together; one denied, one accepted. Accepted manual-only schedule then paused. No retry of the denial.",
+  "limitations": ["No automatic schedule or run is active", "No per-schedule hard credit cap is exposed by the API; metadata and timeout are not credit budgets", "Concurrency limit is per schedule, not a global trading lock", "Scheduled checks are not continuous stop protection", "Manual trigger readback did not retain timezone; no actual cron/timezone claimed"],
+  "next_owner": "Human approves exact research-only schedule creation/activation scope and acceptable credit controls before further persistent cloud writes; agent then configures and verifies only that scope. Trading automation requires separate readiness and approval.",
+  "slack": "DEFERRED"
+}

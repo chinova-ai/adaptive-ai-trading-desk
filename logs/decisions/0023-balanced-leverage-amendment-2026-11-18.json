@@ -1,0 +1,146 @@
+{
+  "id": "0023",
+  "kind": "risk_limit_amendment_balanced_leverage",
+  "status": "APPROVED",
+  "approved_by": "human",
+  "approved_at_utc": "2026-11-18T17:40:00Z",
+  "revised_at_utc": "2026-11-19T02:15:00Z",
+  "human_source": "Human approved balanced use of buying power with risk controls on 2026-11-18T17:36Z and reaffirmed that direction at 17:58Z.",
+  "request": "Use the account's 2x long buying power, but only where it raises return after risk control.",
+  "decision": "Adopt 4 concurrent positions of $30,000 ($120,000 gross), 170-share cap, 5% stop, and move entry to a single 15:45 ET provisional-close cycle. Do not use the full $200,000.",
+  "method": {
+    "data": "Daily OHLCV for the 10 allowed symbols, 211 common sessions 2025-08-14..2026-11-17 (all symbols need 51 prior closes), 206 overlapping 6-session windows, overnight holds, 5% stop, SMA(20) target, 5-session cap, $2,500 daily-loss and $6,000 drawdown halts, fees $0.99/order + $0.000166/share sold, 2x long power modelled as gross <= 2 x equity.",
+    "entry_models": "close+5bp = signal and fill on the signal day's close at the ask plus 5 bp (what a 15:45 provisional-close cycle can do). next-open+5bp = signal from yesterday's close, fill at today's open plus 5 bp (what the deployed 09:35 entry actually does).",
+    "note": "The first estimate in this record used an un-slipped signal-day close fill. Re-measurement showed that fill was doing most of the work, so this record now reports both entry models and selects on the achievable one."
+  },
+  "results": [
+    {
+      "config": "A current 17.5k x1 35k 5%",
+      "entry": "close+5bp",
+      "mean_pct": 0.04,
+      "sd_pct": 0.48,
+      "p5_pct": -0.72,
+      "min_pct": -2.11,
+      "max_pct": 1.83,
+      "avg_trade_pct": 0.15,
+      "hit_pct": 57.8
+    },
+    {
+      "config": "A current 17.5k x1 35k 5%",
+      "entry": "next-open+5bp",
+      "mean_pct": 0.02,
+      "sd_pct": 0.52,
+      "p5_pct": -0.97,
+      "min_pct": -1.56,
+      "max_pct": 2.58,
+      "avg_trade_pct": 0.02,
+      "hit_pct": 55.3
+    },
+    {
+      "config": "B 30k x4 120k 5%",
+      "entry": "close+5bp",
+      "mean_pct": 0.35,
+      "sd_pct": 1.78,
+      "p5_pct": -2.73,
+      "median_pct": 0.0,
+      "p75_pct": 0.82,
+      "p90_pct": 2.04,
+      "min_pct": -3.8,
+      "max_pct": 7.49,
+      "avg_trade_pct": 0.6,
+      "hit_pct": 59.7,
+      "halt_freq_pct": 0.0
+    },
+    {
+      "config": "B 30k x4 120k 5%",
+      "entry": "next-open+5bp",
+      "mean_pct": 0.21,
+      "sd_pct": 1.98,
+      "p5_pct": -3.13,
+      "min_pct": -6.48,
+      "max_pct": 6.65,
+      "avg_trade_pct": 0.24,
+      "hit_pct": 53.6,
+      "halt_freq_pct": 1.0
+    },
+    {
+      "config": "C 50k x4 200k 4%",
+      "entry": "close+5bp",
+      "mean_pct": 0.35,
+      "sd_pct": 2.77,
+      "p5_pct": -3.36,
+      "min_pct": -4.69,
+      "max_pct": 12.26,
+      "avg_trade_pct": 0.37,
+      "hit_pct": 53.5,
+      "halt_freq_pct": 0.0
+    },
+    {
+      "config": "C 50k x4 200k 4%",
+      "entry": "next-open+5bp",
+      "mean_pct": 0.28,
+      "sd_pct": 2.94,
+      "p5_pct": -3.99,
+      "min_pct": -9.41,
+      "max_pct": 10.81,
+      "avg_trade_pct": 0.23,
+      "hit_pct": 51.6,
+      "halt_freq_pct": 1.9
+    }
+  ],
+  "selection": {
+    "chosen": "B: 30k x 4 = $120,000 gross, 5% stop, 15:45 provisional-close entry",
+    "why_not_200k": "C has the same mean as B (+0.35%) with 1.6x the standard deviation and a worse tail (-4.69% vs -3.80%). The extra $80,000 buys no expected return because the constraint is signal frequency and edge per trade, not capital. On the achievable next-open entry the gap widens: C averages +0.28% with a -9.41% window and halts in 1.9% of windows.",
+    "why_close_entry": "The same sizing delivers +0.35% at a 15:45 provisional-close entry versus +0.21% at a 09:35 next-open entry, and the worst window improves from -6.48% to -3.80%. The edge is an overnight reversal: buying the dip at the close captures it, buying the next morning gives most of it back. Model 5 bp of adverse slippage; the estimate degrades to +0.30% at 10 bp and +0.23% at 20 bp.",
+    "why_keep_5pct_stop": "The stop sweep 4.0/4.5/5.0/6.0% at 5 bp produces +0.32/+0.38/+0.35/+0.33%, which is a plateau inside noise. The original 5% is kept rather than fitting to the 4.5% peak."
+  },
+  "superseded_estimate": {
+    "note": "Reported to the human before re-measurement; retained only as history. It used an un-slipped signal-day close fill and cash-only sizing.",
+    "rows": {
+      "A": "+0.11% mean, worst -1.04%, max +1.65%",
+      "B": "+0.41% mean, p95 +3.64%, worst -3.74%, max +5.81%",
+      "C": "+0.59% mean, p95 +6.13%, worst -6.32%, max +9.76%",
+      "D": "+0.47% mean, worst -4.89%, max +10.38%",
+      "E": "+0.39% mean, worst -5.34%, max +10.54%"
+    }
+  },
+  "changes": {
+    "config/competition_v4.json": {
+      "strategy.entry_mode": "provisional_close (new)",
+      "strategy.entry_start_et / entry_end_et": "09:35 / 15:30 -> 15:45 / 15:45",
+      "risk.max_position_usd": "35000 -> 30000",
+      "risk.max_gross_usd": "35000 -> 120000",
+      "risk.max_positions": "1 -> 4",
+      "risk.max_qty_per_order": "60 -> 170 (new field)",
+      "risk.max_entries_per_symbol_per_day": "1 -> 2",
+      "risk.max_orders_per_day": "10 -> 20"
+    },
+    "config/instruments.json": "flat $30,000 tier cap for the 10 allowed symbols; allowlist membership unchanged",
+    "agents/prompts/portfolio_guard.md": "v16: 4 positions, $120,000 gross, 170-share cap, entries only in the 15:45 cycle on a provisional close, unfilled entries cancelled 15:50, positions carry overnight; 2026-11-19: Scout CAUTION verdict now sizes the trade at 60% (notional cap $18,000) with reason code SCOUT_CAUTION_REDUCED, closing the gap where a CAUTION verdict had no sizing consequence",
+    "tea/practice.py": "local fallback now takes its entry window from the approved policy strategy (strategy.entry_start_et/entry_end_et) instead of risk_limits.session.entry_window, which stopped at 15:30; early-close clamping retained. Also dip strategy name matched by prefix so dip_recovery_ranked resolves to dip_hold.",
+    "tea/qca_decision.py": "same prefix match for the strategy name in the QCA artifact scope check",
+    "agents/snapshots/*-v16.json": "mcp toolset configs aligned with the 14 tool Guard / 7 tool Scout binding"
+  },
+  "unchanged": [
+    "competition account last-4 9977, market_id 100, simulated only",
+    "5% stop floored to the cent, SMA(20) target, 5-session cap",
+    "09:35-15:30 ET exit evaluation every cycle; final flatten 2026-11-27 12:50 ET",
+    "daily-loss halt $2,500 and drawdown halt $6,000",
+    "10-symbol allowlist, duplicate guard, reconcile-before-next-order, no retry of rejected or uncertain orders",
+    "decisions 0019, 0020, 0021, 0022"
+  ],
+  "risk_notes": [
+    "A stop is not a floor: a -10% overnight gap on a $30,000 position loses about $3,000. The measured worst window (-3.80%) already includes gaps at the open.",
+    "Four positions are drawn from 10 correlated large-cap technology names; treat them as roughly two independent bets.",
+    "The 15:45 provisional close is not the official close. The estimate assumes 5 bp of adverse fill; at 20 bp the mean falls to +0.23%, still above the 09:35 alternative.",
+    "206 overlapping windows on 10 names is a small effective sample. The mean is an order of magnitude, not a forecast."
+  ],
+  "not_authorized": [
+    "gross above $120,000 during the competition window",
+    "any change to the daily-loss or drawdown halt levels",
+    "new symbols, options, or market orders",
+    "local fallback runner order execution"
+  ],
+  "deployment_gate": "local prompt rewrite -> unit tests green -> snapshot with hashes -> deploy Guard/Scout -> human-approved acceptance session; the armed schedule sched_b8d047ac0fed5e3288bc45bf picks up the deployed template",
+  "kill_switch": "pause or archive sched_b8d047ac0fed5e3288bc45bf"
+}

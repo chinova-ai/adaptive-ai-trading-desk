@@ -1,0 +1,24 @@
+{
+  "study_id": "dip_base_absolute_halt",
+  "family": "dip_recovery",
+  "universe": ["SPY", "QQQ", "IWM", "AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "TSLA"],
+  "etfs": ["SPY", "QQQ", "IWM"],
+  "notes": "The same rule with the halt read literally as the Guard prompt states it: halt below an absolute $97,500 net-asset floor. Measured to show what that wording costs.",
+  "params": {
+    "etf_threshold": -0.05,
+    "equity_threshold": -0.07,
+    "sma_long": 50,
+    "sma_short": 20,
+    "stop_pct": 0.05,
+    "max_hold": 5,
+    "size_usd": 30000.0,
+    "gross_usd": 120000.0,
+    "max_positions": 4,
+    "max_qty": 170,
+    "halt_mode": "absolute",
+    "absolute_floor_usd": 97500.0,
+    "drawdown_floor_usd": 94000.0,
+    "trend_filter": "none",
+    "decompose_overnight": true
+  }
+}

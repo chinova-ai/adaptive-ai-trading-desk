@@ -1,0 +1,115 @@
+{
+  "version": 6,
+  "status": "RUN_APPROVAL_0019_ACTIVE_QCA_DAILY_MULTI_SYMBOL_PENDING_DEPLOY_DECISION_0023_SIZING_DECISION_0024_EVENT_SLEEVE",
+  "account_alias": "competition",
+  "account_last4": "9977",
+  "market_id": 100,
+  "strategy_budget_usd": 100000,
+  "unattended_enabled": true,
+  "kill_switch": false,
+  "qca_decision_required": true,
+  "strategy": {
+    "name": "dip_recovery_ranked",
+    "symbols": [
+      "SPY",
+      "QQQ",
+      "IWM",
+      "AAPL",
+      "MSFT",
+      "AMZN",
+      "GOOGL",
+      "META",
+      "NVDA",
+      "TSLA"
+    ],
+    "instrument_classes": {
+      "ETF": {
+        "min_dip_return_pct": -5.0
+      },
+      "EQUITY": {
+        "min_dip_return_pct": -7.0,
+        "earnings_clear_calendar_days": 10
+      }
+    },
+    "hold_overnight": true,
+    "entry_mode": "provisional_close",
+    "entry_start_et": "15:45",
+    "entry_end_et": "15:50",
+    "flat_by_et": "15:50",
+    "flat_on_dates": [
+      "2026-11-27"
+    ],
+    "dip_lookback_sessions": 20,
+    "dip_return_baseline": "t_minus_20_completed_closes",
+    "dip_return_pct": -5.0,
+    "sma_period": 50,
+    "target_sma_period": 20,
+    "stop_pct": 0.05,
+    "max_hold_sessions": 5,
+    "entry_start_date": "2026-11-18"
+  },
+  "risk": {
+    "per_trade_usd": 30000,
+    "portfolio_stop_risk_usd": 30000,
+    "max_position_usd": 30000,
+    "max_gross_usd": 120000,
+    "max_positions": 4,
+    "max_qty_per_order": 170,
+    "max_orders_per_day": 20,
+    "max_entries_per_symbol_per_day": 2,
+    "daily_loss_usd": 2500,
+    "drawdown_usd": 6000,
+    "max_quote_age_seconds": 15,
+    "max_snapshot_age_seconds": 30,
+    "max_proposal_age_seconds": 120,
+    "max_spread_bps": 10,
+    "entry_slippage_bps": 5,
+    "exit_limit_offset_bps": 10,
+    "fee_reserve_per_order_usd": 6,
+    "cash_tolerance_usd": 0.02
+  },
+  "initial_test": {
+    "purpose": "execution_rehearsal_not_strategy_performance",
+    "symbol": "SPY",
+    "qty": 1,
+    "max_entry_notional_usd": 1000,
+    "max_submissions": 2,
+    "max_holding_seconds": 60,
+    "supervision_required": true
+  },
+  "protection": {
+    "native_stop_supported": false,
+    "mode": "supervised_local_polling",
+    "continuous_protection_verified": false,
+    "note": "Multi-session exposure at up to 1.2x gross (120,000 USD on 100,000 equity, inside the account's 2x long power). The 5% limit exit is polled only while the host runner is active; an overnight gap can fill below the stop or remain unfilled. Decision 0023 accepts this and keeps the worst simulated 6-session window (-3.74%) inside the 6,000 USD drawdown halt."
+  },
+  "event_sleeve": {
+    "decision": "0024",
+    "enabled": true,
+    "authorized": true,
+    "entry_start_date": "2026-11-18",
+    "entry_last_date": "2026-11-24",
+    "hard_flatten_at_et": "2026-11-25T15:50:00-05:00",
+    "max_open_positions": 1,
+    "max_notional_usd": 10000,
+    "max_entries_per_day": 1,
+    "max_entries_in_window": 2,
+    "max_attempts_per_symbol": 1,
+    "stop_pct": 0.05,
+    "target_multiple_of_entry": 1.03,
+    "max_hold_sessions": 2,
+    "verdict_required": "NORMAL",
+    "trigger_types": {
+      "E1": "EARNINGS_SHOCK_REVERSAL",
+      "E2": "EXECUTIVE_DEPARTURE",
+      "E3": "SECTOR_CAPITAL_EVENT"
+    },
+    "etf_trigger_types": [
+      "E3"
+    ],
+    "counts_inside_gross_cap": true,
+    "counts_inside_position_cap": true,
+    "token_prefix": "qca-v6e-",
+    "options_authorized": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "0020",
+  "kind": "competition_standing_dispatch_and_monitoring_authorization",
+  "status": "APPROVED",
+  "approved_by": "human",
+  "approved_at_utc": "2026-11-18T16:45:00Z",
+  "human_source": "Human authorized paid QCA execution and scheduled trading without per-order approval on 2026-11-18, with continued monitoring of performance, strategy, news and conditions.",
+  "authorizes": [
+    "dispatch tea.practice_cli v4-auto on any session day inside the 0019 window (Nov 19-27) without a further per-day human naming",
+    "spend QCA credits on one Portfolio Guard Forward decision session on any day where the host candidate exists, and export its artifact",
+    "monitor open positions, P&L, external news and market conditions each session, and act on them by de-risking (skip a candidate, reduce size, exit early, halt the run)",
+    "record and publish the daily post-close results, dashboard and journal entries"
+  ],
+  "does_not_authorize": [
+    "raising per-trade, position, gross-exposure, loss-halt or order-count limits",
+    "widening or removing the 5% stop, the SMA(20) target or the 5-session cap",
+    "changing the instrument allowlist, the SPY-only universe, or the entry window",
+    "entering without a same-day ENTER artifact from a real QCA Forward session",
+    "market orders, unverified options, unwinding the simulated-account rail",
+    "re-entering after a stop-out or averaging down"
+  ],
+  "reason_for_boundary": "Risk-increasing changes mid-window would (a) violate the AGENTS.md rule that limits are never raised to get past a rejection or chase a result, (b) destroy the strategy-design score (30%) by turning a documented rule into an unrecorded chase, and (c) make the fills unattributable in the decision log. De-risking needs no approval because it can only reduce exposure inside the already-approved envelope.",
+  "de_risking_triggers": [
+    "headline or macro event that makes a long SPY dip trade structurally wrong (for example a market-wide halt, exchange malfunction, or a shock whose cause is not resolved)",
+    "reconciliation mismatch, stale data, or broker error",
+    "daily loss halt $2,500 or drawdown halt $6,000",
+    "any UNKNOWN order outcome"
+  ],
+  "inherits": "logs/decisions/0019-v4-dip-recovery-run-2026-11-18.json (window, caps, rails, stop conditions, revocation)",
+  "revocation": "human may stop the runner at any time; kill_switch true in config/competition_v4.json; or expiry of 0019"
+}

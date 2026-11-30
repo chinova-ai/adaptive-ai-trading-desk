@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recon.schema.json",
+  "title": "Reconciliation Result (A3 output)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "date", "generated_at_utc", "account_alias",
+               "account_id_last4", "problems", "positions", "open_orders_count", "verdict"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "generated_at_utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "account_alias": {"enum": ["paper_test", "competition"]},
+    "account_id_last4": {"type": "string", "pattern": "^[0-9A-Za-z]{4}$"},
+    "problems": {"type": "array", "items": {"type": "string"}},
+    "positions": {
+      "type": "object",
+      "additionalProperties": {"type": "integer"}
+    },
+    "open_orders_count": {"type": "integer", "minimum": 0},
+    "verdict": {"enum": ["CLEAN", "MISMATCH", "UNVERIFIED"]},
+    "notes": {"type": "string", "maxLength": 1000}
+  }
+}

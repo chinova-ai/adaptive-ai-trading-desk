@@ -1,0 +1,248 @@
+{
+  "version": 2,
+  "primary_runtime": "qca-forward",
+  "fallback_runtime": "desktop-local-cli",
+  "qca_forward": {
+    "enabled": true,
+    "status": "QCA_FORWARD_SCHEDULE_ARCHIVED_2026-11-27T20:51:03Z",
+    "native_coordination": {
+      "type": "coordinator",
+      "coordinator": "portfolio_guard",
+      "delegates": [
+        "scout"
+      ],
+      "configuration_readback": "VERIFIED_2026-11-18",
+      "runtime_status": "SCOUT_DISPATCH_AND_MAILBOX_REPLY_VERIFIED",
+      "session_id": "sess_00vubeu2aox6obbsst3h",
+      "scout_thread_id": "sthr_00vuc1h7ubz0gx8sy8at",
+      "completed_utc": "2026-11-18T06:18:20Z",
+      "market_tool_evidence": "SCOUT_REPLY_ATTESTATION_CHILD_TOOL_TRACE_NOT_IN_PARENT_EVENTS",
+      "time_reporting": "RAW_FIELDS_PRESERVED_FRESHNESS_UNVERIFIED",
+      "local_dispatcher_required": false
+    },
+    "cloud_skill_catalog": {
+      "status": "BOUND_INSTRUCTIONS_READ_VERIFIED_MCP_OPERATIONAL",
+      "skills": [
+        {
+          "name": "moomoo-quote",
+          "id": "skill_00vucfjypraps6t9mlnj",
+          "version": "1794982954400691"
+        },
+        {
+          "name": "moomoo-news-search",
+          "id": "skill_00vuckbwe5gcgruxlx22",
+          "version": "1794983043633293"
+        },
+        {
+          "name": "moomoo-sim-trading",
+          "id": "skill_00vucn9n9wge8wgy47rc",
+          "version": "1794983098512730"
+        },
+        {
+          "name": "moomoo-unusual-capital-flows",
+          "id": "skill_00w4zxiacw3y8fdejlkt",
+          "version": "1795240897552545"
+        },
+        {
+          "name": "moomoo-unusual-derivatives-activity",
+          "id": "skill_00w50a34uqm0wx14kfee",
+          "version": "1795241132574061"
+        }
+      ],
+      "bindings": {
+        "scout": [
+          "moomoo-quote",
+          "moomoo-news-search",
+          "moomoo-unusual-capital-flows",
+          "moomoo-unusual-derivatives-activity"
+        ],
+        "portfolio_guard": [
+          "moomoo-quote",
+          "moomoo-news-search",
+          "moomoo-sim-trading"
+        ]
+      },
+      "runtime_sessions": {
+        "scout": "sess_00vudjcp2mpdskwx5n2s",
+        "portfolio_guard": "sess_00vudjkimoohsmig3g8f"
+      },
+      "verification_evidence": "logs/session/2026-11-18-qca-skills-mcp-verification.json",
+      "note": "Official packages uploaded as custom resources, pinned and independently read back on both Templates. All five attached Skill instruction reads succeeded in fresh sessions. Read is the sole enabled standard built-in. The CLI/curl examples remain procedural reference only; dependencies/cloud CLI authentication are unverified and Bash remains disabled. Actual market operations use the existing Vault-backed MCP; no account/order authority enabled."
+    },
+    "added_function_architecture": "REUSABLE_TOOLS",
+    "brokerage_source_of_truth": "moomoo",
+    "environment_id": "env_00vs363zfco3lcejxpaz",
+    "identity_id": "idn_168074f151f272d1de6f7d57",
+    "templates": {
+      "scout": "tmpl_25048a58aeace9a26930daf1",
+      "portfolio_guard": "tmpl_e1df20be730c42d7e13af735"
+    },
+    "market_data_binding": {
+      "server_name": "moomoo",
+      "endpoint": "https://mcp.moomoo.com/mcp",
+      "vault_id": "vault_00vs38bmjda81ys8y1z4",
+      "scout_allowed_tools": [
+        "quote_stock_quote",
+        "quote_market_snapshot",
+        "quote_cur_kline",
+        "quote_market_state",
+        "quote_trading_days",
+        "quote_order_book",
+        "news_search",
+        "quote_capital_flow_history",
+        "quote_short_interest",
+        "quote_capital_distribution",
+        "quote_option_chain"
+      ],
+      "portfolio_guard_allowed_tools": [
+        "quote_stock_quote",
+        "quote_market_snapshot",
+        "quote_cur_kline",
+        "quote_market_state",
+        "quote_trading_days",
+        "quote_order_book",
+        "news_search",
+        "sim_trade_account_list",
+        "sim_trade_cash_info",
+        "sim_trade_position_list",
+        "sim_trade_max_buy_sell",
+        "sim_trade_history_order_list",
+        "sim_trade_input_order",
+        "sim_trade_cancel_order"
+      ],
+      "other_mcp_tools_policy": "always_deny",
+      "built_in_tools_policy": "READ_ONLY_OTHER_ALWAYS_DENY",
+      "enabled_standard_tools": [
+        "Read"
+      ],
+      "skill_mcp_acceptance": "FIVE_SKILL_READS_AND_FIVE_DIRECT_MCP_CALLS_VERIFIED",
+      "skill_mcp_evidence": "logs/session/2026-11-18-qca-skills-mcp-verification.json",
+      "configuration_readback": "VERIFIED_2026-11-18",
+      "oauth_health": "CLOUD_MARKET_CALLS_VERIFIED_2026-11-18",
+      "cloud_tool_execution": "BOTH_AGENTS_FIVE_TOOLS_VERIFIED_OUTPUT_CORRECTNESS_FAILED",
+      "readiness_audit_evidence": "logs/session/2026-11-18-qca-readiness-audit.json",
+      "readiness_sessions": {
+        "scout": "sess_00vu7979q330hliwrn1n",
+        "portfolio_guard": "sess_00vu79c0fn08wqjo9wvw"
+      },
+      "scout_smoke_sessions": [
+        "sess_00vtxzg2aujggrirlxbi",
+        "sess_00vtyb9zm3i0waabaztx"
+      ],
+      "guard_smoke_session": "sess_00vtyx8a73ls0j576xnz",
+      "entry_grade_data": "NOT_VERIFIED_OUTSIDE_REGULAR_SESSION"
+    },
+    "environment_mcp_access": false,
+    "host_bridge_status": "MANUAL_SHADOW_ROUNDTRIP_VERIFIED_FRESH_SIGNAL_PENDING",
+    "host_verification_evidence": "logs/session/2026-11-18-shadow-host-verification.json",
+    "host_sessions": {
+      "scout": "sess_00vu1e6voykg0vuu5md6",
+      "portfolio_guard": "sess_00vu1eb753uv5olueher"
+    },
+    "host_bridge_mode": "shadow_only",
+    "host_scope_approval": "logs/decisions/0011-shadow-integration-scope-2026-11-18.json",
+    "scout_timing_regression_session": "sess_00vtz1oqg8wsguebzbr3",
+    "verification_evidence": "logs/session/2026-11-18-cloud-and-monitor-verification.json",
+    "managed_tool_baseline": [],
+    "monitoring": {
+      "mode": "DESKTOP_CAPTURED_SNAPSHOT",
+      "snapshot": "logs/session/qca-monitor.json",
+      "live_api": "IMPLEMENTED_NOT_AUTHENTICATED",
+      "account_usage_scope": "TRACKED_SESSIONS_ONLY",
+      "execution_controls": true,
+      "execution_plane": "qca_forward_guard"
+    },
+    "configuration_baseline": "agents/snapshots/manifest.json",
+    "evaluation_suite": "agents/evaluations.json",
+    "communication": {
+      "primary": [
+        "desktop",
+        "qca_web"
+      ],
+      "slack": "DEFERRED"
+    },
+    "schedule_enforcement": "ONE_PAUSED_MANUAL_TEMPLATE_BRIEFING_CREATION_DENIED",
+    "note": "QCA Guard v14 is the primary execution plane (decision 0021, human-approved grant of sim-trade order tools): it reads Moomoo data, decides, submits LIMIT orders, manages exits and reconciles every scheduled cycle. Scout stays research-only. The local runner remains a manual fallback with trading_enabled false. Moomoo owns broker orders/fills/positions/balances. Stop the Forward schedule to stop orders. No continuous stop protection: exits are polled by cycles; the paper API has no native stop/bracket.",
+    "decision_desk": {
+      "role": "QCA Guard v14 executes v4 entries and exits directly; the local fallback still requires a same-day ENTER artifact",
+      "loader": "tea/qca_decision.py",
+      "gate": "tea/practice.py::PracticeGuard._qca_entry (proposal id, target, entry within 25 bps)",
+      "deployed_templates": {
+        "portfolio_guard": "v14",
+        "scout": "v14"
+      },
+      "sessions": [
+        {
+          "date_et": "2026-11-18",
+          "session_id": "sess_00vvu3jent2bktykqtfw",
+          "decision": "NO_TRADE",
+          "reason_codes": [
+            "DIP_RETURN_LEG_NOT_MET",
+            "INTRADAY_CHECKPOINT_BAR_INCOMPLETE",
+            "TWENTY_SESSION_BASELINE_UNDEFINED_ESCALATED",
+            "NO_TOOL_TIME_EVIDENCE_FRESHNESS_UNVERIFIED",
+            "NO_VALIDATION_OR_EXECUTION_TOOL_BOUND"
+          ],
+          "credits": 2.32,
+          "record": "logs/session/2026-11-18-qca-v4-decision.json",
+          "artifact": "logs/session/2026-11-18-qca-v4-decision-artifact.json"
+        }
+      ],
+      "follow_up": "20-session baseline pinned to t-20 completed closes in config and both prompts; Guard v12+ requires ISO-8601 Z decided_at_utc"
+    }
+  },
+  "desktop_local": {
+    "enabled": true,
+    "status": "MANUAL_FALLBACK_ONLY_NO_ORDERS",
+    "command": "python3 -m tea.practice_cli"
+  },
+  "mcp": {
+    "moomoo": {
+      "transport": "http",
+      "endpoint": "https://mcp.moomoo.com/mcp",
+      "auth": "oauth2_bearer",
+      "status": "DESKTOP_READ_QUOTE_VERIFIED",
+      "note": "Desktop, Scout and Guard cloud market calls verified 2026-11-18. Guard v14 has the simulated-trade tool group enabled under decision 0021 after explicit human approval; the competition account and vault are the same server. Paper order schema is LIMIT/MARKET only; no native stop/bracket, so exits are polled."
+    }
+  },
+  "scheduler": {
+    "engine": "qca_forward_cron",
+    "enabled": true,
+    "team": "agents/team.json",
+    "jobs": [
+      {
+        "id": "sched_b8d047ac0fed5e3288bc45bf",
+        "purpose": "competition_trading_cycle",
+        "name": "v4 cycle \u2014 QCA Guard execution (intraday)",
+        "cron": "0,15,30,45,50 9-15 * * 1-5",
+        "timezone": "America/New_York",
+        "stop_at": "2026-11-28T02:00:00Z",
+        "status": "archived",
+        "approval": "logs/decisions/0022-qca-trading-schedule-armed-2026-11-18.json",
+        "timing_amendment": "logs/decisions/0026-qca-deadline-wakeups-2026-11-19.json",
+        "first_run_utc": "2026-11-18T17:15:00Z",
+        "archived_at": "2026-11-27T20:51:03Z"
+      }
+    ],
+    "planned_jobs": [
+      {
+        "purpose": "post_close_audit",
+        "cron": "5 16 * * 1-5",
+        "timezone": "America/New_York",
+        "status": "not_created_classifier_blocked",
+        "note": "Human approved only the intraday schedule. The local read-only 16:10 ET task covers data refresh and the audit until a human names this schedule."
+      }
+    ],
+    "staged_jobs": [
+      {
+        "id": "sched_336609082f62c788e56c8aa3",
+        "purpose": "public_market_review",
+        "status": "paused",
+        "trigger": "manual",
+        "automatic": false
+      }
+    ],
+    "evidence": "logs/session/2026-11-18-guide-schedules.json",
+    "note": "Pausing or archiving sched_b8d047ac0fed5e3288bc45bf is the kill switch for QCA execution (decisions 0021/0022); the 0019 window expiry also stops it. The local entry and heartbeat crons are disabled; only the read-only 16:10 ET post-close task remains local."
+  }
+}

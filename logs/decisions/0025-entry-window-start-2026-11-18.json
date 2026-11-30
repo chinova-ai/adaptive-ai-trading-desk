@@ -1,0 +1,44 @@
+{
+  "id": "0025",
+  "kind": "entry_window_amendment",
+  "status": "APPROVED",
+  "approved_by": "human",
+  "approved_at_utc": "2026-11-18T18:58:00Z",
+  "human_source": "Human explicitly approved starting V17 on 2026-11-18 for the recorded Guard template.",
+  "decision": "Move the start of the Portfolio Guard entry window from 2026-11-19 to 2026-11-18 for both sleeves, so the 2026-11-18 15:45 ET cycle is entry-eligible. Everything else is unchanged: one dip entry per 15:45 cycle at the provisional close, one event entry per cycle, the same notional/position/gross caps, the same stops, targets, holds, halts and the 2026-11-27 12:50 ET final flatten.",
+  "scope": {
+    "account_alias": "competition",
+    "account_last4": "9977",
+    "plane": "QCA Forward Portfolio Guard (decision 0021); local runner remains disabled",
+    "template_id": "tmpl_e1df20be730c42d7e13af735",
+    "schedule_id": "sched_b8d047ac0fed5e3288bc45bf",
+    "first_eligible_cycle_utc": "2026-11-18T20:45:00Z"
+  },
+  "changes": {
+    "agents/prompts/portfolio_guard.md": "Entry authority, cycle step 4, entry-window row, event-sleeve window row and section 5b now read 2026-11-18; decision 0025 cited in section 1.",
+    "config/competition_v4.json": "strategy.entry_start_date and event_sleeve.entry_start_date = 2026-11-18 (host mirror)."
+  },
+  "unchanged": [
+    "dip thresholds -5% ETF / -7% equity with close < SMA(50)",
+    "15:45-15:50 ET entry cycle only; unfilled entries cancelled 15:50 ET",
+    "30000 USD per trade, 4 positions, 120000 USD gross, 170 shares",
+    "5% stop, SMA(20) target, 5-session hold cap",
+    "event sleeve: 1 position, 10000 USD, 1/day, 2 in window, 3% target, 5% stop, 2-session cap, hard flatten 2026-11-25 15:50 ET, Scout NORMAL required",
+    "daily-loss halt 97500 USD, drawdown halt 94000 USD, final flatten 2026-11-27 12:50 ET",
+    "LIMIT orders only, deterministic qca-v6 / qca-v6e tokens, duplicate guard, no retries"
+  ],
+  "effect": "The already-deployed v17 Guard begins entries in the 2026-11-18 15:45 ET cycle instead of 2026-11-19. No schedule, tool, skill, vault or Scout change.",
+  "risk_disclosure": "Starting one session earlier adds at most one extra entry day inside the same caps and the same final flatten; it does not raise the exposure ceiling. Paper account only; the 5% exit is polled, not broker-native.",
+  "revocation": "Stop the Forward schedule (kill switch), restore the 2026-11-19 start, or let the run window expire.",
+  "deploy_result": {
+    "status": "DEPLOYED",
+    "deployed_at_utc": "2026-11-18T18:54:54Z",
+    "template_update": "update_forward_template status_code 200; returned system contains 'only from 2026-11-18' and cites decision 0025; description reads v17.1",
+    "preserved_on_readback": "14-tool moomoo MCP allowlist, Read-only built-in, three pinned Skills, Scout multiagent binding, vault, environment, model",
+    "snapshot": "agents/snapshots/2026-11-18-portfolio_guard-v17.1.json",
+    "snapshot_sha256": "a81f01801dd112e27cbd252008c448fba680ad7e5b3f4f8068ae36d6b09848a3",
+    "verification": "python3 -m unittest discover -s tests -q -> 420 tests OK",
+    "first_eligible_cycle_utc": "2026-11-18T20:45:00Z",
+    "pending": "First v17.1 cycle report review (entry eligibility, no OUTSIDE_ENTRY_WINDOW for 2026-11-18 15:45 ET)"
+  }
+}

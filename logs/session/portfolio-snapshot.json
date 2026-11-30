@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-18T07:54:35.545090Z",
+  "source": "MOOMOO_SIM_READ_ONLY_DESKTOP_MCP",
+  "read_scope": "PAPER_ACCOUNTS_ONLY_NO_ORDERS_PLACED",
+  "fee_api": "ACCOUNT_ORDER_FEES_UNAVAILABLE_TWO_ATTEMPTS_STOPPED",
+  "accounts": [
+    {
+      "alias": "paper_test",
+      "last4": "6810",
+      "kind": "STRATEGY_PAPER",
+      "market": 100,
+      "cash": 999997.11,
+      "total_asset": 999997.11,
+      "market_value": 0.0,
+      "buying_power": 1999994.22,
+      "positions": [],
+      "orders": [
+        {
+          "id": "3068949",
+          "created_at": "2026-11-17T15:51:10Z",
+          "updated_at": "2026-11-17T15:51:15Z",
+          "symbol": "SPY",
+          "side": "SELL",
+          "qty": 1,
+          "filled_qty": 1,
+          "limit": 722.16,
+          "avg_fill": 728.78,
+          "status": "FILLED",
+          "fee": null,
+          "fee_source": "UNVERIFIED_PER_ORDER",
+          "client_order_id": "coid_e9386fa6675bea7a2a6aee8e"
+        },
+        {
+          "id": "3068947",
+          "created_at": "2026-11-17T15:50:21Z",
+          "updated_at": "2026-11-17T15:50:27Z",
+          "symbol": "SPY",
+          "side": "BUY",
+          "qty": 1,
+          "filled_qty": 1,
+          "limit": 732.45,
+          "avg_fill": 729.68,
+          "status": "FILLED",
+          "fee": null,
+          "fee_source": "UNVERIFIED_PER_ORDER",
+          "client_order_id": "coid_dd2bb1d085e821ba1c997558"
+        },
+        {
+          "id": "3068941",
+          "created_at": "2026-11-17T15:49:06Z",
+          "updated_at": "2026-11-17T15:49:27Z",
+          "symbol": "SPY",
+          "side": "BUY",
+          "qty": 1,
+          "filled_qty": 0,
+          "limit": 714.14,
+          "avg_fill": 0.0,
+          "status": "CANCELED",
+          "fee": null,
+          "fee_source": "UNVERIFIED_PER_ORDER",
+          "client_order_id": "coid_65441f4f7161fb0ee6afcb83"
+        }
+      ],
+      "nav_marks": [
+        {
+          "ts": "2026-11-17T15:48:51.369308Z",
+          "equity": 1000000.0
+        },
+        {
+          "ts": "2026-11-17T17:47:29Z",
+          "equity": 999997.11
+        },
+        {
+          "ts": "2026-11-18T05:09:29Z",
+          "equity": 999997.11
+        }
+      ]
+    },
+    {
+      "alias": "competition",
+      "last4": "9977",
+      "kind": "COMPETITION_PAPER",
+      "market": 100,
+      "cash": 100000.0,
+      "total_asset": 100000.0,
+      "market_value": 0.0,
+      "buying_power": 200000.0,
+      "positions": [],
+      "orders": [
+        {
+          "id": "3069146",
+          "created_at": "2026-11-17T16:27:05Z",
+          "updated_at": "2026-11-18T01:01:00Z",
+          "symbol": "SPY",
+          "side": "BUY",
+          "qty": 1,
+          "filled_qty": 0,
+          "limit": 717.0,
+          "avg_fill": 0.0,
+          "status": "CANCELED",
+          "fee": null,
+          "fee_source": "UNVERIFIED_PER_ORDER",
+          "client_order_id": "coid_0be5edb12fc4c26976ca370b"
+        },
+        {
+          "id": "3068950",
+          "created_at": "2026-11-17T15:51:56Z",
+          "updated_at": "2026-11-17T15:52:05Z",
+          "symbol": "SPY",
+          "side": "BUY",
+          "qty": 1,
+          "filled_qty": 0,
+          "limit": 713.46,
+          "avg_fill": 0.0,
+          "status": "CANCELED",
+          "fee": null,
+          "fee_source": "UNVERIFIED_PER_ORDER",
+          "client_order_id": "coid_ccc82a4aa88f40d695593176"
+        }
+      ],
+      "nav_marks": [
+        {
+          "ts": "2026-11-18T07:54:35.545090Z",
+          "equity": 100000.0
+        }
+      ]
+    }
+  ],
+  "fees": {
+    "total_usd": 1.99,
+    "source": "CASH_IMPLIED_TOTAL_NOT_PER_ORDER",
+    "basis": "1000000 start cash - 999997.11 recorded cash - 0.90 gross realized loss",
+    "per_order_available": false
+  },
+  "drill": {
+    "drill_id": "lifecycle-20261117-a",
+    "start_cash": 1000000.0,
+    "start_at": "2026-11-17T15:48:51.369308Z",
+    "buy": {
+      "ts": "2026-11-17T15:50:43.843767Z",
+      "price": 729.68,
+      "qty": 1
+    },
+    "sell": {
+      "ts": "2026-11-17T15:51:22.669251Z",
+      "price": 728.78,
+      "qty": 1
+    },
+    "realized_gross_usd": -0.9,
+    "fees_usd": -1.99,
+    "net_usd": -2.89
+  },
+  "nav_marks": {
+    "broker": [
+      {
+        "ts": "2026-11-17T15:48:51.369308Z",
+        "equity": 1000000.0
+      },
+      {
+        "ts": "2026-11-17T17:47:29Z",
+        "equity": 999997.11
+      },
+      {
+        "ts": "2026-11-18T05:09:29Z",
+        "equity": 999997.11
+      }
+    ],
+    "strategy": [
+      {
+        "ts": "2026-11-17T17:47:29Z",
+        "equity": 100000.0
+      },
+      {
+        "ts": "2026-11-18T05:09:29Z",
+        "equity": 100000.0
+      }
+    ]
+  }
+}

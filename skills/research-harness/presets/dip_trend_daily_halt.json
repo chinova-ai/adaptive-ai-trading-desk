@@ -1,0 +1,24 @@
+{
+  "study_id": "dip_trend_daily_halt",
+  "family": "dip_recovery",
+  "universe": ["SPY", "QQQ", "IWM", "AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "TSLA"],
+  "etfs": ["SPY", "QQQ", "IWM"],
+  "notes": "The deployed dip rule plus a regime gate: no new entry unless SPY's close is above its own SMA(50) that day.",
+  "params": {
+    "etf_threshold": -0.05,
+    "equity_threshold": -0.07,
+    "sma_long": 50,
+    "sma_short": 20,
+    "stop_pct": 0.05,
+    "max_hold": 5,
+    "size_usd": 30000.0,
+    "gross_usd": 120000.0,
+    "max_positions": 4,
+    "max_qty": 170,
+    "halt_mode": "daily",
+    "daily_loss_usd": 2500.0,
+    "drawdown_floor_usd": 94000.0,
+    "trend_filter": "spy_above_sma_long",
+    "decompose_overnight": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "0056",
+  "title": "Bounded afternoon 0DTE goal sleeve (Guard v17.17)",
+  "date": "2026-11-26",
+  "status": "DEPLOYED",
+  "approval_source": "Human approved a bounded afternoon 0DTE sleeve with a halt exemption on 2026-11-26 SGT after review of timing and external factors. The human-set target was +3% to +5% total return, not a competition requirement.",
+  "scope": "Guard §5f afternoon goal sleeve only, 2026-11-25 ET session only. No change to any other sleeve, risk rail, halt, T&C cap, or trading authority.",
+  "why": "The user-set return target for the final sessions was +3% to +5% of total assets; the Nov 25 ET session is the last full session before the Nov 27 half-day flatten, and the day's realized P/L is already ≈ -$2,481 ($19 from the $2,500 daily-halt line). Measured on the 14-session tape (15-min bars Nov 5-24, 5 bps costs, entry at the first bounce from 12:00 ET, exit at the close): QQQ +21.1 to +27.7 bps mean, win 43-57%, best entries 12:30-13:30 ET, degrading after 14:00 ET; SPY turns negative after 14:00 ET — QQQ-only, one contract, premium bounded.",
+  "deployed_change": {
+    "version": "v17.17",
+    "header": "# Portfolio Guard — v17.17, afternoon goal sleeve (0056)",
+    "entry_window": "every regular cycle from the first cycle after deploy through the 15:45 ET hard close on 2026-11-25 only; the earliest cycle is preferred (measured edge degrades after 14:00 ET)",
+    "gates": "reuses the §5e set, renamed GOAL_*: falling-day gate spot <= 0.995 * prior_close; bounce gate spot >= 1.005 * session_low (1-min bars ktype=1 num=130); news_search re-check; contract US.QQQ261125P + <strike*1000> with 300 <= strike <= 1000; premium >= 1.00 and <= min(4700, 0.95 * verified cash); capacity max_buy_qty >= 1; market state REGULAR. No new gates (user instruction).",
+    "sizing": "exactly ONE contract; LIMIT at the contract's last price; token prefix qca-v6d-20261125-QQQ-; at most ONE goal entry; a rejected or uncertain goal order is never resubmitted (0046 retry covers §5 dip only)",
+    "halt_exemption": "named, human-approved (0054 precedent): for the §5f lot ONLY, the $2,500 daily-loss halt's protective flatten does NOT apply (day P/L ≈ -$2,481, $19 from the line; a normal put markdown would otherwise force-sell the entry immediately). The $96,000 retained floor and the $94,000 hard halt (HARD_LOSS_EXIT) stay ACTIVE and OUTRANK: either triggers a full flatten including the §5f lot. EXECUTION_BLOCKED and unresolved flattens still block absolutely.",
+    "exits": "stop 0.5x / target 2x entry premium (SELL at fresh bid, note qca-v6x-..., GOAL_STOP / GOAL_TAKE_PROFIT); hard close 15:45 ET 2026-11-25 (GOAL_FLATTEN); never hold a 0DTE put into expiry; never carry the lot past 15:45 ET",
+    "new_codes": "GOAL_ALREADY_ENTERED, GOAL_NOT_FALLING, GOAL_NO_BOUNCE, GOAL_CODE_INVALID, GOAL_CALC_UNVERIFIED, GOAL_NEWS_UNSAFE, GOAL_PREM_BELOW_FLOOR, GOAL_PREM_ABOVE_CAP, GOAL_CAPACITY_UNAVAILABLE, GOAL_WINDOW_CLOSED, GOAL_STOP, GOAL_TAKE_PROFIT, GOAL_FLATTEN, GOAL_PREMIUM_UNVERIFIED; report object goal_sleeve",
+    "risk_disclosure": "one contract, premium ≤ min($4,700, 95% of verified cash); worst case is the premium paid plus the 0.5x stop gap; the $96,000 floor and $94,000 hard halt remain active and outrank the sleeve."
+  },
+  "deploy_ceremony": {
+    "gate_tc_compliance": "PASS — python3 -m unittest discover -s tests: 488 OK / 6 skips including tests/test_tc_compliance.py (frozen T&C constants unchanged) and tests/test_qca_p0_patch.py::test_deployed_snapshot_and_configuration",
+    "human_approval": "Human approval summarized in approval_source; private wording omitted",
+    "byte_exact_readback": "VERIFIED — stored template system sha256 64599621d396d10fe8c90df9ff44c3ccb41e1f221b55f6f37a4a8b056b6824bb == local agents/prompts/portfolio_guard_p0.txt (78,174 chars), get_forward_template after update_forward_template; description 'Portfolio Guard v17.17 — afternoon goal sleeve (0056)'",
+    "deployed_at": "2026-11-26T01:52:27+08:00",
+    "template_id": "tmpl_e1df20be730c42d7e13af735",
+    "schedule": "sched_b8d047ac0fed5e3288bc45bf — not paused; template update does not touch the schedule",
+    "incident": "first four update attempts failed with 'MCP error -32603: MCP tool invocation did not complete'; each failure was verified against cloud state (still v17.16) before retrying. Diagnosis: a clone of the template accepted the full 78KB payload (proving transport/size was not the blocker) while a description-only write to production succeeded — the original idempotency key was poisoned by the first failed attempt. Fix: the same intended write with a fresh idempotency key (0056-guard-v1717-key2-2026-11-26) landed on the first try; byte-exact readback verified; the probe clone was archived.",
+    "docs_after": "full documentation deferred per hotfix lane"
+  },
+  "approval": "APPROVED_BY_HUMAN",
+  "live_outcome": {
+    "fired": "2026-11-25 13:00 ET cycle — all gates passed (falling 624.48 <= 634.9095; bounce 624.48 >= 611.71; news clean; premium $278 <= cap; capacity 326)",
+    "entry": "BUY 1 US.QQQ261125P624000 LIMIT 2.78, filled @ 2.65 at 13:01:26 ET, order 3081105, token qca-v6d-20261125-QQQ-1 (independently broker-verified: position qty 1, avg 2.65)",
+    "exit": "GOAL_STOP fired at the 13:30 ET cycle (13:31:06 ET): last 1.13 then 1.22 <= stop_premium 1.33 (0.5x), two-sided book 1.29/1.30, SELL 1 LIMIT filled @ 1.29, order 3081132, note qca-v6x-20261125-QQQ261125P624000-GOALSTOP-3081105",
+    "sleeve_pnl_usd": -136.00,
+    "sleeve_pnl_pct": -51.3,
+    "post_state": "account flat, all cash; net_assets 98,212.21 reconciled FLAT_CONFIRMED by three consecutive Guard cycles (13:45 / 13:50 / 14:00 ET); independent local broker re-check unavailable (moomoo MCP -32603 x2) — cloud broker reads consistent across cycles accepted",
+    "why_the_thesis_failed": "the bounce did not fade — QQQ rallied through the afternoon (spot 626.41 at 14:00 ET, +0.98x prior close 638.10); the 624P premium decayed from 2.65 to below 1.33 within 30 minutes",
+    "rails_verdict": "the polled 0.5x stop worked exactly as designed — breach caught at the next 5-min cycle, sold 4c under the 1.33 rail, worst-case premium loss contained, no 0DTE held into expiry; the $96k floor and $94k hard halt were never threatened (E bottomed 98,212.21)",
+    "day_realized_after_sleeve": "11-25 realized = -1,609.58 (daily-halt flatten) + 880.00 (bear round trip) - 136.00 (goal sleeve) = -865.58 before fees"
+  }
+}

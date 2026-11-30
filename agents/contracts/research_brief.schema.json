@@ -1,0 +1,155 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "cycle_id", "authorization", "session_date_et", "generated_at_utc", "session_context", "symbols", "macro_events_24h", "events", "market_analysis", "evidence", "recommendations", "freshness"],
+  "properties": {
+    "type": {"const": "research_brief"},
+    "cycle_id": {"type": "string", "minLength": 1},
+    "authorization": {"const": "NOT_AUTHORIZED"},
+    "session_date_et": {"type": ["string", "null"]},
+    "generated_at_utc": {"type": ["string", "null"]},
+    "session_context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["market_state_raw", "session", "source_timestamp", "evidence_ids", "quote_session_verified"],
+      "properties": {
+        "market_state_raw": {"type": ["string", "null"]},
+        "session": {"enum": ["PRE_MARKET", "REGULAR", "POST_MARKET", "CLOSED", "UNKNOWN"]},
+        "source_timestamp": {"type": ["string", "number", "null"]},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "quote_session_verified": {"type": "boolean"}
+      },
+      "allOf": [{
+        "if": {"properties": {"quote_session_verified": {"const": true}}},
+        "then": {"properties": {
+          "session": {"enum": ["PRE_MARKET", "REGULAR", "POST_MARKET"]},
+          "market_state_raw": {"type": "string", "minLength": 1},
+          "source_timestamp": {"type": ["string", "number"], "minLength": 1},
+          "evidence_ids": {"minItems": 1}
+        }}
+      }]
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "class", "earnings_date", "earnings_source", "earnings_source_timestamp", "earnings_evidence_ids", "evidence_ids", "verdict", "reason"],
+        "properties": {
+          "symbol": {"type": "string"},
+          "class": {"enum": ["ETF", "EQUITY"]},
+          "earnings_date": {"type": ["string", "null"]},
+          "earnings_source": {"type": "string"},
+          "earnings_source_timestamp": {"type": ["string", "number", "null"]},
+          "earnings_evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "verdict": {"enum": ["NORMAL", "CAUTION", "DE_RISK"]},
+          "reason": {"type": "string", "minLength": 1}
+        },
+        "allOf": [{
+          "if": {"properties": {"earnings_date": {"type": "string"}}},
+          "then": {"properties": {
+            "earnings_date": {"minLength": 1},
+            "earnings_source": {"minLength": 1},
+            "earnings_source_timestamp": {"type": ["string", "number"], "minLength": 1},
+            "earnings_evidence_ids": {"minItems": 1}
+          }}
+        }]
+      }
+    },
+    "macro_events_24h": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["summary", "event_timestamp", "source_timestamp", "evidence_ids"],
+        "properties": {
+          "summary": {"type": "string", "minLength": 1},
+          "event_timestamp": {"type": ["string", "number", "null"]},
+          "source_timestamp": {"type": ["string", "number", "null"]},
+          "evidence_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "type", "event_date", "source", "source_timestamp", "summary", "evidence_ids", "one_session_reaction_pct", "reaction_session_date_et", "reaction_evidence_ids"],
+        "properties": {
+          "symbol": {"type": "string"},
+          "type": {"enum": ["E1", "E2", "E3"]},
+          "event_date": {"type": "string"},
+          "source": {"type": "string", "minLength": 1},
+          "source_timestamp": {"type": "string"},
+          "evidence_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "one_session_reaction_pct": {"type": ["number", "null"]},
+          "reaction_session_date_et": {"type": ["string", "null"]},
+          "reaction_evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "beat_eps": {"type": ["boolean", "null"]},
+          "beat_revenue": {"type": ["boolean", "null"]},
+          "summary": {"type": "string", "minLength": 1}
+        },
+        "allOf": [{
+          "if": {"properties": {"one_session_reaction_pct": {"type": "number"}}},
+          "then": {"properties": {
+            "reaction_session_date_et": {"type": "string", "minLength": 1},
+            "reaction_evidence_ids": {"minItems": 1}
+          }}
+        }]
+      }
+    },
+    "market_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "evidence_ids", "risks"],
+      "properties": {
+        "summary": {"type": "string", "minLength": 1},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "risks": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source", "source_timestamp", "provenance", "observation"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "source_timestamp": {"type": ["string", "number", "null"]},
+          "provenance": {"enum": ["PRIMARY", "SECONDARY", "MARKET_DATA", "GUARD_CONTEXT"]},
+          "observation": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "symbol", "scope", "action", "rationale", "evidence_ids", "invalidation", "gaps"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "symbol": {"type": ["string", "null"]},
+          "scope": {"enum": ["IN_UNIVERSE", "OUTSIDE_UNIVERSE", "MARKET"]},
+          "action": {"enum": ["EVALUATE_ENTRY", "REVIEW_RISK", "WAIT", "RESEARCH_ONLY"]},
+          "rationale": {"type": "string", "minLength": 1},
+          "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "invalidation": {"type": "string", "minLength": 1},
+          "gaps": {"type": "array", "items": {"type": "string"}}
+        },
+        "allOf": [
+          {"if": {"properties": {"scope": {"const": "OUTSIDE_UNIVERSE"}}}, "then": {"properties": {"action": {"const": "RESEARCH_ONLY"}, "symbol": {"type": "string", "minLength": 1}}}},
+          {"if": {"properties": {"action": {"const": "EVALUATE_ENTRY"}}}, "then": {"properties": {"scope": {"const": "IN_UNIVERSE"}, "symbol": {"type": "string", "minLength": 1}, "evidence_ids": {"minItems": 1}}}},
+          {"if": {"properties": {"scope": {"const": "MARKET"}}}, "then": {"properties": {"symbol": {"type": "null"}, "action": {"enum": ["REVIEW_RISK", "WAIT", "RESEARCH_ONLY"]}}}}
+        ]
+      }
+    },
+    "freshness": {"enum": ["VERIFIED", "UNVERIFIED"]},
+    "unverified": {"type": "array", "items": {"type": "string"}}
+  }
+}

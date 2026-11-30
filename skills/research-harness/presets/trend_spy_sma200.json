@@ -1,0 +1,9 @@
+{
+  "study_id": "trend_spy_sma200",
+  "family": "trend_follow",
+  "symbol": "SPY",
+  "notes": "Long SPY while the close is above SMA(200); exit on the first close back below. The only studied sleeve whose sample includes a bear market.",
+  "params": {
+    "sma": 200
+  }
+}

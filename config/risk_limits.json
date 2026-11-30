@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "mode": "paper",
+  "trading_enabled": false,
+  "capital": {
+    "risk_per_trade_pct": 1.5,
+    "max_portfolio_risk_pct": 4.5,
+    "min_equity_usd": 2000
+  },
+  "exposure": {
+    "max_position_pct": 35.0,
+    "max_symbol_concentration_pct": 35.0,
+    "max_gross_exposure_pct": 70.0,
+    "max_net_exposure_pct": 70.0,
+    "max_open_positions": 2
+  },
+  "orders": {
+    "max_orders_per_day": 20,
+    "max_order_notional_usd": 35000,
+    "min_order_notional_usd": 500,
+    "allowed_types": ["LIMIT"],
+    "allow_market_orders": false,
+    "allow_short": false,
+    "allow_margin": false,
+    "duplicate_guard_seconds": 300
+  },
+  "session": {
+    "timezone": "America/New_York",
+    "entry_window": ["09:45", "15:30"],
+    "flat_all_by": "15:55",
+    "avoid_first_minutes": 5,
+    "max_entries_per_symbol_per_day": 1,
+    "early_closes": {
+      "2026-11-27": "13:00"
+    },
+    "no_new_entries_on": ["2026-11-27"]
+  },
+  "losses": {
+    "max_daily_loss_pct": 3.0,
+    "max_drawdown_pct": 8.0,
+    "consecutive_loss_halt": 3,
+    "halt_on_data_stale_seconds": 120
+  }
+}
